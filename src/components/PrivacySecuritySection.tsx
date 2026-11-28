@@ -7,9 +7,9 @@ interface PrivacySecuritySectionProps {
 const VALUE_CARDS = [
   {
     icon: Shield,
-    title: 'Encrypted without the friction',
-    body: 'Every business email, attachment, and search index is encrypted end-to-end—and never scanned for ads or outside AI training.',
-    linkLabel: 'Explore encryption architecture',
+    title: 'Private by choice',
+    body: 'Business mail on your own domain, never scanned for ads. The AI assistant reads a mailbox only after its owner allows it.',
+    linkLabel: 'See pricing',
     href: '#pricing',
   },
   {
@@ -33,7 +33,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
     <section id="privacy" className="bg-white pb-20 pt-10 sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-[34px] font-semibold tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
-          Modern encryption that works quietly for your business
+          Privacy that works quietly for your business
         </h2>
 
         {/* Spotlight Tile: Spy-Pixel Shield (Image Generated with Google Flow) */}

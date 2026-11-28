@@ -30,7 +30,13 @@ export function App() {
   const [route, setRoute] = useState<'landing' | 'checkout'>(() =>
     isCheckoutPath() ? 'checkout' : 'landing'
   );
-  const [signInOpen, setSignInOpen] = useState(false);
+  // The app's /login redirects here with ?signin=1 (and expired=1).
+  const [signInOpen, setSignInOpen] = useState(
+    () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('signin')
+  );
+  const [sessionExpired] = useState(
+    () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('expired')
+  );
   const [bundle, setBundle] = useState<MailBundleConfig>({
     domain: '',
     pack1: 0,
@@ -144,7 +150,7 @@ export function App() {
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#424245] sm:text-[17px]">
                   <span className="font-semibold text-[#1d1d1f]">
-                    Launch 15 smart, encrypted mailboxes on your own domain for $15 a year
+                    Launch 15 smart, private mailboxes on your own domain for $15 a year
                   </span>{' '}
                   — with guided setup in minutes, optional $5/month team AI, and full freedom to
                   bring your own agent
@@ -175,6 +181,7 @@ export function App() {
       <Footer onOpenAuth={handleAuthAction} />
 
       <SignInModal
+        expired={sessionExpired}
         open={signInOpen}
         onClose={() => setSignInOpen(false)}
         onGoToCheckout={() => navigateToCheckout()}

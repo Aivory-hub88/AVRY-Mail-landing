@@ -109,7 +109,7 @@ export function OrderSummarySidebar({
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-semibold text-[#1d1d1f]">Aivory Mail Base Bundle</p>
-              <p className="text-xs text-[#6e6e73]">15 encrypted mailboxes · Billed annually</p>
+              <p className="text-xs text-[#6e6e73]">15 private mailboxes · Billed annually</p>
             </div>
             <span className="font-semibold whitespace-nowrap text-[#1d1d1f]">
               {formatCheckoutPrice(totals.baseYearlyUsd, currency)}
@@ -201,7 +201,7 @@ export function OrderSummarySidebar({
           {[
             'Instant mailbox provisioning upon settlement',
             'Guided zero-DNS domain connection & transfer',
-            'End-to-end encryption & hardware passkey sign-in',
+            'Hardware passkey sign-in',
           ].map((item) => (
             <li key={item} className="flex items-center gap-2">
               <Check className="h-3.5 w-3.5 shrink-0 text-[#0e8a92]" aria-hidden="true" />

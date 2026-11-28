@@ -20,7 +20,7 @@ const FOOTER_GROUPS: Array<{ title: string; items: FooterLinkItem[] }> = [
       { label: 'Guided Domain Setup', href: '#domain-transfer' },
       { label: 'Shared AI ($5/mo)', href: '#ai-agents' },
       { label: 'BYOA Protocol', href: '#ai-agents' },
-      { label: 'Privacy & Encryption', href: '#privacy' },
+      { label: 'Privacy', href: '#privacy' },
     ],
   },
   {
@@ -109,7 +109,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
                 <AivoryMailLogo size="md" />
               </a>
               <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-[#6e6e73]">
-                Smart, encrypted business email on your own domain—built for modern companies and
+                Smart, private business email on your own domain—built for modern companies and
                 effortless teamwork.
               </p>
               <a
