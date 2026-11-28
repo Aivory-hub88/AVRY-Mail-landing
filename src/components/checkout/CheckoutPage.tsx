@@ -322,7 +322,7 @@ export function CheckoutPage({
                     Paid workspace required:
                   </strong>{' '}
                   Aivory Mail has no ad-supported free tier. Complete checkout to unlock your{' '}
-                  {totals.totalAccounts} encrypted mailboxes.
+                  {totals.totalAccounts} private mailboxes.
                 </div>
 
                 <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#1d1d1f]">
@@ -515,7 +515,7 @@ export function CheckoutPage({
                   <strong className="font-semibold text-[#1d1d1f]">
                     {bundle.domain || 'your domain'}
                   </strong>{' '}
-                  ({totals.totalAccounts} encrypted mailboxes).
+                  ({totals.totalAccounts} private mailboxes).
                 </p>
 
                 <fieldset className="mt-7">
@@ -1042,7 +1042,7 @@ export function CheckoutPage({
               <div className="py-20 text-center">
                 <div className="mx-auto h-11 w-11 animate-spin rounded-full border-[3px] border-black/10 border-t-[#1d1d1f]" />
                 <p className="mt-5 text-base font-semibold text-[#1d1d1f]">
-                  Verifying payment &amp; provisioning encrypted vaults…
+                  Verifying payment &amp; provisioning your mailboxes…
                 </p>
                 <p className="mt-1 text-xs text-[#6e6e73]">
                   Setting up {totals.totalAccounts} mailboxes for {bundle.domain || 'your workspace'}
@@ -1067,7 +1067,7 @@ export function CheckoutPage({
                   </strong>{' '}
                   is active with{' '}
                   <strong className="font-semibold text-[#1d1d1f]">
-                    {totals.totalAccounts} encrypted mailboxes
+                    {totals.totalAccounts} private mailboxes
                   </strong>
                   .
                 </p>

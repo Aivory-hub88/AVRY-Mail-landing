@@ -28,7 +28,7 @@ const STEPS = [
     title: 'Approve with one guided click',
     subtitle: 'Zero technical setup needed',
     description:
-      'Skip confusing DNS tables and manual records. Confirm once through our guided handoff and Aivory automatically sets up routing, security badges, and encryption.',
+      'Skip confusing DNS tables and manual records. Confirm once through our guided handoff and Aivory automatically sets up routing and the records your mail needs.',
     visualTitle: 'Automated Verification',
     visualLines: [
       { label: 'Mail routing & TLS certificates', value: 'Provisioned automatically', status: 'Verified' },
@@ -45,7 +45,7 @@ const STEPS = [
       'Set up hello@, sales@, finance@, and personal team addresses in seconds. Share one invite link so everyone signs in effortlessly with Touch ID or Face ID.',
     visualTitle: 'Workspace Directory · 15 Seats Included',
     visualLines: [
-      { label: 'hello@, support@, founder@', value: 'Encrypted vaults active', status: 'Live' },
+      { label: 'hello@, support@, founder@', value: 'Mailboxes active', status: 'Live' },
       { label: 'Passkey onboarding link', value: 'Ready to share with team', status: 'Ready' },
     ],
   },

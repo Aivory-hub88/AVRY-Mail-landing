@@ -58,7 +58,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
             15 business mailboxes, $15 a year
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.4] tracking-[-0.012em] text-[#6e6e73] sm:text-[21px]">
-            <span className="font-medium text-[#1d1d1f]">Every business starts with 15 encrypted mailboxes</span>{' '}
+            <span className="font-medium text-[#1d1d1f]">Every business starts with 15 private mailboxes</span>{' '}
             on your own domain, billed once a year, with simple annual seat blocks and optional{' '}
             <span className="font-medium text-[#1d1d1f]">$5/month shared AI</span>
           </p>
@@ -74,7 +74,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   15 Business Domain Mailboxes
                 </h3>
                 <p className="mt-1 text-sm text-[#6e6e73]">
-                  Smart encrypted inbox, effortless domain setup, and instant passkey sign-in.
+                  Smart inbox, effortless domain setup, and instant passkey sign-in.
                 </p>
               </div>
               <div className="text-right">
@@ -257,7 +257,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               <ul className="mt-6 space-y-2.5 text-xs text-[#424245]">
                 {[
                   'Guided non-technical domain transfer & setup',
-                  'Full zero-access encryption & hardware passkeys',
+                  'Hardware passkeys on every account',
                   'Open BYOA support for MCP, OpenAI, Claude & local models',
                 ].map((perk) => (
                   <li key={perk} className="flex items-center gap-2">

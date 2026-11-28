@@ -125,9 +125,9 @@ export function AiAndByoaSection() {
                 )}
                 {preset === 'api' && (
                   <div className="space-y-1">
-                    <p className="text-[#6e6e73]">// Client-Encrypted Provider Key</p>
+                    <p className="text-[#6e6e73]">// Your Own Provider Key</p>
                     <p>provider: &quot;anthropic&quot; | &quot;openai&quot; | &quot;gemini&quot;</p>
-                    <p>storage: &quot;zero_knowledge_keychain&quot;</p>
+                    <p>billing: &quot;your_provider_account&quot;</p>
                     <p className="text-[#0e8a92]">seat_limit: &quot;unlimited_team_accounts&quot;</p>
                   </div>
                 )}

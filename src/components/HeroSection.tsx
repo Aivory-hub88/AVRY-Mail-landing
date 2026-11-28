@@ -143,7 +143,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
 
           <p className="mx-auto mt-4 max-w-2xl text-[17px] font-normal leading-[1.42] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:text-[23px]">
             <span className="font-medium text-[#1d1d1f]">
-              15 smart, encrypted mailboxes for $15 a year
+              15 smart, private mailboxes for $15 a year
             </span>{' '}
             give your company @yourdomain email without per-person fees, with{' '}
             <span className="font-medium text-[#1d1d1f]">
@@ -507,7 +507,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
                             {
                               sender: 'elena@meridian.co.uk',
                               subj: 'Executed shareholder agreement',
-                              snippet: '— Signed PDF encrypted with zero-access key…',
+                              snippet: '— Signed PDF attached for your records…',
                               time: '01:39 PM',
                               unread: true,
                             },
@@ -634,10 +634,10 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               />
               <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/[0.08] via-black/[0.02] to-transparent px-6 pb-5 pt-10">
                 <span className="text-xs font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-                  Zero-Access Vault
+                  Private Inbox
                 </span>
                 <span className="rounded-full bg-white/80 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1d1d1f]/80 backdrop-blur-md">
-                  End-to-End Encrypted
+                  Your Own Domain
                 </span>
               </figcaption>
             </figure>
