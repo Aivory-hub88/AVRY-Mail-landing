@@ -5,6 +5,7 @@ import {
   APPLE_GLASS_PILL_BTN,
   LIQUID_GLASS_WINDOW,
 } from '../lib/liquidGlass';
+import { signInBody } from '../lib/keySignIn';
 import { AivoryMailLogo } from './AivoryMailLogo';
 import { GlitchFloraScene } from './GlitchFloraScene';
 
@@ -12,13 +13,15 @@ interface SignInModalProps {
   open: boolean;
   onClose: () => void;
   onGoToCheckout: () => void;
+  /** The app sent the person here because their session ran out. */
+  expired?: boolean;
 }
 
 /**
  * Sign-In Modal strictly for existing paid Aivory Mail accounts.
  * Because Aivory Mail has no free tier, "New Workspace" routes directly to /checkout.
  */
-export function SignInModal({ open, onClose, onGoToCheckout }: SignInModalProps) {
+export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInModalProps) {
   const [email, setEmail] = useState(() => {
     try {
       return typeof window !== 'undefined' ? localStorage.getItem('aivory_mail_saved_email') || '' : '';
@@ -158,10 +161,11 @@ export function SignInModal({ open, onClose, onGoToCheckout }: SignInModalProps)
       setSubmitting(true);
       setStatusMessage(`Signing in to ${trimmedEmail}…`);
       try {
+        const credentials = await signInBody(trimmedEmail, password);
         const res = await fetch('/v1/auth/login', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: trimmedEmail, password }),
+          body: JSON.stringify(credentials),
         });
         const json = await res.json();
         const token = json?.data?.token as string | undefined;
@@ -175,16 +179,16 @@ export function SignInModal({ open, onClose, onGoToCheckout }: SignInModalProps)
           await registerPasskeyBestEffort(token);
         }
         persistSessionAndEnterInbox(token, resolvedEmail, trimmedEmail);
-      } catch {
+      } catch (err) {
         setStatusMessage('');
-        setErrorMessage('Unable to reach Aivory Mail. Please try again.');
+        setErrorMessage(err instanceof Error && !(err instanceof TypeError) ? err.message : 'Unable to reach Aivory Mail. Please try again.');
       } finally {
         setSubmitting(false);
       }
       return;
     }
 
-    setStatusMessage(`Signing in to ${trimmedEmail} via encrypted session…`);
+    setStatusMessage(`Signing in to ${trimmedEmail}…`);
   };
 
   return (
@@ -224,6 +228,12 @@ export function SignInModal({ open, onClose, onGoToCheckout }: SignInModalProps)
                 For active workspace mailboxes. Don’t have a plan yet? Start checkout first.
               </p>
             </div>
+
+            {expired && (
+              <p role="status" className="mt-4 rounded-2xl bg-[#d96518]/10 px-4 py-2.5 text-center text-xs font-medium text-[#b54708]">
+                Your session has expired. Please sign in again. Your mail is safe.
+              </p>
+            )}
 
             <form action="/auth" method="POST" onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
@@ -323,6 +333,11 @@ export function SignInModal({ open, onClose, onGoToCheckout }: SignInModalProps)
               >
                 {submitting ? 'Signing In…' : 'Sign In'}
               </button>
+
+              <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+                <a href="/recover" className="text-[#0066cc] hover:underline">Use your recovery key</a>
+                <a href="/claim" className="text-[#0066cc] hover:underline">Have an invitation? Activate your domain</a>
+              </div>
 
               {(errorMessage || statusMessage) && (
                 <p
