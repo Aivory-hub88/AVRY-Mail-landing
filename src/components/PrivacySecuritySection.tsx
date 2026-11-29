@@ -1,4 +1,5 @@
 import { ChevronRight, Fingerprint, Layers, Shield } from 'lucide-react';
+import { MIST_CARD, MIST_TONE } from '../lib/liquidGlass';
 
 interface PrivacySecuritySectionProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
@@ -8,6 +9,7 @@ const VALUE_CARDS = [
   {
     icon: Shield,
     title: 'Private by choice',
+    tone: MIST_TONE.teal,
     body: 'Business mail on your own domain, never scanned for ads. The AI assistant reads a mailbox only after its owner allows it.',
     linkLabel: 'See pricing',
     href: '#pricing',
@@ -15,6 +17,7 @@ const VALUE_CARDS = [
   {
     icon: Fingerprint,
     title: 'Modern passkey sign-in',
+    tone: MIST_TONE.peach,
     body: 'Sign in across Mac, iPhone, and desktop with Touch ID, Face ID, or a security key. Passwordless protection that keeps every business account safe.',
     linkLabel: 'Sign in with a passkey',
     action: 'signin' as const,
@@ -22,6 +25,7 @@ const VALUE_CARDS = [
   {
     icon: Layers,
     title: 'Effortless for every team',
+    tone: MIST_TONE.indigo,
     body: 'Guided domain connection and instant account switching make it simple to run multiple brands, client domains, and departments in one place.',
     linkLabel: 'See guided domain setup',
     href: '#domain-transfer',
@@ -37,7 +41,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
         </h2>
 
         {/* Spotlight Tile: Spy-Pixel Shield (Image Generated with Google Flow) */}
-        <article className="mt-10 grid overflow-hidden rounded-[28px] bg-[#f5f5f7] md:grid-cols-2">
+        <article className={`mt-10 grid md:grid-cols-2 ${MIST_CARD} ${MIST_TONE.sky}`}>
           <div className="flex flex-col justify-center p-8 sm:p-12">
             <Shield className="h-9 w-9 stroke-[1.75] text-[#0e8a92]" aria-hidden="true" />
             <h3 className="mt-5 text-[24px] font-semibold leading-[1.16] tracking-[-0.024em] text-[#1d1d1f] sm:text-[30px]">
@@ -69,7 +73,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
             return (
               <article
                 key={card.title}
-                className="flex flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-8 sm:p-9"
+                className={`flex flex-col justify-between p-8 sm:p-9 ${MIST_CARD} ${card.tone}`}
               >
                 <div>
                   <Icon className="h-9 w-9 stroke-[1.75] text-[#1d1d1f]" aria-hidden="true" />

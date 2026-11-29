@@ -1,6 +1,6 @@
 import { Check, ChevronRight, Globe, ShieldCheck, UserPlus } from 'lucide-react';
 import { useState } from 'react';
-import { APPLE_GLASS_PILL_BTN, LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
+import { APPLE_GLASS_PILL_BTN, MIST_CARD, MIST_SHEET, MIST_TONE } from '../lib/liquidGlass';
 
 interface DomainTransferSectionProps {
   onStartTransfer: () => void;
@@ -9,6 +9,7 @@ interface DomainTransferSectionProps {
 const STEPS = [
   {
     step: '01',
+    tone: MIST_TONE.indigo,
     icon: Globe,
     accent: 'text-[#7c5ce6]',
     title: 'Enter your business domain',
@@ -23,6 +24,7 @@ const STEPS = [
   },
   {
     step: '02',
+    tone: MIST_TONE.peach,
     icon: ShieldCheck,
     accent: 'text-[#d96518]',
     title: 'Approve with one guided click',
@@ -37,6 +39,7 @@ const STEPS = [
   },
   {
     step: '03',
+    tone: MIST_TONE.teal,
     icon: UserPlus,
     accent: 'text-[#0e8a92]',
     title: 'Create team mailboxes right away',
@@ -82,15 +85,15 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                   type="button"
                   onClick={() => setActiveStep(idx)}
                   aria-current={active ? 'step' : undefined}
-                  className={`w-full rounded-[24px] border p-6 text-left transition-[border-color,background-color,transform] duration-150 ease-out-expo active:scale-[0.99] ${
+                  className={`w-full border p-6 text-left transition-[border-color,background-color,transform] duration-150 ease-out-expo active:scale-[0.99] ${
                     active
-                      ? 'border-transparent bg-[#f5f5f7]'
-                      : 'border-black/[0.08] bg-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#f5f5f7]/55'
+                      ? `${MIST_CARD} ${item.tone}`
+                      : 'rounded-[30px] border-black/[0.08] bg-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#f5f5f7]/55'
                   } focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]`}
                 >
                   <div className="flex items-center justify-between">
                     <Icon className={`h-7 w-7 stroke-[1.75] ${item.accent}`} aria-hidden="true" />
-                    <span className="text-xs font-medium text-[#6e6e73]">{item.subtitle}</span>
+                    <span className="text-xs font-medium text-[#515154]">{item.subtitle}</span>
                   </div>
                   <p className="mt-3 text-[20px] font-bold tracking-[-0.02em] text-[#1d1d1f]">
                     {item.title}
@@ -109,7 +112,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                   key={item.step}
                   hidden={!isActive}
                   inert={!isActive}
-                  className="rounded-[28px] bg-[#f5f5f7] p-7 sm:p-10"
+                  className={`p-7 sm:p-10 ${MIST_CARD} ${item.tone}`}
                 >
                   <Icon className={`h-9 w-9 stroke-[1.75] ${item.accent}`} aria-hidden="true" />
                   <h3 className="mt-4 text-2xl font-bold tracking-[-0.025em] text-[#1d1d1f] sm:text-3xl">
@@ -121,8 +124,8 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
 
                   {/* Liquid Glass Inner Sheet + Visual Card */}
                   <div className="mt-8 grid items-stretch gap-4 sm:grid-cols-5">
-                    <div className={`rounded-2xl p-5 sm:col-span-3 sm:p-6 ${LIQUID_GLASS_WINDOW}`}>
-                      <p className="text-xs font-semibold text-[#6e6e73]">{item.visualTitle}</p>
+                    <div className={`rounded-2xl p-5 sm:col-span-3 sm:p-6 ${MIST_SHEET}`}>
+                      <p className="text-xs font-semibold text-[#515154]">{item.visualTitle}</p>
                       <div className="mt-4 divide-y divide-black/[0.06]">
                         {item.visualLines.map((line) => (
                           <div
@@ -130,7 +133,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                             className="flex flex-wrap items-center justify-between gap-2 py-3.5 first:pt-1 last:pb-1"
                           >
                             <div>
-                              <p className="text-xs text-[#6e6e73]">{line.label}</p>
+                              <p className="text-xs text-[#515154]">{line.label}</p>
                               <p className="mt-0.5 text-sm font-semibold text-[#1d1d1f]">
                                 {line.value}
                               </p>

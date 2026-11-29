@@ -1,6 +1,11 @@
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { APPLE_DARK_PILL_BTN, LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
+import {
+  APPLE_DARK_PILL_BTN,
+  MIST_CARD,
+  MIST_SHEET,
+  MIST_TONE,
+} from '../lib/liquidGlass';
 
 interface PricingBuilderProps {
   onSelectBundle: (summary: {
@@ -66,20 +71,20 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
 
         <div className="mt-14 grid items-stretch gap-7 lg:grid-cols-12">
           {/* Left Apple Configurator Card */}
-          <div className="flex h-full flex-col justify-between gap-7 rounded-[28px] bg-[#f5f5f7] p-7 sm:p-10 lg:col-span-7">
+          <div className={`flex h-full flex-col justify-between gap-7 p-7 sm:p-10 lg:col-span-7 ${MIST_CARD} ${MIST_TONE.sky}`}>
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.07] pb-6">
               <div>
                 <p className="text-xs font-semibold text-[#0066cc]">Included Base Bundle</p>
                 <h3 className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-[#1d1d1f]">
                   15 Business Domain Mailboxes
                 </h3>
-                <p className="mt-1 text-sm text-[#6e6e73]">
+                <p className="mt-1 text-sm text-[#515154]">
                   Smart inbox, effortless domain setup, and instant passkey sign-in.
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-3xl font-bold tracking-[-0.025em] text-[#1d1d1f]">$15</p>
-                <p className="text-xs font-medium text-[#6e6e73]">per year</p>
+                <p className="text-xs font-medium text-[#515154]">per year</p>
               </div>
             </div>
 
@@ -126,10 +131,10 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 ].map((pack) => (
                   <div
                     key={pack.title}
-                    className={`flex flex-col justify-between rounded-2xl border p-5 transition-colors duration-150 ${
+                    className={`flex flex-col justify-between rounded-2xl p-5 transition-shadow duration-150 ${MIST_SHEET} ${
                       pack.count > 0
-                        ? 'border-[#0066cc] bg-[#0066cc]/[0.02]'
-                        : 'border-black/[0.1] bg-white'
+                        ? 'ring-2 ring-[#0066cc]'
+                        : ''
                     }`}
                   >
                     <div>
@@ -139,10 +144,10 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                       <p className="mt-0.5 text-sm font-semibold text-[#0066cc]">
                         {pack.priceLabel}
                       </p>
-                      <p className="mt-1 text-xs text-[#6e6e73]">{pack.sub}</p>
+                      <p className="mt-1 text-xs text-[#515154]">{pack.sub}</p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between rounded-full bg-[#f5f5f7] p-1">
+                    <div className="mt-5 flex items-center justify-between rounded-full bg-white/60 p-1">
                       <button
                         type="button"
                         onClick={() => pack.setCount((c) => Math.max(0, c - 1))}
@@ -170,7 +175,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
             </div>
 
             {/* Optional Shared AI Toggle */}
-            <div className="rounded-2xl bg-white p-5">
+            <div className={`rounded-2xl p-5 ${MIST_SHEET}`}>
               <div className="flex items-start gap-3.5">
                 <input
                   id="workspace-ai-toggle"
@@ -187,7 +192,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                     </span>
                     <span className="text-sm font-semibold text-[#d96518]">+$5 / month</span>
                   </span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#6e6e73]">
+                  <span className="mt-1 block text-xs leading-relaxed text-[#515154]">
                     One flat monthly subscription shared by your entire team. Prefer your own AI
                     stack?{' '}
                     <strong className="font-semibold text-[#1d1d1f]">
@@ -200,7 +205,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
           </div>
 
           {/* Right Frosted Summary Card — stretched to match exact height of left card */}
-          <div className={`flex h-full flex-col justify-between rounded-[28px] bg-white p-7 sm:p-9 lg:col-span-5 ${LIQUID_GLASS_WINDOW}`}>
+          <div className={`flex h-full flex-col justify-between p-7 sm:p-9 lg:col-span-5 ${MIST_CARD} ${MIST_TONE.indigo}`}>
             <div>
               <div className="flex items-baseline justify-between border-b border-black/[0.07] pb-4">
                 <span className="text-base font-bold text-[#1d1d1f]">Your Configuration</span>
@@ -210,12 +215,12 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               </div>
 
               <div className="mt-5 space-y-3 text-sm">
-                <div className="flex items-center justify-between text-[#6e6e73]">
+                <div className="flex items-center justify-between text-[#515154]">
                   <span>Base 15 accounts</span>
                   <span className="font-semibold text-[#1d1d1f]">$15.00 / yr</span>
                 </div>
                 {extraAccounts > 0 && (
-                  <div className="flex items-center justify-between text-[#6e6e73]">
+                  <div className="flex items-center justify-between text-[#515154]">
                     <span>+{extraAccounts} additional accounts</span>
                     <span className="font-semibold text-[#1d1d1f]">
                       +${extraYearlyCost.toFixed(2)} / yr
@@ -227,15 +232,15 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   <span className="font-bold text-[#1d1d1f]">Mailboxes billed yearly</span>
                   <span className="text-3xl font-bold tracking-[-0.025em] text-[#1d1d1f]">
                     ${yearlyMailCost.toFixed(2)}
-                    <span className="text-xs font-normal text-[#6e6e73]"> / yr</span>
+                    <span className="text-xs font-normal text-[#515154]"> / yr</span>
                   </span>
                 </div>
-                <p className="text-right text-xs text-[#6e6e73]">
+                <p className="text-right text-xs text-[#515154]">
                   Equals <strong className="font-semibold text-[#1d1d1f]">${perAccountPerYear}</strong>{' '}
                   per account per year
                 </p>
 
-                <div className="flex items-center justify-between border-t border-black/[0.07] pt-3 text-[#6e6e73]">
+                <div className="flex items-center justify-between border-t border-black/[0.07] pt-3 text-[#515154]">
                   <span>{includeAi ? 'Team-wide AI Assistant' : 'Bring Your Own Agent (BYOA)'}</span>
                   <span className="font-semibold text-[#1d1d1f]">
                     {includeAi ? '$5.00 / mo' : '$0.00'}
@@ -243,8 +248,8 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl bg-[#f5f5f7] p-4">
-                <div className="flex items-center justify-between text-xs text-[#6e6e73]">
+              <div className={`mt-6 rounded-2xl p-4 ${MIST_SHEET}`}>
+                <div className="flex items-center justify-between text-xs text-[#515154]">
                   <span>Typical per-seat suite ({totalAccounts} users)</span>
                   <span className="line-through">${bigTechTotalYearly.toLocaleString()}/yr</span>
                 </div>

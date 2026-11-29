@@ -1,5 +1,6 @@
 import { Box, Check, Zap } from 'lucide-react';
 import { useState } from 'react';
+import { MIST_CARD, MIST_SHEET, MIST_TONE } from '../lib/liquidGlass';
 
 type AgentPreset = 'mcp' | 'api' | 'local';
 
@@ -39,7 +40,7 @@ export function AiAndByoaSection() {
 
         <div className="mt-7 grid gap-7 lg:grid-cols-2">
           {/* Tile 1: Shared Team AI (Naked Top Icon + Matched Accent Phrase) */}
-          <div className="flex flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-8 sm:p-10">
+          <div className={`flex flex-col justify-between p-8 sm:p-10 ${MIST_CARD} ${MIST_TONE.peach}`}>
             <div>
               <Zap className="h-9 w-9 stroke-[1.75] text-[#d96518]" aria-hidden="true" />
 
@@ -67,8 +68,8 @@ export function AiAndByoaSection() {
               </ul>
             </div>
 
-            <div className="mt-9 rounded-2xl bg-white p-5">
-              <div className="flex items-center justify-between text-xs text-[#6e6e73]">
+            <div className={`mt-9 rounded-2xl p-5 ${MIST_SHEET}`}>
+              <div className="flex items-center justify-between text-xs text-[#515154]">
                 <span>Effective rate across 15 teammates</span>
                 <span className="font-bold text-[#1d1d1f]">$0.33 / user / month</span>
               </div>
@@ -79,7 +80,7 @@ export function AiAndByoaSection() {
           </div>
 
           {/* Tile 2: Bring Your Own Agent (Naked Top Icon + Matched Accent Phrase) */}
-          <div className="flex flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-8 sm:p-10">
+          <div className={`flex flex-col justify-between p-8 sm:p-10 ${MIST_CARD} ${MIST_TONE.teal}`}>
             <div>
               <Box className="h-9 w-9 stroke-[1.75] text-[#0e8a92]" aria-hidden="true" />
 
@@ -91,7 +92,7 @@ export function AiAndByoaSection() {
                 models with granular mailbox permissions and human-in-the-loop safety.
               </p>
 
-              <div className="mt-6 inline-flex flex-wrap gap-1.5 rounded-full bg-white p-1">
+              <div className="mt-6 inline-flex flex-wrap gap-1.5 rounded-full border border-white/70 bg-white/45 p-1">
                 {(
                   [
                     ['mcp', 'MCP Bridge'],
@@ -105,8 +106,8 @@ export function AiAndByoaSection() {
                     onClick={() => setPreset(id)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                       preset === id
-                        ? 'bg-[#f5f5f7] text-[#1d1d1f] shadow-sm'
-                        : 'text-[#6e6e73] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]'
+                        ? 'bg-white text-[#1d1d1f] shadow-sm'
+                        : 'text-[#515154] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]'
                     } focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]`}
                   >
                     {label}
@@ -114,10 +115,10 @@ export function AiAndByoaSection() {
                 ))}
               </div>
 
-              <div className="mt-5 rounded-2xl bg-white p-5 font-mono text-xs leading-relaxed text-[#1d1d1f]">
+              <div className={`mt-5 rounded-2xl p-5 font-mono text-xs leading-relaxed text-[#1d1d1f] ${MIST_SHEET}`}>
                 {preset === 'mcp' && (
                   <div className="space-y-1">
-                    <p className="text-[#6e6e73]">// Model Context Protocol</p>
+                    <p className="text-[#515154]">// Model Context Protocol</p>
                     <p>server: &quot;https://agents.yourcompany.uk/mcp&quot;</p>
                     <p>permissions: [&quot;support@:read&quot;, &quot;support@:draft&quot;]</p>
                     <p className="text-[#0e8a92]">require_human_send_approval: true</p>
@@ -125,7 +126,7 @@ export function AiAndByoaSection() {
                 )}
                 {preset === 'api' && (
                   <div className="space-y-1">
-                    <p className="text-[#6e6e73]">// Your Own Provider Key</p>
+                    <p className="text-[#515154]">// Your Own Provider Key</p>
                     <p>provider: &quot;anthropic&quot; | &quot;openai&quot; | &quot;gemini&quot;</p>
                     <p>billing: &quot;your_provider_account&quot;</p>
                     <p className="text-[#0e8a92]">seat_limit: &quot;unlimited_team_accounts&quot;</p>
@@ -133,7 +134,7 @@ export function AiAndByoaSection() {
                 )}
                 {preset === 'local' && (
                   <div className="space-y-1">
-                    <p className="text-[#6e6e73]">// Private Self-Hosted Inference</p>
+                    <p className="text-[#515154]">// Private Self-Hosted Inference</p>
                     <p>endpoint: &quot;https://llm.internal.corp/v1&quot;</p>
                     <p>transport: &quot;mutual_tls_verified&quot;</p>
                     <p className="text-[#0e8a92]">external_data_egress: &quot;none&quot;</p>
@@ -142,7 +143,7 @@ export function AiAndByoaSection() {
               </div>
             </div>
 
-            <div className="mt-8 flex items-center justify-between border-t border-black/[0.06] pt-4 text-xs text-[#6e6e73]">
+            <div className="mt-8 flex items-center justify-between border-t border-black/[0.06] pt-4 text-xs text-[#515154]">
               <span>Per-mailbox scoped tokens &amp; instant revoke</span>
               <span className="font-semibold text-[#0e8a92]">Open Standard</span>
             </div>
