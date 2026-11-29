@@ -28,7 +28,12 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
 import { FLORA_PALETTES } from '../lib/glitchFloraGenerator';
-import { LIQUID_GLASS_WINDOW, APPLE_DARK_PILL_BTN } from '../lib/liquidGlass';
+import {
+  APPLE_DARK_PILL_BTN,
+  LIQUID_GLASS_WINDOW,
+  MIST_CARD,
+  MIST_TONE,
+} from '../lib/liquidGlass';
 import { GlitchFloraScene } from './GlitchFloraScene';
 
 interface HeroSectionProps {
@@ -43,6 +48,7 @@ const DOMAIN_PATTERN = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z]{
 const HIGHLIGHT_CARDS = [
   {
     id: 'bulk',
+    tone: MIST_TONE.indigo,
     icon: Users,
     accentText: 'text-[#7c5ce6]',
     before: 'Start with ',
@@ -53,6 +59,7 @@ const HIGHLIGHT_CARDS = [
   },
   {
     id: 'ai',
+    tone: MIST_TONE.peach,
     icon: Zap,
     accentText: 'text-[#d96518]',
     before: 'Unlock ',
@@ -63,6 +70,7 @@ const HIGHLIGHT_CARDS = [
   },
   {
     id: 'byoa',
+    tone: MIST_TONE.teal,
     icon: Box,
     accentText: 'text-[#0e8a92]',
     before: 'Connect ',
@@ -649,7 +657,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               return (
                 <article
                   key={card.id}
-                  className="relative flex min-h-[240px] flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-7 sm:p-8 lg:col-span-4"
+                  className={`flex min-h-[240px] flex-col justify-between p-7 sm:p-8 lg:col-span-4 ${MIST_CARD} ${card.tone}`}
                 >
                   <div>
                     <Icon
