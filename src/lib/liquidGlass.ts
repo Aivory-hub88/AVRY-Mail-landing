@@ -28,7 +28,7 @@ export const APPLE_GLASS_PILL_BTN =
  */
 export const MIST_CARD =
   'relative isolate overflow-clip rounded-[30px] border border-white/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_20px_44px_-24px_rgba(15,23,42,0.18)] ' +
-  "before:pointer-events-none before:absolute before:-inset-24 before:-z-[2] before:bg-[url('/visuals/mail-mist.jpg')] before:bg-cover before:bg-no-repeat before:blur-[48px] before:brightness-[1.04] before:saturate-[1.45] before:content-[''] " +
+  "before:pointer-events-none before:absolute before:-inset-24 before:-z-[2] before:bg-[url('/visuals/mail-mist-snow.jpg')] before:bg-cover before:bg-no-repeat before:blur-[48px] before:brightness-[1.04] before:saturate-[1.45] before:content-[''] " +
   "after:pointer-events-none after:absolute after:inset-0 after:-z-[1] after:rounded-[inherit] after:bg-[linear-gradient(160deg,rgba(255,255,255,0.54),rgba(255,255,255,0.34))] after:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.72)] after:content-['']";
 
 export const MIST_TONE = {
