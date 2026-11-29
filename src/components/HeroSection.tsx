@@ -272,7 +272,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
 
               <div className="relative z-10 mb-5 flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full border border-white/75 bg-white/65 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#1d1d1f]/80 backdrop-blur-xl">
-                  Aivory Desktop · Liquid Glass
+                  Aivory Mail · Signature Inbox
                 </span>
 
                 <div className="flex items-center gap-1 rounded-full border border-white/75 bg-white/65 p-1 backdrop-blur-xl">
