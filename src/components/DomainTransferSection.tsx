@@ -85,9 +85,11 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                   type="button"
                   onClick={() => setActiveStep(idx)}
                   aria-current={active ? 'step' : undefined}
-                  className={`w-full p-6 text-left transition-[box-shadow,transform] duration-150 ease-out-expo active:scale-[0.99] ${MIST_CARD} ${item.tone} ${
-                    active ? 'ring-2 ring-[#0066cc]' : ''
-                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]`}
+                  className={`w-full p-6 text-left transition-[box-shadow,transform,opacity] duration-200 ease-out-expo active:scale-[0.99] ${MIST_CARD} ${item.tone} ${
+                    active
+                      ? 'lg:translate-x-2 !shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_24px_-18px_rgba(45,60,90,0.22)]'
+                      : 'opacity-60 !shadow-none [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90'
+                  } focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5a6e8c]`}
                 >
                   <div className="flex items-center justify-between">
                     <Icon className={`h-7 w-7 stroke-[1.75] ${item.accent}`} aria-hidden="true" />

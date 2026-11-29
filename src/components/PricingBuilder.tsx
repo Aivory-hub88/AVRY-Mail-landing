@@ -133,7 +133,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                     key={pack.title}
                     className={`flex flex-col justify-between rounded-2xl p-5 transition-shadow duration-150 ${MIST_SHEET} ${
                       pack.count > 0
-                        ? 'ring-2 ring-[#0066cc]'
+                        ? '!bg-white !bg-none !shadow-[0_8px_20px_-16px_rgba(45,60,90,0.22)]'
                         : ''
                     }`}
                   >
