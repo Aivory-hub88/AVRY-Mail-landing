@@ -85,10 +85,8 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                   type="button"
                   onClick={() => setActiveStep(idx)}
                   aria-current={active ? 'step' : undefined}
-                  className={`w-full border p-6 text-left transition-[border-color,background-color,transform] duration-150 ease-out-expo active:scale-[0.99] ${
-                    active
-                      ? `${MIST_CARD} ${item.tone}`
-                      : 'rounded-[30px] border-black/[0.08] bg-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#f5f5f7]/55'
+                  className={`w-full p-6 text-left transition-[box-shadow,transform] duration-150 ease-out-expo active:scale-[0.99] ${MIST_CARD} ${item.tone} ${
+                    active ? 'ring-2 ring-[#0066cc]' : ''
                   } focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]`}
                 >
                   <div className="flex items-center justify-between">
