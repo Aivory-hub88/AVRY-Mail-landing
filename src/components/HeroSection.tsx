@@ -28,12 +28,7 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
 import { FLORA_PALETTES } from '../lib/glitchFloraGenerator';
-import {
-  APPLE_DARK_PILL_BTN,
-  LIQUID_GLASS_WINDOW,
-  MIST_CARD,
-  MIST_TONE,
-} from '../lib/liquidGlass';
+import { LIQUID_GLASS_WINDOW, APPLE_DARK_PILL_BTN } from '../lib/liquidGlass';
 import { GlitchFloraScene } from './GlitchFloraScene';
 
 interface HeroSectionProps {
@@ -48,7 +43,6 @@ const DOMAIN_PATTERN = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z]{
 const HIGHLIGHT_CARDS = [
   {
     id: 'bulk',
-    tone: MIST_TONE.indigo,
     icon: Users,
     accentText: 'text-[#7c5ce6]',
     before: 'Start with ',
@@ -59,7 +53,6 @@ const HIGHLIGHT_CARDS = [
   },
   {
     id: 'ai',
-    tone: MIST_TONE.peach,
     icon: Zap,
     accentText: 'text-[#d96518]',
     before: 'Unlock ',
@@ -70,7 +63,6 @@ const HIGHLIGHT_CARDS = [
   },
   {
     id: 'byoa',
-    tone: MIST_TONE.teal,
     icon: Box,
     accentText: 'text-[#0e8a92]',
     before: 'Connect ',
@@ -132,7 +124,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
         className="relative overflow-hidden pb-16 pt-16 sm:pb-24 sm:pt-24"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 38%, rgba(255, 255, 255, 0.72) 82%, #ffffff 100%), url('/hero-mail-bg.jpeg') center center / cover no-repeat, #ffffff",
+            "linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.12) 78%, rgba(255, 255, 255, 0.92) 96%, #ffffff 100%), url('/visuals/hero-mail-bg.jpeg') center 65% / cover no-repeat, #ffffff",
         }}
       >
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
@@ -156,7 +148,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
 
           <p className="mx-auto mt-4 max-w-2xl text-[17px] font-light leading-[1.45] tracking-[-0.012em] text-[#111214]/70 sm:mt-5 sm:text-[22px]">
             <span className="font-normal text-[#111214]">
-              15 smart, private mailboxes for $15 a year
+              15 smart, encrypted mailboxes for $15 a year
             </span>{' '}
             give your company @yourdomain email without per-person fees, with{' '}
             <span className="font-normal text-[#111214]">
@@ -201,13 +193,13 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
                   enterKeyHint="done"
                   aria-invalid={touched && Boolean(error)}
                   aria-describedby="hero-domain-hint"
-                  className="min-h-12 w-full bg-transparent px-2 py-2.5 pr-4 text-base text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none"
+                  className="min-h-12 w-full bg-transparent px-2 py-2.5 pr-4 text-base font-normal text-[#1d1d1f] placeholder:font-light placeholder:text-[#86868b] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] ${APPLE_DARK_PILL_BTN}`}
+                className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] ${APPLE_DARK_PILL_BTN}`}
               >
                 Claim 15 Accounts
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -218,8 +210,8 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               id="hero-domain-hint"
               role="status"
               aria-live="polite"
-              className={`mt-3 text-xs ${
-                error ? 'font-medium text-[#d96518]' : 'text-[#86868b]'
+              className={`mt-3 text-xs font-light ${
+                error ? 'font-normal text-[#d96518]' : 'text-[#111214]/65'
               }`}
             >
               {error
@@ -277,7 +269,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
 
               <div className="relative z-10 mb-5 flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full border border-white/75 bg-white/65 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#1d1d1f]/80 backdrop-blur-xl">
-                  Aivory Mail · Signature Inbox
+                  Aivory Desktop · Liquid Glass
                 </span>
 
                 <div className="flex items-center gap-1 rounded-full border border-white/75 bg-white/65 p-1 backdrop-blur-xl">
@@ -520,7 +512,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
                             {
                               sender: 'elena@meridian.co.uk',
                               subj: 'Executed shareholder agreement',
-                              snippet: '— Signed PDF attached for your records…',
+                              snippet: '— Signed PDF encrypted with zero-access key…',
                               time: '01:39 PM',
                               unread: true,
                             },
@@ -647,10 +639,10 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               />
               <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/[0.08] via-black/[0.02] to-transparent px-6 pb-5 pt-10">
                 <span className="text-xs font-semibold tracking-[-0.01em] text-[#1d1d1f]">
-                  Private Inbox
+                  Zero-Access Vault
                 </span>
                 <span className="rounded-full bg-white/80 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1d1d1f]/80 backdrop-blur-md">
-                  Your Own Domain
+                  End-to-End Encrypted
                 </span>
               </figcaption>
             </figure>
@@ -662,7 +654,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               return (
                 <article
                   key={card.id}
-                  className={`flex min-h-[240px] flex-col justify-between p-7 sm:p-8 lg:col-span-4 ${MIST_CARD} ${card.tone}`}
+                  className="relative flex min-h-[240px] flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-7 sm:p-8 lg:col-span-4"
                 >
                   <div>
                     <Icon
