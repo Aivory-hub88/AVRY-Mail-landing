@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
 import { FLORA_PALETTES } from '../lib/glitchFloraGenerator';
-import { LIQUID_GLASS_WINDOW, APPLE_DARK_PILL_BTN } from '../lib/liquidGlass';
+import { LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
 import { GlitchFloraScene } from './GlitchFloraScene';
 
 interface HeroSectionProps {
@@ -148,7 +148,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
 
           <p className="mx-auto mt-4 max-w-2xl text-[17px] font-light leading-[1.45] tracking-[-0.012em] text-[#111214]/70 sm:mt-5 sm:text-[22px]">
             <span className="font-normal text-[#111214]">
-              15 smart, encrypted mailboxes for $15 a year
+              15 smart, private mailboxes for $15 a year
             </span>{' '}
             give your company @yourdomain email without per-person fees, with{' '}
             <span className="font-normal text-[#111214]">
@@ -169,41 +169,43 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               Your custom domain name
             </label>
 
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-white/75 sm:bg-white/80 sm:p-1.5 sm:shadow-[0_14px_40px_-14px_rgba(15,23,42,0.18)] sm:backdrop-blur-xl sm:focus-within:border-[#0066cc] sm:focus-within:bg-white">
-              <div className="relative flex flex-1 items-center rounded-full border border-white/75 bg-white/85 backdrop-blur-xl focus-within:border-[#0066cc] focus-within:bg-white sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none pl-4 font-mono text-sm font-light text-[#6e6e73]"
-                >
-                  team@
-                </span>
-                <input
-                  ref={inputRef}
-                  id="hero-domain-input"
-                  name="domain"
-                  type="text"
-                  value={domain}
-                  onChange={(e) => handleChange(e.target.value)}
-                  onBlur={handleBlur}
-                  placeholder="yourcompany.com"
-                  autoComplete="off"
-                  autoCorrect="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  enterKeyHint="done"
-                  aria-invalid={touched && Boolean(error)}
-                  aria-describedby="hero-domain-hint"
-                  className="min-h-12 w-full bg-transparent px-2 py-2.5 pr-4 text-base font-normal text-[#1d1d1f] placeholder:font-light placeholder:text-[#86868b] focus:outline-none"
-                />
-              </div>
+            <div className="aivory-input-halo">
+              <div className="aivory-input-glass flex flex-col gap-2.5 rounded-3xl p-2 sm:flex-row sm:items-center sm:rounded-full sm:p-1.5">
+                <div className="relative flex flex-1 items-center rounded-full bg-transparent">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none pl-4 font-mono text-sm font-light text-[#4a5063]"
+                  >
+                    team@
+                  </span>
+                  <input
+                    ref={inputRef}
+                    id="hero-domain-input"
+                    name="domain"
+                    type="text"
+                    value={domain}
+                    onChange={(e) => handleChange(e.target.value)}
+                    onBlur={handleBlur}
+                    placeholder="yourcompany.com"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="done"
+                    aria-invalid={touched && Boolean(error)}
+                    aria-describedby="hero-domain-hint"
+                    className="min-h-12 w-full bg-transparent px-2 py-2.5 pr-4 text-base font-normal text-[#1f2747] placeholder:font-light placeholder:text-[#4a5063] focus:outline-none"
+                  />
+                </div>
 
-              <button
-                type="submit"
-                className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] ${APPLE_DARK_PILL_BTN}`}
-              >
-                Claim 15 Accounts
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <button
+                  type="submit"
+                  className="aivory-cta-glass inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4a9a]"
+                >
+                  Claim 15 Accounts
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <p
