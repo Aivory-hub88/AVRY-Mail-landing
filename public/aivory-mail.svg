@@ -1,67 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="flapGrad" x1="20" y1="20" x2="490" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE066" />
-      <stop offset="48%" stop-color="#FF7E1D" />
-      <stop offset="100%" stop-color="#E62424" />
+    <!-- Smooth 3-band gradients for the top envelope flap -->
+    <linearGradient id="bandLeft" x1="12" y1="60" x2="175" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE47A" />
+      <stop offset="100%" stop-color="#F5B638" />
     </linearGradient>
-    <radialGradient id="flapGlow" cx="0.38" cy="0.32" r="0.65">
-      <stop offset="0%" stop-color="#FFF5C4" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#FFF5C4" stop-opacity="0" />
+    <linearGradient id="bandMid" x1="175" y1="0" x2="338" y2="325" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9429" />
+      <stop offset="100%" stop-color="#FF5E00" />
+    </linearGradient>
+    <linearGradient id="bandRight" x1="338" y1="60" x2="500" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F23B29" />
+      <stop offset="100%" stop-color="#C80815" />
+    </linearGradient>
+    <radialGradient id="flapSheen" cx="0.5" cy="0.25" r="0.65">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="leftFoldGrad" x1="12" y1="180" x2="495" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6E6A75" />
-      <stop offset="100%" stop-color="#353744" />
+
+    <!-- Soft-gradient left fold and obsidian body -->
+    <linearGradient id="leftFoldGrad" x1="12" y1="180" x2="496" y2="504" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#706B78" />
+      <stop offset="100%" stop-color="#363846" />
     </linearGradient>
-    <linearGradient id="bodyGrad" x1="160" y1="185" x2="490" y2="505" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#282D42" />
-      <stop offset="55%" stop-color="#141724" />
-      <stop offset="100%" stop-color="#0B0D14" />
+    <linearGradient id="bodyGrad" x1="160" y1="184" x2="496" y2="508" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272C40" />
+      <stop offset="55%" stop-color="#131622" />
+      <stop offset="100%" stop-color="#090B12" />
     </linearGradient>
     <radialGradient id="bodySheen" cx="0.72" cy="0.28" r="0.7">
-      <stop offset="0%" stop-color="#6E7CA8" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#6E7CA8" stop-opacity="0" />
+      <stop offset="0%" stop-color="#7382B0" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#7382B0" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="aMarkGrad" x1="270" y1="325" x2="445" y2="455" gradientUnits="userSpaceOnUse">
+    <linearGradient id="aAvatarGrad" x1="40" y1="90" x2="470" y2="430" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="100%" stop-color="#DCE3F5" />
     </linearGradient>
+
+    <!-- Mathematically smooth rounded-pentagon envelope silhouette -->
+    <clipPath id="envelopeTopClip">
+      <path d="M 232 16 Q 256 2 280 16 L 474 132 Q 500 148 500 178 L 500 220 L 256 336 L 12 220 L 12 178 Q 12 148 38 132 Z" />
+    </clipPath>
+    <clipPath id="envelopeBodyClip">
+      <rect x="12" y="130" width="488" height="376" rx="48" ry="48" />
+    </clipPath>
   </defs>
 
-  <!-- Inner & Top Envelope Flap (Smooth Soft-Gradient Amber -> Tangerine -> Crimson) -->
-  <path
-    d="M11.3,180.7l245,149.4,245-149.4s3.3-49.1-43.2-51.1H53.8s-43.8,0-43.2,51.1h.7Z"
-    fill="url(#flapGrad)"
-  />
-  <path
-    d="M272.2,8c-11.3-7.3-25.9-7.3-37.9,0L33.8,130.2c-29.9,17.9-19.3,64.4,15.9,67.1,35.2,2.7,0,0,1.3,0h404.4s24.6,0,36.5-21.9c12-21.9,2-31.9-12-40.5L271.6,8h.7Z"
-    fill="url(#flapGrad)"
-  />
-  <path
-    d="M272.2,8c-11.3-7.3-25.9-7.3-37.9,0L33.8,130.2c-29.9,17.9-19.3,64.4,15.9,67.1,35.2,2.7,0,0,1.3,0h404.4s24.6,0,36.5-21.9c12-21.9,2-31.9-12-40.5L271.6,8h.7Z"
-    fill="url(#flapGlow)"
-  />
+  <!-- Top 3-stripe flap with smooth clip & soft gradients -->
+  <g clip-path="url(#envelopeTopClip)">
+    <rect x="0" y="0" width="176" height="350" fill="url(#bandLeft)" />
+    <rect x="176" y="0" width="160" height="350" fill="url(#bandMid)" />
+    <rect x="336" y="0" width="176" height="350" fill="url(#bandRight)" />
+    <rect x="0" y="0" width="512" height="350" fill="url(#flapSheen)" />
+  </g>
 
-  <!-- Left Envelope Fold -->
-  <path
-    d="M257,329.4l243.7,146.8s-12,33.2-47.1,33.2H60.4s-45.8,4-49.8-43.2V180l246.4,150.1h0v-.7Z"
-    fill="url(#leftFoldGrad)"
-  />
+  <!-- Envelope Lower Body & Left Fold (smooth rounded bottom corners) -->
+  <g clip-path="url(#envelopeBodyClip)">
+    <!-- Left Fold -->
+    <path d="M 12 178 L 256 326 L 500 474 L 500 512 L 12 512 Z" fill="url(#leftFoldGrad)" />
+    <!-- Main Right/Bottom Body -->
+    <path d="M 500 178 L 256 326 L 12 474 L 12 512 L 500 512 Z" fill="url(#bodyGrad)" />
+    <path d="M 500 178 L 256 326 L 12 474 L 12 512 L 500 512 Z" fill="url(#bodySheen)" />
+  </g>
 
-  <!-- Main Envelope Body -->
-  <path
-    d="M254.3,329.4L10.6,476.2s12,33.2,47.1,33.2h393.1s45.8,4,49.8-43.2V180l-246.4,150.1h0v-.7Z"
-    fill="url(#bodyGrad)"
-  />
-  <path
-    d="M254.3,329.4L10.6,476.2s12,33.2,47.1,33.2h393.1s45.8,4,49.8-43.2V180l-246.4,150.1h0v-.7Z"
-    fill="url(#bodySheen)"
-  />
-
-  <!-- Aivory A Monogram -->
-  <path
-    d="M392.4,325.4c-43.8,0-55.1,6.6-72.4,35.2l-51.1,84.3c-2,3.3-4,6.6-6,10h28.6c19.3-17.3,27.2-23.9,47.1-34.5l78.4-43.8v79h25.9v-130.2s-50.5,0-50.5,0ZM344,397.2c-8,2-15.3,4.6-22.6,7.3l14.6-24.6c23.2-37.9,32.5-31.9,81-31.9v28.6l-73,21.3h0v-.7Z"
-    fill="url(#aMarkGrad)"
-  />
+  <!-- New Aivory A Avatar -->
+  <g transform="translate(268, 304) scale(0.375)">
+    <path
+      d="M347.7,92.2c-110.6,0-139.1,16.8-182.6,88.9L36.6,394.3c-5.3,7.9-10.4,16.4-15.3,25.5h0s0,0,0,0h0s71.2,0,71.2,0h.5l.5-.9c48.1-42,68-59.5,118.1-86.5l197.3-111.1v198.5h65.8V92.2h-126.9ZM225.5,274c-19.7,5.5-38.7,11.1-57,18l36.4-61.7c58.4-94.8,82.1-81,203.9-81v71.8l-183.4,52.9Z"
+      fill="url(#aAvatarGrad)"
+    />
+  </g>
 </svg>
