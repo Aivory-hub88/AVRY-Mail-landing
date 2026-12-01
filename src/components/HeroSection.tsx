@@ -207,18 +207,16 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               </div>
             </div>
 
-            <p
-              id="hero-domain-hint"
-              role="status"
-              aria-live="polite"
-              className={`mt-3 text-xs font-light ${
-                error ? 'font-normal text-[#d96518]' : 'text-[#111214]/65'
-              }`}
-            >
-              {error
-                ? error
-                : '$15/year includes 15 accounts. Add +1 ($0.50), +5 ($2), or +10 ($5) per year.'}
-            </p>
+            {error && (
+              <p
+                id="hero-domain-hint"
+                role="status"
+                aria-live="polite"
+                className="mt-3 text-xs font-normal text-[#d96518]"
+              >
+                {error}
+              </p>
+            )}
           </form>
 
           {/* Apple Signature #0066cc Action Links */}
