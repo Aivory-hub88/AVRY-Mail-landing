@@ -44,9 +44,9 @@ export function MailboxesIcon({ className = 'h-9 w-9', ...props }: IconProps) {
 export function AiSparkleIcon({ className = 'h-9 w-9', ...props }: IconProps) {
   const id = useId();
   return (
-    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true" {...props}>
+    <svg viewBox="0 0 44 34" fill="none" className={className} aria-hidden="true" {...props}>
       <defs>
-        <linearGradient id={`${id}-g1`} x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${id}-g1`} x1="2" y1="2" x2="42" y2="32" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#F45D5D" />
           <stop offset="32%" stopColor="#F9B738" />
           <stop offset="65%" stopColor="#35C37D" />
@@ -58,14 +58,24 @@ export function AiSparkleIcon({ className = 'h-9 w-9', ...props }: IconProps) {
           <stop offset="100%" stopColor="#3284FF" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <path
-        d="M20 3.5C20.55 13.6 26.4 19.45 36.5 20C26.4 20.55 20.55 26.4 20 36.5C19.45 26.4 13.6 20.55 3.5 20C13.6 19.45 19.45 13.6 20 3.5Z"
-        fill={`url(#${id}-g1)`}
-      />
-      <path
-        d="M20 3.5C20.55 13.6 26.4 19.45 36.5 20C26.4 20.55 20.55 26.4 20 36.5C19.45 26.4 13.6 20.55 3.5 20C13.6 19.45 19.45 13.6 20 3.5Z"
-        fill={`url(#${id}-g2)`}
-      />
+      <g transform="translate(1.5, 2)">
+        <path
+          d="M6.92904e-07 29.5566L12.8992 8.08315C16.818 1.63296 19.3488 0.0816498 29.309 0.0816498H40.7387V29.5566H34.8606V5.22547C23.9207 5.22547 21.798 4.00075 16.573 12.4921L6.53125 29.5566H0.0816416H6.92904e-07Z"
+          fill={`url(#${id}-g1)`}
+        />
+        <path
+          d="M15.8383 22.3715C12.6543 23.5146 10.3684 24.3311 6.36797 29.6382H6.92904e-07C4.00039 23.1064 6.04141 18.0442 17.1445 17.5543L34.8606 17.3094L15.8383 22.4532V22.3715Z"
+          fill={`url(#${id}-g1)`}
+        />
+        <path
+          d="M6.92904e-07 29.5566L12.8992 8.08315C16.818 1.63296 19.3488 0.0816498 29.309 0.0816498H40.7387V29.5566H34.8606V5.22547C23.9207 5.22547 21.798 4.00075 16.573 12.4921L6.53125 29.5566H0.0816416H6.92904e-07Z"
+          fill={`url(#${id}-g2)`}
+        />
+        <path
+          d="M15.8383 22.3715C12.6543 23.5146 10.3684 24.3311 6.36797 29.6382H6.92904e-07C4.00039 23.1064 6.04141 18.0442 17.1445 17.5543L34.8606 17.3094L15.8383 22.4532V22.3715Z"
+          fill={`url(#${id}-g2)`}
+        />
+      </g>
     </svg>
   );
 }
