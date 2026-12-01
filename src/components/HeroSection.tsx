@@ -149,9 +149,9 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
             <span className="font-normal text-[#111214]">
               15 smart, private mailboxes for $15 a year
             </span>{' '}
-            give your company @yourdomain email without per-person fees, with{' '}
+            and{' '}
             <span className="font-normal text-[#111214]">
-              effortless setup and $5/month shared AI
+              $5/month shared AI assistant
             </span>
           </p>
 
