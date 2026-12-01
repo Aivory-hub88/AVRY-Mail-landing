@@ -1,9 +1,8 @@
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   APPLE_DARK_PILL_BTN,
   APPLE_GLASS_PILL_BTN,
-  APPLE_NAV_GLASS,
   LIQUID_GLASS_WINDOW,
 } from '../lib/liquidGlass';
 import { AivoryMailLogo } from './AivoryMailLogo';
@@ -14,60 +13,75 @@ interface NavbarProps {
 
 export function Navbar({ onOpenAuth }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 8);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   return (
-    <header className={`sticky top-0 z-40 ${APPLE_NAV_GLASS}`}>
+    <header className="fixed inset-x-0 top-0 z-40">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-20 transition-[background-color,backdrop-filter] duration-300 ease-out ${
+          !isScrolled ? 'bg-transparent' : 'bg-white/80 backdrop-blur-md'
+        }`}
+      />
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6"
+        className="relative z-10 flex h-20 w-full items-center justify-between"
+        style={{ padding: '0 clamp(1rem, 4.4vw, 4rem)' }}
       >
         <a
           href="#"
           aria-label="Aivory Mail Home"
-          className="flex items-center rounded-full py-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d1d1f]"
+          className="flex shrink-0 items-center rounded-full py-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f1f26]"
         >
           <AivoryMailLogo size="md" />
         </a>
 
-        <div className="hidden items-center gap-8 text-xs font-normal text-[#1d1d1f]/80 md:flex">
+        <div className="hidden flex-1 items-center justify-center gap-6 px-6 text-[14px] font-normal text-[#0f1f26] md:flex">
           <a
             href="#pricing"
-            className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d1d1f]"
+            className="opacity-90 transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f1f26]"
           >
             Pricing
           </a>
           <a
             href="#domain-transfer"
-            className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d1d1f]"
+            className="opacity-90 transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f1f26]"
           >
             Domain Setup
           </a>
           <a
             href="#ai-agents"
-            className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d1d1f]"
+            className="opacity-90 transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f1f26]"
           >
             Intelligence &amp; BYOA
           </a>
           <a
             href="#privacy"
-            className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d1d1f]"
+            className="opacity-90 transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f1f26]"
           >
             Privacy
           </a>
         </div>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           <button
             type="button"
             onClick={() => onOpenAuth('signin')}
-            className="rounded-full px-3 py-1.5 text-xs font-medium text-[#1d1d1f]/80 transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1d1d1f]"
+            className="inline-flex h-9 items-center rounded-full border border-[#0f1f26] bg-transparent px-[18px] text-[14px] font-normal text-[#0f1f26] transition-colors duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0f1f26]/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0f1f26]"
           >
             Sign In
           </button>
           <button
             type="button"
             onClick={() => onOpenAuth('signup')}
-            className={`rounded-full px-4 py-1.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f] ${APPLE_DARK_PILL_BTN}`}
+            className={`inline-flex h-9 items-center rounded-full px-[18px] text-[14px] font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f1f26] ${APPLE_DARK_PILL_BTN}`}
           >
             Get Started
           </button>

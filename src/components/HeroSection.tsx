@@ -121,7 +121,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
   return (
     <>
       <section
-        className="relative overflow-hidden pb-16 pt-16 sm:pb-24 sm:pt-24"
+        className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32"
         style={{
           background:
             "linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.12) 78%, rgba(255, 255, 255, 0.92) 96%, #ffffff 100%), url('/visuals/hero-mail-bg.jpeg') center 65% / cover no-repeat, #ffffff",
