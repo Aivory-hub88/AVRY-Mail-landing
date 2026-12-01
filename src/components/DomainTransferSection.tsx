@@ -64,7 +64,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
           <p className="text-[19px] font-semibold tracking-[-0.012em] text-[#1d1d1f] sm:text-[21px]">
             Effortless Domain Setup
           </p>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          <h2 className="mt-2 text-[36px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
             Your business domain
             <span className="block">Live in minutes</span>
           </h2>
@@ -115,7 +115,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                   className={`p-7 sm:p-10 ${MIST_CARD} ${item.tone}`}
                 >
                   <Icon className={`h-9 w-9 stroke-[1.75] ${item.accent}`} aria-hidden="true" />
-                  <h3 className="mt-4 text-2xl font-bold tracking-[-0.025em] text-[#1d1d1f] sm:text-3xl">
+                  <h3 className="mt-4 text-2xl font-normal tracking-[-0.025em] text-[#1d1d1f] sm:text-3xl">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#424245] sm:text-base">

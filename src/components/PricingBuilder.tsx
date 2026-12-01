@@ -59,7 +59,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
           <p className="text-[19px] font-semibold tracking-[-0.012em] text-[#1d1d1f] sm:text-[21px]">
             Simple Business Pricing
           </p>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          <h2 className="mt-2 text-[36px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
             15 business mailboxes, $15 a year
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.4] tracking-[-0.012em] text-[#6e6e73] sm:text-[21px]">
@@ -75,7 +75,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.07] pb-6">
               <div>
                 <p className="text-xs font-semibold text-[#0066cc]">Included Base Bundle</p>
-                <h3 className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-[#1d1d1f]">
+                <h3 className="mt-1 text-[22px] font-normal tracking-[-0.02em] text-[#1d1d1f]">
                   15 Business Domain Mailboxes
                 </h3>
                 <p className="mt-1 text-sm text-[#515154]">

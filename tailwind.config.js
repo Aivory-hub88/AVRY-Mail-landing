@@ -11,12 +11,11 @@ export default {
       },
       fontFamily: {
         sans: [
+          '"Manrope"',
+          '"Inter"',
           '-apple-system',
           'BlinkMacSystemFont',
-          '"SF Pro Display"',
-          '"SF Pro Text"',
           '"Helvetica Neue"',
-          'Inter',
           'system-ui',
           'sans-serif',
         ],

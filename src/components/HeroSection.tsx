@@ -128,8 +128,13 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
 
   return (
     <>
-      <section className="bg-white pb-16 pt-16 sm:pb-20 sm:pt-24">
-        {/* Apple Exact Typography Hierarchy: Bold Sentence-Case Eyebrow + Solid Bold Display + Two-Tone Subcopy */}
+      <section
+        className="relative overflow-hidden pb-16 pt-16 sm:pb-24 sm:pt-24"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.14) 38%, rgba(255, 255, 255, 0.72) 82%, #ffffff 100%), url('/hero-mail-bg.jpeg') center center / cover no-repeat, #ffffff",
+        }}
+      >
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <div className="flex justify-center">
             <img
@@ -137,24 +142,24 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               alt="Aivory Mail"
               width={84}
               height={84}
-              className="h-[72px] w-[72px] object-contain sm:h-[84px] sm:w-[84px]"
+              className="h-[72px] w-[72px] object-contain drop-shadow-[0_12px_28px_rgba(15,23,42,0.12)] sm:h-[84px] sm:w-[84px]"
             />
           </div>
 
           <h1
             id="hero-domain-heading"
-            className="mt-4 text-[30px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[60px] lg:text-[68px]"
+            className="mt-4 text-[32px] font-normal tracking-[-0.03em] leading-[1.08] text-[#111214] sm:text-[60px] lg:text-[68px]"
           >
             Smart business email
-            <span className="block">Without the per-seat tax</span>
+            <span className="block font-light text-[#111214]/85">Without the per-seat tax</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-[17px] font-normal leading-[1.42] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:text-[23px]">
-            <span className="font-medium text-[#1d1d1f]">
+          <p className="mx-auto mt-4 max-w-2xl text-[17px] font-light leading-[1.45] tracking-[-0.012em] text-[#111214]/70 sm:mt-5 sm:text-[22px]">
+            <span className="font-normal text-[#111214]">
               15 smart, private mailboxes for $15 a year
             </span>{' '}
             give your company @yourdomain email without per-person fees, with{' '}
-            <span className="font-medium text-[#1d1d1f]">
+            <span className="font-normal text-[#111214]">
               effortless setup and $5/month shared AI
             </span>
           </p>
@@ -172,11 +177,11 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
               Your custom domain name
             </label>
 
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-black/[0.12] sm:bg-[#f5f5f7] sm:p-1.5 sm:focus-within:border-[#0066cc] sm:focus-within:bg-white">
-              <div className="relative flex flex-1 items-center rounded-full border border-black/[0.12] bg-[#f5f5f7] focus-within:border-[#0066cc] focus-within:bg-white sm:border-0 sm:bg-transparent">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-white/75 sm:bg-white/80 sm:p-1.5 sm:shadow-[0_14px_40px_-14px_rgba(15,23,42,0.18)] sm:backdrop-blur-xl sm:focus-within:border-[#0066cc] sm:focus-within:bg-white">
+              <div className="relative flex flex-1 items-center rounded-full border border-white/75 bg-white/85 backdrop-blur-xl focus-within:border-[#0066cc] focus-within:bg-white sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none pl-4 font-mono text-sm text-[#86868b]"
+                  className="pointer-events-none pl-4 font-mono text-sm font-light text-[#6e6e73]"
                 >
                   team@
                 </span>
@@ -249,7 +254,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
       <section className="bg-white pb-20 pt-6 sm:pb-24 sm:pt-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
-            <h2 className="text-[34px] font-semibold tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
+            <h2 className="text-[34px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
               Modern business email, at a glance
             </h2>
             <a
@@ -664,7 +669,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
                       className={`h-9 w-9 stroke-[1.75] ${card.accentText}`}
                       aria-hidden="true"
                     />
-                    <h3 className="mt-5 pr-6 text-[21px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
+                    <h3 className="mt-5 pr-6 text-[21px] font-normal leading-[1.24] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
                       {card.before}
                       <span className={card.accentText}>{card.highlight}</span>
                       {card.after}

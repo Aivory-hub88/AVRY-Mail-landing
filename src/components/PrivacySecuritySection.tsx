@@ -36,7 +36,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
   return (
     <section id="privacy" className="bg-white pb-20 pt-10 sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="text-[34px] font-semibold tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
+        <h2 className="text-[34px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
           Privacy that works quietly for your business
         </h2>
 
@@ -44,7 +44,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
         <article className={`mt-10 grid md:grid-cols-2 ${MIST_CARD} ${MIST_TONE.sky}`}>
           <div className="flex flex-col justify-center p-8 sm:p-12">
             <Shield className="h-9 w-9 stroke-[1.75] text-[#0e8a92]" aria-hidden="true" />
-            <h3 className="mt-5 text-[24px] font-semibold leading-[1.16] tracking-[-0.024em] text-[#1d1d1f] sm:text-[30px]">
+            <h3 className="mt-5 text-[24px] font-normal leading-[1.16] tracking-[-0.024em] text-[#1d1d1f] sm:text-[30px]">
               Trackers stop at the door{' '}
               <span className="text-[#0e8a92]">Client trust stays intact</span>
             </h3>
@@ -77,7 +77,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
               >
                 <div>
                   <Icon className="h-9 w-9 stroke-[1.75] text-[#1d1d1f]" aria-hidden="true" />
-                  <h3 className="mt-5 text-[21px] font-bold leading-[1.2] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
+                  <h3 className="mt-5 text-[21px] font-normal leading-[1.2] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
                     {card.title}
                   </h3>
                   <p className="mt-3 text-[14px] leading-[1.52] text-[#424245] sm:text-[15px]">

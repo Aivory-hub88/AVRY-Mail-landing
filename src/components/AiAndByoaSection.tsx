@@ -14,7 +14,7 @@ export function AiAndByoaSection() {
           <p className="text-[19px] font-semibold tracking-[-0.012em] text-[#1d1d1f] sm:text-[21px]">
             Smart Workspace AI
           </p>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          <h2 className="mt-2 text-[36px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
             One $5/mo smart assistant
             <span className="block">Or bring your own agent</span>
           </h2>
@@ -44,7 +44,7 @@ export function AiAndByoaSection() {
             <div>
               <Zap className="h-9 w-9 stroke-[1.75] text-[#d96518]" aria-hidden="true" />
 
-              <h3 className="mt-5 text-[22px] font-semibold leading-[1.2] tracking-[-0.022em] text-[#1d1d1f] sm:text-[26px]">
+              <h3 className="mt-5 text-[22px] font-normal leading-[1.2] tracking-[-0.022em] text-[#1d1d1f] sm:text-[26px]">
                 Activate <span className="text-[#d96518]">$5/month shared AI</span> across every
                 account
               </h3>
@@ -84,7 +84,7 @@ export function AiAndByoaSection() {
             <div>
               <Box className="h-9 w-9 stroke-[1.75] text-[#0e8a92]" aria-hidden="true" />
 
-              <h3 className="mt-5 text-[22px] font-semibold leading-[1.2] tracking-[-0.022em] text-[#1d1d1f] sm:text-[26px]">
+              <h3 className="mt-5 text-[22px] font-normal leading-[1.2] tracking-[-0.022em] text-[#1d1d1f] sm:text-[26px]">
                 Connect <span className="text-[#0e8a92]">your own AI agent</span> for $0
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">
