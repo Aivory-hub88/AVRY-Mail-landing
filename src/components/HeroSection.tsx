@@ -22,13 +22,12 @@ import {
   Sparkles,
   Star,
   Trash2,
-  Users,
   X,
-  Zap,
 } from 'lucide-react';
 import { type FormEvent, useRef, useState } from 'react';
 import { FLORA_PALETTES } from '../lib/glitchFloraGenerator';
 import { LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
+import { AgentNodeIcon, AiSparkleIcon, MailboxesIcon } from './AivoryMailIcons';
 import { GlitchFloraScene } from './GlitchFloraScene';
 
 interface HeroSectionProps {
@@ -43,8 +42,8 @@ const DOMAIN_PATTERN = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z]{
 const HIGHLIGHT_CARDS = [
   {
     id: 'bulk',
-    icon: Users,
-    accentText: 'text-[#7c5ce6]',
+    icon: MailboxesIcon,
+    accentText: 'text-[#4F8BFF]',
     before: 'Start with ',
     highlight: '15 business mailboxes',
     after: ' for $15 a year',
@@ -53,7 +52,7 @@ const HIGHLIGHT_CARDS = [
   },
   {
     id: 'ai',
-    icon: Zap,
+    icon: AiSparkleIcon,
     accentText: 'text-[#d96518]',
     before: 'Unlock ',
     highlight: '$5/month smart AI',
@@ -63,7 +62,7 @@ const HIGHLIGHT_CARDS = [
   },
   {
     id: 'byoa',
-    icon: Box,
+    icon: AgentNodeIcon,
     accentText: 'text-[#0e8a92]',
     before: 'Connect ',
     highlight: 'your own AI agent',
@@ -659,10 +658,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
                   className="relative flex min-h-[240px] flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-7 sm:p-8 lg:col-span-4"
                 >
                   <div>
-                    <Icon
-                      className={`h-9 w-9 stroke-[1.75] ${card.accentText}`}
-                      aria-hidden="true"
-                    />
+                    <Icon className="h-10 w-10" aria-hidden="true" />
                     <h3 className="mt-5 pr-6 text-[21px] font-normal leading-[1.24] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
                       {card.before}
                       <span className={card.accentText}>{card.highlight}</span>

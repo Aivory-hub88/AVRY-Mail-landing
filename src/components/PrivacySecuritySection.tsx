@@ -1,5 +1,5 @@
-import { ChevronRight, Fingerprint, Layers, Shield } from 'lucide-react';
-import { MIST_CARD, MIST_TONE } from '../lib/liquidGlass';
+import { ChevronRight } from 'lucide-react';
+import { DnsShieldIcon, PasskeyIcon, VaultLayersIcon } from './AivoryMailIcons';
 
 interface PrivacySecuritySectionProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
@@ -7,25 +7,22 @@ interface PrivacySecuritySectionProps {
 
 const VALUE_CARDS = [
   {
-    icon: Shield,
-    title: 'Private by choice',
-    tone: MIST_TONE.teal,
-    body: 'Business mail on your own domain, never scanned for ads. The AI assistant reads a mailbox only after its owner allows it.',
-    linkLabel: 'See pricing',
+    icon: DnsShieldIcon,
+    title: 'Encrypted without the friction',
+    body: 'Every business email, attachment, and search index is encrypted end-to-end—and never scanned for ads or outside AI training.',
+    linkLabel: 'Explore encryption architecture',
     href: '#pricing',
   },
   {
-    icon: Fingerprint,
+    icon: PasskeyIcon,
     title: 'Modern passkey sign-in',
-    tone: MIST_TONE.peach,
     body: 'Sign in across Mac, iPhone, and desktop with Touch ID, Face ID, or a security key. Passwordless protection that keeps every business account safe.',
     linkLabel: 'Sign in with a passkey',
     action: 'signin' as const,
   },
   {
-    icon: Layers,
+    icon: VaultLayersIcon,
     title: 'Effortless for every team',
-    tone: MIST_TONE.indigo,
     body: 'Guided domain connection and instant account switching make it simple to run multiple brands, client domains, and departments in one place.',
     linkLabel: 'See guided domain setup',
     href: '#domain-transfer',
@@ -37,13 +34,13 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
     <section id="privacy" className="bg-white pb-20 pt-10 sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-[34px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
-          Privacy that works quietly for your business
+          Modern encryption that works quietly for your business
         </h2>
 
         {/* Spotlight Tile: Spy-Pixel Shield (Image Generated with Google Flow) */}
-        <article className={`mt-10 grid md:grid-cols-2 ${MIST_CARD} ${MIST_TONE.sky}`}>
+        <article className="mt-10 grid overflow-hidden rounded-[28px] bg-[#f5f5f7] md:grid-cols-2">
           <div className="flex flex-col justify-center p-8 sm:p-12">
-            <Shield className="h-9 w-9 stroke-[1.75] text-[#0e8a92]" aria-hidden="true" />
+            <DnsShieldIcon className="h-10 w-10" aria-hidden="true" />
             <h3 className="mt-5 text-[24px] font-normal leading-[1.16] tracking-[-0.024em] text-[#1d1d1f] sm:text-[30px]">
               Trackers stop at the door{' '}
               <span className="text-[#0e8a92]">Client trust stays intact</span>
@@ -73,10 +70,10 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
             return (
               <article
                 key={card.title}
-                className={`flex flex-col justify-between p-8 sm:p-9 ${MIST_CARD} ${card.tone}`}
+                className="flex flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-8 sm:p-9"
               >
                 <div>
-                  <Icon className="h-9 w-9 stroke-[1.75] text-[#1d1d1f]" aria-hidden="true" />
+                  <Icon className="h-10 w-10" aria-hidden="true" />
                   <h3 className="mt-5 text-[21px] font-normal leading-[1.2] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
                     {card.title}
                   </h3>
