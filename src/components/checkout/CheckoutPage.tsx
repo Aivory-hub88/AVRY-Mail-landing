@@ -416,7 +416,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
         <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7 xl:col-span-8 lg:px-14 lg:py-10">
           {/* Checkout Top Bar */}
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.07] pb-6">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onBackToLanding}
