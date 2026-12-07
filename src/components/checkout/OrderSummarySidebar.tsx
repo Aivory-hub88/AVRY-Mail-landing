@@ -181,7 +181,7 @@ export function OrderSummarySidebar({
           </span>
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-[#6e6e73]">
-          Charged in rupiah by Midtrans. Nothing renews by itself.
+          {finalDueUsd <= 0 ? 'Nothing to pay today.' : 'Charged in rupiah by Midtrans.'} Nothing renews by itself.
         </p>
       </div>
       )}
