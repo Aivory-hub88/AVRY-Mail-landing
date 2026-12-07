@@ -134,7 +134,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               </div>
             </div>
             <p className="mt-3 text-xs font-light text-[#111214]/60">
-              Pick your address after payment. Connect your own domain any time from inside
+              Choose your name, pay, and your inbox opens
             </p>
           </div>
 
