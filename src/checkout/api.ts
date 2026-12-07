@@ -161,8 +161,3 @@ export function checkPromo(
 ): Promise<{ valid: boolean; code?: string; final_usd?: number; error?: string }> {
   return call(`${PAYMENTS}/api/v1/payments/promo/validate`, { token: s.token, body: { code, product } });
 }
-
-/** Rupiah per dollar that charges are billed at, margin included. */
-export function usdIdrRate(): Promise<{ usd_idr_rate: number }> {
-  return call(`${PAYMENTS}/api/v1/payments/fx/current`);
-}

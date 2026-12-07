@@ -1,15 +1,13 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import * as api from '../../checkout/api';
-import { formatPrice, PRODUCTS, type CheckoutCurrency, type ProductId, type PromoQuote } from '../../checkout/rules';
+import { formatPrice, PRODUCTS, type ProductId, type PromoQuote } from '../../checkout/rules';
 import { LIQUID_GLASS_WINDOW } from '../../lib/liquidGlass';
 import { GlitchFloraScene } from '../GlitchFloraScene';
 
 interface OrderSummarySidebarProps {
   product: ProductId;
   name: string;
-  currency: CheckoutCurrency;
-  rate: number | null;
   orderId?: string;
   session: api.Session | null;
   showTotal: boolean;
@@ -20,8 +18,6 @@ interface OrderSummarySidebarProps {
 export function OrderSummarySidebar({
   product,
   name,
-  currency,
-  rate,
   orderId,
   session,
   showTotal,
@@ -33,7 +29,6 @@ export function OrderSummarySidebar({
   const [checkingPromo, setCheckingPromo] = useState(false);
 
   const item = PRODUCTS[product];
-  const price = (usd: number) => formatPrice(usd, currency, rate);
   const finalDueUsd = promo ? promo.finalUsd : item.usd;
 
   const handleApplyPromo = async () => {
@@ -90,11 +85,11 @@ export function OrderSummarySidebar({
             <p className="font-semibold text-[#1d1d1f]">{item.name}</p>
             <p className="text-xs text-[#6e6e73]">{item.note}</p>
           </div>
-          <span className="font-semibold whitespace-nowrap text-[#1d1d1f]">{price(item.usd)}</span>
+          <span className="font-semibold whitespace-nowrap text-[#1d1d1f]">{formatPrice(item.usd)}</span>
         </div>
         {product === 'mail_annual' && (
           <p className="mt-3 rounded-2xl bg-white/70 p-3.5 text-xs leading-relaxed text-[#424245] border border-black/[0.06]">
-            Extra mailboxes (from {price(0.5)} a year) and the Mail Assistant ({price(5)} a month) can be added any
+            Extra mailboxes (from {formatPrice(0.5)} a year) and the Mail Assistant ({formatPrice(5)} a month) can be added any
             time after this.
           </p>
         )}
@@ -175,14 +170,14 @@ export function OrderSummarySidebar({
         {promo && (
           <div className="mb-2 flex items-center justify-between text-xs text-[#0e8a92]">
             <span>Discount ({promo.code})</span>
-            <span className="font-semibold">−{price(item.usd - promo.finalUsd)}</span>
+            <span className="font-semibold">−{formatPrice(item.usd - promo.finalUsd)}</span>
           </div>
         )}
 
         <div className="flex items-baseline justify-between">
           <span className="text-sm font-bold text-[#1d1d1f]">Total Due Today</span>
           <span className="text-2xl font-bold tracking-[-0.025em] text-[#1d1d1f]">
-            {price(finalDueUsd)}
+            {formatPrice(finalDueUsd)}
           </span>
         </div>
         <p className="mt-2 text-[11px] leading-relaxed text-[#6e6e73]">
