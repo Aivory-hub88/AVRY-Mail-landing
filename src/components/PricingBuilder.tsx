@@ -64,7 +64,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.4] tracking-[-0.012em] text-[#6e6e73] sm:text-[21px]">
             <span className="font-medium text-[#1d1d1f]">Every business starts with 15 private mailboxes</span>{' '}
-            on your own domain, billed once a year, with simple annual seat blocks and optional{' '}
+            on @aivorymail.com or your own domain, billed once a year, with simple annual seat blocks and optional{' '}
             <span className="font-medium text-[#1d1d1f]">$5/month shared AI</span>
           </p>
         </div>
@@ -287,7 +287,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               }
               className={`mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 py-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066cc] ${APPLE_DARK_PILL_BTN}`}
             >
-              Checkout with {totalAccounts} Accounts
+              Get Aivory Mail
             </button>
           </div>
         </div>

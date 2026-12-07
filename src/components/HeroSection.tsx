@@ -24,20 +24,18 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { type FormEvent, useRef, useState } from 'react';
+import { useState } from 'react';
 import { FLORA_PALETTES } from '../lib/glitchFloraGenerator';
 import { LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
 import { AgentNodeIcon, AiSparkleIcon, MailboxesIcon } from './AivoryMailIcons';
 import { GlitchFloraScene } from './GlitchFloraScene';
 
 interface HeroSectionProps {
-  onClaimDomain: (domain: string) => void;
+  onBuy: () => void;
   onOpenAuth: (mode: 'signin' | 'signup') => void;
 }
 
 type PreviewTab = 'inbox' | 'ai' | 'byoa';
-
-const DOMAIN_PATTERN = /^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z]{2,})+$/;
 
 const HIGHLIGHT_CARDS = [
   {
@@ -48,7 +46,7 @@ const HIGHLIGHT_CARDS = [
     highlight: '15 business mailboxes',
     after: ' for $15 a year',
     detail:
-      'Give everyone on your team a @yourdomain address from day one ($1/mailbox/year). Add more anytime in simple annual blocks: +1 for $0.50, +5 for $2, or +10 for $5.',
+      'Give everyone on your team an @aivorymail.com address from day one, or your own domain once you connect it ($1/mailbox/year). Add more anytime in simple annual blocks: +1 for $0.50, +5 for $2, or +10 for $5.',
   },
   {
     id: 'ai',
@@ -72,50 +70,11 @@ const HIGHLIGHT_CARDS = [
   },
 ] as const;
 
-export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
-  const [domain, setDomain] = useState('');
-  const [touched, setTouched] = useState(false);
-  const [error, setError] = useState('');
+export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
   const [paletteKey, setPaletteKey] = useState<string>('porcelain');
   const [seedOffset, setSeedOffset] = useState(0);
   const [activeTab, setActiveTab] = useState<PreviewTab>('inbox');
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const validateDomain = (val: string): string => {
-    const trimmed = val.trim().replace(/^@/, '');
-    if (!trimmed) return 'Please enter your domain name (for example, yourcompany.com).';
-    if (!DOMAIN_PATTERN.test(trimmed)) {
-      return 'Enter a valid domain format such as studio.co.uk or tokokopi.id.';
-    }
-    return '';
-  };
-
-  const handleBlur = () => {
-    if (!domain.trim()) return;
-    setTouched(true);
-    setError(validateDomain(domain));
-  };
-
-  const handleChange = (val: string) => {
-    setDomain(val);
-    if (error && !validateDomain(val)) {
-      setError('');
-    }
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setTouched(true);
-    const validationError = validateDomain(domain);
-    if (validationError) {
-      setError(validationError);
-      inputRef.current?.focus();
-      return;
-    }
-    setError('');
-    onClaimDomain(domain.trim().replace(/^@/, '').toLowerCase());
-  };
 
   return (
     <>
@@ -138,7 +97,7 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
           </div>
 
           <h1
-            id="hero-domain-heading"
+            id="hero-heading"
             className="mt-4 text-[32px] font-normal tracking-[-0.03em] leading-[1.08] text-[#111214] sm:text-[60px] lg:text-[68px]"
           >
             Smart business email
@@ -155,69 +114,29 @@ export function HeroSection({ onClaimDomain, onOpenAuth }: HeroSectionProps) {
             </span>
           </p>
 
-          {/* Clean Apple Pill Input Form */}
-          <form
-            action="/signup"
-            method="POST"
-            aria-labelledby="hero-domain-heading"
-            onSubmit={handleSubmit}
-            noValidate
-            className="mx-auto mt-7 max-w-lg sm:mt-9"
-          >
-            <label htmlFor="hero-domain-input" className="sr-only">
-              Your custom domain name
-            </label>
-
+          {/* Clean Apple Pill: the address you get, then the real checkout */}
+          <div className="mx-auto mt-7 max-w-lg sm:mt-9">
             <div className="aivory-input-halo">
               <div className="aivory-input-glass flex flex-col gap-2.5 rounded-3xl p-2 sm:flex-row sm:items-center sm:rounded-full sm:p-1.5">
-                <div className="relative flex flex-1 items-center rounded-full bg-transparent">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none pl-4 font-mono text-sm font-light text-[#4a5063]"
-                  >
-                    team@
-                  </span>
-                  <input
-                    ref={inputRef}
-                    id="hero-domain-input"
-                    name="domain"
-                    type="text"
-                    value={domain}
-                    onChange={(e) => handleChange(e.target.value)}
-                    onBlur={handleBlur}
-                    placeholder="yourcompany.com"
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    enterKeyHint="done"
-                    aria-invalid={touched && Boolean(error)}
-                    aria-describedby="hero-domain-hint"
-                    className="min-h-12 w-full bg-transparent px-2 py-2.5 pr-4 text-base font-normal text-[#1f2747] placeholder:font-light placeholder:text-[#4a5063] focus:outline-none"
-                  />
-                </div>
+                <p className="flex min-h-12 flex-1 items-center justify-center px-4 text-base text-[#1f2747] sm:justify-start">
+                  <span className="font-light text-[#4a5063]">yourname</span>
+                  <span className="font-normal">@aivorymail.com</span>
+                </p>
 
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={onBuy}
                   className="aivory-cta-glass inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d4a9a]"
                 >
-                  Claim 15 Accounts
+                  Get 15 Accounts
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
-
-            {error && (
-              <p
-                id="hero-domain-hint"
-                role="status"
-                aria-live="polite"
-                className="mt-3 text-xs font-normal text-[#d96518]"
-              >
-                {error}
-              </p>
-            )}
-          </form>
+            <p className="mt-3 text-xs font-light text-[#111214]/60">
+              Pick your address after payment. Connect your own domain any time from inside
+            </p>
+          </div>
 
           {/* Apple Signature #0066cc Action Links */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[14px] sm:gap-7 sm:text-[15px]">
