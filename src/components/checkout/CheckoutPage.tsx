@@ -75,6 +75,8 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
   const item = PRODUCTS[product];
   const finalDueUsd = promo ? promo.finalUsd : item.usd;
   const priceLabel = formatPrice(finalDueUsd);
+  // A 100% code: nothing for Midtrans to collect, so no method to choose.
+  const free = finalDueUsd <= 0;
 
   useEffect(() => {
     setNameCheck(null);
@@ -236,7 +238,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
 
   const handleMethodContinue = async () => {
     setError(null);
-    if (finalDueUsd > 0 && channel === 'credit_card') return setStep('details');
+    if (!free && channel === 'credit_card') return setStep('details');
     setStep('processing');
     try {
       await startCharge();
@@ -612,10 +614,12 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                   {priceLabel}
                 </h1>
                 <p className="mt-2 text-sm text-[#6e6e73]">
-                  Select how you’d like to pay for{' '}
+                  {free ? 'Your promo code covers' : 'Select how you’d like to pay for'}{' '}
                   <strong className="font-semibold text-[#1d1d1f]">{item.name}</strong> ({item.note}).
+                  {free && ' There is nothing to pay.'}
                 </p>
 
+                {!free && (
                 <fieldset className="mt-7">
                   <legend className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">
                     Payment Method
@@ -726,8 +730,9 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                     </label>
                   </div>
                 </fieldset>
+                )}
 
-                {channel === 'bank_transfer' && (
+                {!free && channel === 'bank_transfer' && (
                   <div className="mt-5">
                     <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">
                       Choose Virtual Account Bank
@@ -757,9 +762,10 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                   onClick={handleMethodContinue}
                   className={`mt-7 min-h-12 w-full rounded-full text-sm font-semibold ${APPLE_DARK_PILL_BTN}`}
                 >
-                  Continue to Payment
+                  {free ? 'Activate for Free' : 'Continue to Payment'}
                 </button>
 
+                {!free && (
                 <div className="mt-7 flex items-center justify-center gap-2.5 text-xs text-[#6e6e73]">
                   <Lock className="h-3.5 w-3.5 text-[#0e8a92]" aria-hidden="true" />
                   <span>Secured by</span>
@@ -769,6 +775,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                     className="h-3.5 w-auto"
                   />
                 </div>
+                )}
               </div>
             )}
 
