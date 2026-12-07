@@ -10,21 +10,13 @@ import { Navbar } from './components/Navbar';
 import { PricingBuilder } from './components/PricingBuilder';
 import { PrivacySecuritySection } from './components/PrivacySecuritySection';
 import { SignInModal } from './components/SignInModal';
-import { BUY_URL, goToBuy } from './lib/buy';
+import { Checkout } from './checkout/Checkout';
+import { goToBuy } from './lib/buy';
 import {
   APPLE_DARK_PILL_BTN,
   APPLE_GLASS_PILL_BTN,
   LIQUID_GLASS_WINDOW,
 } from './lib/liquidGlass';
-
-/** Old /checkout links and bookmarks land on the real purchase page. */
-if (
-  typeof window !== 'undefined' &&
-  (window.location.pathname.startsWith('/checkout') ||
-    new URLSearchParams(window.location.search).get('view') === 'checkout')
-) {
-  window.location.replace(BUY_URL);
-}
 
 export function App() {
   // The app's /login redirects here with ?signin=1 (and expired=1).
@@ -52,6 +44,10 @@ export function App() {
       setSignInOpen(true);
     }
   };
+
+  if (window.location.pathname.startsWith('/checkout')) {
+    return <Checkout onBack={() => window.location.assign('/')} />;
+  }
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-[#1d1d1f]">
