@@ -109,7 +109,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
                 <AivoryMailLogo size="md" />
               </a>
               <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-[#6e6e73]">
-                Smart, private business email on your own domain—built for modern companies and
+                Smart, private business email on @aivorymail.com or your own domain—built for modern companies and
                 effortless teamwork.
               </p>
               <a

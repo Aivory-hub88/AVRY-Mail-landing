@@ -184,7 +184,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                       onClick={onStartTransfer}
                       className="inline-flex items-center gap-0.5 text-[15px] font-normal text-[#0066cc] [@media(hover:hover)_and_(pointer:fine)]:hover:underline"
                     >
-                      Start guided domain transfer
+                      Get Aivory Mail, connect your domain inside
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
