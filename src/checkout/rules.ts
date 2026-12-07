@@ -10,15 +10,12 @@ export const PRODUCTS = {
 
 export type ProductId = keyof typeof PRODUCTS;
 
-export type CheckoutCurrency = 'USD' | 'IDR';
 export interface PromoQuote {
   code: string;
   finalUsd: number;
 }
 
-/** Rupiah needs the live billing rate; without it the dollar price is shown. */
-export function formatPrice(n: number, currency: CheckoutCurrency, rate: number | null): string {
-  if (currency === 'IDR' && rate) return `IDR ${Math.round(n * rate).toLocaleString('id-ID')}`;
+export function formatPrice(n: number): string {
   return `USD ${n.toFixed(2)}`;
 }
 

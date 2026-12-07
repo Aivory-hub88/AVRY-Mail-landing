@@ -8,7 +8,6 @@ import {
   nameProblem,
   passwordProblem,
   PRODUCTS,
-  type CheckoutCurrency,
   type ProductId,
   type PromoQuote,
 } from '../../checkout/rules';
@@ -47,8 +46,6 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
   const [step, setStep] = useState<CheckoutStep>(() => (api.savedSession() ? 'processing' : 'auth'));
   const [status, setStatus] = useState<api.PlanStatus | null>(null);
   const [product, setProduct] = useState<ProductId>('mail_annual');
-  const [currency, setCurrency] = useState<CheckoutCurrency>('USD');
-  const [rate, setRate] = useState<number | null>(null);
   const [promo, setPromo] = useState<PromoQuote | null>(null);
 
   const [authMode, setAuthMode] = useState<'signup' | 'signin'>('signup');
@@ -77,11 +74,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
 
   const item = PRODUCTS[product];
   const finalDueUsd = promo ? promo.finalUsd : item.usd;
-  const priceLabel = formatPrice(finalDueUsd, currency, rate);
-
-  useEffect(() => {
-    api.usdIdrRate().then((r) => setRate(r.usd_idr_rate)).catch(() => setRate(null));
-  }, []);
+  const priceLabel = formatPrice(finalDueUsd);
 
   useEffect(() => {
     setNameCheck(null);
@@ -426,24 +419,6 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                 Back
               </button>
               <AivoryMailLogo size="md" />
-            </div>
-
-            {/* USD / IDR Currency Toggle matching aivory.uk checkout-format */}
-            <div className="inline-flex items-center rounded-full border border-black/[0.1] bg-[#f5f5f7] p-1">
-              {(['USD', 'IDR'] as const).map((curr) => (
-                <button
-                  key={curr}
-                  type="button"
-                  onClick={() => setCurrency(curr)}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                    currency === curr
-                      ? 'bg-white text-[#1d1d1f] shadow-sm'
-                      : 'text-[#6e6e73] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]'
-                  }`}
-                >
-                  {curr === 'USD' ? 'USD ($)' : 'IDR (Rp)'}
-                </button>
-              ))}
             </div>
           </header>
 
@@ -1042,7 +1017,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                       <div>
                         <p className="text-sm font-semibold">{PRODUCTS[id].name}</p>
                         <p className="text-xs text-[#6e6e73]">
-                          {formatPrice(PRODUCTS[id].usd, currency, rate)} · {PRODUCTS[id].note}
+                          {formatPrice(PRODUCTS[id].usd)} · {PRODUCTS[id].note}
                         </p>
                       </div>
                       {id === 'mail_assistant' && status.assistant_active ? (
@@ -1117,8 +1092,6 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
           <OrderSummarySidebar
             product={buying || step === 'processing' ? product : 'mail_annual'}
             name={mailbox?.address ?? (name ? `${name}@${DOMAIN}` : (status?.mailboxes[0]?.address ?? ''))}
-            currency={currency}
-            rate={rate}
             orderId={charge?.order_id}
             session={session}
             showTotal={buying}
