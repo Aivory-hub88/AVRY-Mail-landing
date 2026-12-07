@@ -10,7 +10,17 @@ export const PRODUCTS = {
 
 export type ProductId = keyof typeof PRODUCTS;
 
-export const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+export type CheckoutCurrency = 'USD' | 'IDR';
+export interface PromoQuote {
+  code: string;
+  finalUsd: number;
+}
+
+/** Rupiah needs the live billing rate; without it the dollar price is shown. */
+export function formatPrice(n: number, currency: CheckoutCurrency, rate: number | null): string {
+  if (currency === 'IDR' && rate) return `IDR ${Math.round(n * rate).toLocaleString('id-ID')}`;
+  return `USD ${n.toFixed(2)}`;
+}
 
 /** Same rule the account service applies to the part before the @. */
 export function nameProblem(name: string): string | null {

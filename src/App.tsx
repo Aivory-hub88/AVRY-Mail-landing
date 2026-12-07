@@ -10,7 +10,7 @@ import { Navbar } from './components/Navbar';
 import { PricingBuilder } from './components/PricingBuilder';
 import { PrivacySecuritySection } from './components/PrivacySecuritySection';
 import { SignInModal } from './components/SignInModal';
-import { Checkout } from './checkout/Checkout';
+import { CheckoutPage } from './components/checkout/CheckoutPage';
 import { goToBuy } from './lib/buy';
 import {
   APPLE_DARK_PILL_BTN,
@@ -46,7 +46,7 @@ export function App() {
   };
 
   if (window.location.pathname.startsWith('/checkout')) {
-    return <Checkout onBack={() => window.location.assign('/')} />;
+    return <CheckoutPage onBackToLanding={() => window.location.assign('/')} />;
   }
 
   return (
