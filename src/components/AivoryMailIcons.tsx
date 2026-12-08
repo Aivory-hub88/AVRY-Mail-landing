@@ -224,3 +224,37 @@ export function VaultLayersIcon({ className = 'h-9 w-9', ...props }: IconProps) 
     </svg>
   );
 }
+
+export function MailGuardBadgeIcon({ className = 'h-5 w-5', ...props }: IconProps) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true" {...props}>
+      <defs>
+        <linearGradient id={`${id}-shield`} x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="55%" stopColor="#10B981" />
+          <stop offset="100%" stopColor="#047857" />
+        </linearGradient>
+        <radialGradient id={`${id}-glow`} cx="0.3" cy="0.2" r="0.7">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <path
+        d="M20 4.5L32.5 9.2V18.8C32.5 26.8 27.1 32.9 20 35.5C12.9 32.9 7.5 26.8 7.5 18.8V9.2L20 4.5Z"
+        fill={`url(#${id}-shield)`}
+      />
+      <path
+        d="M20 4.5L32.5 9.2V18.8C32.5 26.8 27.1 32.9 20 35.5C12.9 32.9 7.5 26.8 7.5 18.8V9.2L20 4.5Z"
+        fill={`url(#${id}-glow)`}
+      />
+      <path
+        d="M14.5 20.2L18.2 23.8L25.8 16.2"
+        stroke="#FFFFFF"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

@@ -11,9 +11,10 @@ export function AiAndByoaSection() {
     <section id="ai-agents" className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[19px] font-semibold tracking-[-0.012em] text-[#1d1d1f] sm:text-[21px]">
-            Smart Workspace AI
-          </p>
+          <div className="inline-flex items-center justify-center gap-2 text-[19px] font-semibold tracking-[-0.012em] text-[#1d1d1f] sm:text-[21px]">
+            <AiSparkleIcon className="h-6 w-6 shrink-0" />
+            <span>Smart Workspace AI</span>
+          </div>
           <h2 className="mt-2 text-[36px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
             One $5/mo smart assistant
             <span className="block">Or bring your own agent</span>
@@ -25,20 +26,7 @@ export function AiAndByoaSection() {
           </p>
         </div>
 
-        {/* Wide Editorial Still: Connected Intelligence (Generated with Google Flow) */}
-        <figure className="mt-14 overflow-hidden rounded-[28px] bg-[#ececef]">
-          <img
-            src="/visuals/ai-glass-orbs.jpg"
-            alt="Frosted glass orbs linked by luminous threads around a central sphere glowing with a soft violet core."
-            width={2000}
-            height={1493}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[16/9] h-auto w-full object-cover sm:aspect-[21/9]"
-          />
-        </figure>
-
-        <div className="mt-7 grid gap-7 lg:grid-cols-2">
+        <div className="mt-14 grid gap-7 lg:grid-cols-2">
           {/* Tile 1: Shared Team AI (Naked Top Icon + Matched Accent Phrase) */}
           <div className="flex flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-8 sm:p-10">
             <div>

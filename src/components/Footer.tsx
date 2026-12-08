@@ -153,7 +153,22 @@ export function Footer({ onOpenAuth }: FooterProps) {
 
         {/* Spacious Bottom Legal Bar */}
         <div className="flex flex-col justify-between gap-4 border-t border-black/[0.08] pt-8 text-[13px] text-[#6e6e73] sm:flex-row sm:items-center">
-          <p>Copyright © 2026 Aivory. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>Copyright © 2026 Aivory. All rights reserved.</p>
+            <a
+              href="https://aivory.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#1d1d1f]/75 transition-opacity hover:opacity-100"
+            >
+              <span>Powered by</span>
+              <img
+                src="/aivory-wordmark-v2.svg"
+                alt="Aivory"
+                className="h-3.5 w-auto brightness-0 opacity-85"
+              />
+            </a>
+          </div>
 
           <div className="flex flex-wrap items-center gap-7">
             <a
@@ -180,7 +195,6 @@ export function Footer({ onOpenAuth }: FooterProps) {
             >
               Cookie Policy
             </a>
-            <span className="font-medium text-[#1d1d1f]">United Kingdom</span>
           </div>
         </div>
       </div>

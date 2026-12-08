@@ -4,8 +4,10 @@
 
 @layer base {
   body {
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
