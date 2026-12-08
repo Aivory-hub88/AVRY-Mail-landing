@@ -13,7 +13,7 @@ services:
       - "traefik.http.routers.avry-mail-landing.tls.certresolver=letsencrypt"
       - "traefik.http.routers.avry-mail-landing.middlewares=aivory-csp-strict@file"
       - "traefik.http.routers.avry-mail-landing.priority=15"
-      - "traefik.http.routers.avry-mail-landing.rule=Host(`mail.aivory.uk`) && (Path(`/`) || Path(`/checkout`) || PathPrefix(`/assets/`) || PathPrefix(`/visuals/`) || PathPrefix(`/showcase/`) || PathPrefix(`/payments/`) || PathPrefix(`/icons/`) || Path(`/aivory-mail.svg`) || Path(`/aivory-mail-wordmark.svg`) || Path(`/aivory-wordmark-v2.svg`))"
+      - "traefik.http.routers.avry-mail-landing.rule=Host(`mail.aivory.uk`) && (Path(`/`) || Path(`/checkout`) || PathPrefix(`/assets/`) || PathPrefix(`/visuals/`) || PathPrefix(`/showcase/`) || PathPrefix(`/payments/`) || PathPrefix(`/icons/`) || Path(`/aivory-mail.svg`) || Path(`/aivory-mail-wordmark.svg`) || Path(`/aivory-wordmark.svg`) || Path(`/aivory-wordmark-v2.svg`) || Path(`/robots.txt`) || Path(`/sitemap.xml`))"
       - "traefik.http.services.avry-mail-landing.loadbalancer.server.port=80"
 
 networks:

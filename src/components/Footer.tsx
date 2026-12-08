@@ -127,7 +127,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
                 >
                   <span>Powered by</span>
                   <img
-                    src="/aivory-wordmark-v2.svg"
+                    src="/aivory-wordmark.svg"
                     alt="Aivory"
                     className="h-3.5 w-auto brightness-0 opacity-85"
                   />
