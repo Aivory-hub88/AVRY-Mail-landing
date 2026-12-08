@@ -10,6 +10,7 @@ import { SignInModal } from './components/SignInModal';
 import { CheckoutPage } from './components/checkout/CheckoutPage';
 import { inApp } from './lib/appMode';
 import { goToBuy } from './lib/buy';
+import { APP_SIGN_IN, leaveForRightHost, onSite } from './lib/hosts';
 
 const noop = () => {};
 
@@ -35,6 +36,8 @@ export function App() {
       (localStorage.getItem('aivory_mail_token') || sessionStorage.getItem('aivory_mail_token'))
     ) {
       window.location.href = '/inbox';
+    } else if (onSite) {
+      window.location.assign(APP_SIGN_IN);
     } else {
       setSignInOpen(true);
     }
@@ -46,6 +49,8 @@ export function App() {
       window.location.replace('/inbox');
     }
   }, [sessionExpired]);
+
+  if (leaveForRightHost(inApp)) return null;
 
   if (inApp) {
     return <SignInModal expired={sessionExpired} open onClose={noop} onGoToCheckout={noop} />;

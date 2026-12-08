@@ -12,6 +12,7 @@ import {
   type PromoQuote,
 } from '../../checkout/rules';
 import { Turnstile } from '../../checkout/Turnstile';
+import { APP_ORIGIN, APP_SIGN_IN, onSite } from '../../lib/hosts';
 import { signInBody } from '../../lib/keySignIn';
 import { APPLE_DARK_PILL_BTN, APPLE_GLASS_PILL_BTN } from '../../lib/liquidGlass';
 import { AivoryMailLogo } from '../AivoryMailLogo';
@@ -283,6 +284,8 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
 
   const openInbox = async () => {
     if (!mailbox) return;
+    // The session belongs to the app's origin, so sign in there.
+    if (onSite) return window.location.assign(APP_SIGN_IN);
     setAuthLoading(true);
     try {
       const res = await fetch('/v1/auth/login', {
@@ -300,7 +303,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
     } catch {
       // Fall through to the sign-in form.
     }
-    window.location.href = '/?signin=1';
+    window.location.assign(onSite ? APP_SIGN_IN : '/?signin=1');
   };
 
   const signOut = () => {
@@ -997,7 +1000,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                 </ul>
                 <div className="mt-4 flex gap-3">
                   <a
-                    href="/inbox"
+                    href={onSite ? `${APP_ORIGIN}/inbox` : '/inbox'}
                     className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-full text-sm font-semibold ${APPLE_DARK_PILL_BTN}`}
                   >
                     Open Inbox
