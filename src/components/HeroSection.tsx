@@ -2,11 +2,9 @@ import {
   ArrowRight,
   ChevronRight,
   Fingerprint,
-  Moon,
   Plus,
   Sparkles,
   Smartphone,
-  Sun,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -85,7 +83,6 @@ const HIGHLIGHT_CARDS = [
 ] as const;
 
 export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
-  const [heroTheme, setHeroTheme] = useState<'light' | 'dark'>('dark');
   const [showcaseTab, setShowcaseTab] = useState<ShowcaseTab>('desktop');
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
 
@@ -101,7 +98,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             "linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.65) 72%, #ffffff 100%), url('/visuals/hero-mail-bg.jpeg') center 45% / cover no-repeat, #ffffff",
         }}
       >
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
           <div className="flex justify-center">
             <img
               src="/showcase/amplop-transparan.gif"
@@ -114,10 +111,10 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
 
           <h1
             id="hero-heading"
-            className="mt-4 text-[30px] font-normal tracking-[-0.03em] leading-[1.08] text-[#111214] sm:text-[51px] lg:text-[58px]"
+            className="mt-4 text-[28px] font-normal tracking-[-0.03em] leading-[1.1] text-[#111214] sm:text-[42px] lg:whitespace-nowrap lg:text-[50px]"
           >
-            Smart business email
-            <span className="block font-light text-[#111214]/80">Without the per-seat tax</span>
+            Smart business email{' '}
+            <span className="font-light text-[#111214]/75">without the per-seat tax</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-3xl text-[16px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:whitespace-nowrap sm:text-[19px]">
@@ -149,48 +146,17 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Real Mac + iPhone Product Hero Stage */}
-        <div className="mx-auto mt-10 max-w-6xl px-4 sm:mt-14 sm:px-6">
-          <div className="mb-4 flex items-center justify-center">
-            <div
-              role="group"
-              aria-label="Preview appearance"
-              className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/80 p-1 shadow-sm backdrop-blur-xl"
-            >
-              <button
-                type="button"
-                onClick={() => setHeroTheme('light')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${heroTheme === 'light'
-                  ? 'bg-[#1d1d1f] text-white'
-                  : 'text-[#424245] hover:text-[#1d1d1f]'
-                  }`}
-              >
-                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                Porcelain Light
-              </button>
-              <button
-                type="button"
-                onClick={() => setHeroTheme('dark')}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${heroTheme === 'dark'
-                  ? 'bg-[#1d1d1f] text-white'
-                  : 'text-[#424245] hover:text-[#1d1d1f]'
-                  }`}
-              >
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                Obsidian Dark
-              </button>
-            </div>
-          </div>
-
+        {/* Real Mac + iPhone Product Hero Stage (Obsidian Dark) */}
+        <div className="mx-auto mt-3 max-w-6xl px-4 sm:mt-4 sm:px-6">
           <div className="relative mx-auto max-w-5xl">
             <img
-              src={heroTheme === 'light' ? '/showcase/hero-terang.png' : '/showcase/hero-gelap.png'}
+              src="/showcase/hero-gelap.png"
               alt="Aivory Mail running on Mac and iPhone showing Liquid Glass inbox, Mail Guard protection, and AI assistant."
               width={2560}
               height={1680}
               fetchPriority="high"
               decoding="async"
-              className="mx-auto h-auto w-full select-none drop-shadow-[0_28px_70px_rgba(15,23,42,0.16)] transition-opacity duration-200"
+              className="mx-auto h-auto w-full select-none drop-shadow-[0_28px_70px_rgba(15,23,42,0.16)]"
             />
           </div>
         </div>
