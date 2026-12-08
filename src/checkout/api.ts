@@ -1,6 +1,6 @@
 /**
  * The Aivory Mail checkout talks to the Aivory account, payment and mail
- * services directly. The customer only ever sees mail.aivory.uk.
+ * services directly. The customer only ever sees aivorymail.com.
  */
 const BACKEND = (import.meta.env.VITE_BACKEND_URL as string | undefined) || 'https://api.aivory.id';
 const PAYMENTS =
