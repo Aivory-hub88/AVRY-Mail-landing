@@ -104,17 +104,17 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <div className="flex justify-center">
             <img
-              src="/aivory-mail.svg"
+              src="/showcase/amplop-transparan.gif"
               alt="Aivory Mail"
-              width={80}
-              height={80}
-              className="h-[68px] w-[68px] object-contain drop-shadow-[0_12px_28px_rgba(15,23,42,0.12)] sm:h-[80px] sm:w-[80px]"
+              width={162}
+              height={162}
+              className="h-[136px] w-[136px] object-contain sm:h-[162px] sm:w-[162px]"
             />
           </div>
 
           <h1
             id="hero-heading"
-            className="mt-4 text-[34px] font-normal tracking-[-0.03em] leading-[1.06] text-[#111214] sm:text-[58px] lg:text-[66px]"
+            className="mt-4 text-[30px] font-normal tracking-[-0.03em] leading-[1.08] text-[#111214] sm:text-[51px] lg:text-[58px]"
           >
             Smart business email
             <span className="block font-light text-[#111214]/80">Without the per-seat tax</span>
@@ -132,18 +132,18 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             <button
               type="button"
               onClick={onBuy}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#111214] px-7 py-3 text-[15px] font-medium text-white shadow-[0_12px_28px_-12px_rgba(17,18,20,0.45)] transition-all duration-150 hover:bg-[#1f2126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
+              className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full bg-[#111214] px-6 py-2.5 text-[13.5px] font-medium text-white shadow-[0_12px_28px_-12px_rgba(17,18,20,0.45)] transition-all duration-150 hover:bg-[#1f2126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
             >
               Get Aivory Mail — $15/yr
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={() => onOpenAuth('signin')}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-black/[0.12] bg-white px-6 py-3 text-[15px] font-medium text-[#1d1d1f] transition-colors duration-150 hover:border-black/[0.24] hover:bg-[#f5f5f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
+              className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full border border-black/[0.12] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#1d1d1f] transition-colors duration-150 hover:border-black/[0.24] hover:bg-[#f5f5f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
             >
-              <Fingerprint className="h-4 w-4 text-[#6e6e73]" aria-hidden="true" />
+              <Fingerprint className="h-3.5 w-3.5 text-[#6e6e73]" aria-hidden="true" />
               Sign in with passkey
             </button>
           </div>
@@ -161,8 +161,8 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
                 type="button"
                 onClick={() => setHeroTheme('light')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${heroTheme === 'light'
-                    ? 'bg-[#1d1d1f] text-white'
-                    : 'text-[#424245] hover:text-[#1d1d1f]'
+                  ? 'bg-[#1d1d1f] text-white'
+                  : 'text-[#424245] hover:text-[#1d1d1f]'
                   }`}
               >
                 <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -172,8 +172,8 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
                 type="button"
                 onClick={() => setHeroTheme('dark')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${heroTheme === 'dark'
-                    ? 'bg-[#1d1d1f] text-white'
-                    : 'text-[#424245] hover:text-[#1d1d1f]'
+                  ? 'bg-[#1d1d1f] text-white'
+                  : 'text-[#424245] hover:text-[#1d1d1f]'
                   }`}
               >
                 <Moon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -224,8 +224,8 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
                       type="button"
                       onClick={() => setShowcaseTab(tab.id)}
                       className={`w-full rounded-2xl p-4 text-left transition-all ${active
-                          ? 'bg-white shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.06]'
-                          : 'hover:bg-white/60'
+                        ? 'bg-white shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.06]'
+                        : 'hover:bg-white/60'
                         }`}
                     >
                       <div className="flex items-center gap-2 text-sm font-semibold text-[#1d1d1f]">

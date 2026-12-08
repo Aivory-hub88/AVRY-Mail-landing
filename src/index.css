@@ -83,3 +83,116 @@
     transform: scale(0.97);
   }
 }
+
+@keyframes heroEnvelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes heroClosedFlap {
+  0%,
+  14% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  26% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  27%,
+  80% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  81% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroOpenFlap {
+  0%,
+  25% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  26% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  38%,
+  72% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  81% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes heroLetterSlide {
+  0%,
+  26% {
+    transform: translateY(150px) rotate(0deg);
+    opacity: 0;
+  }
+  32% {
+    opacity: 1;
+  }
+  46%,
+  64% {
+    transform: translateY(-195px) rotate(-1.5deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(150px) rotate(0deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(150px) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.hero-envelope-float {
+  animation: heroEnvelopeFloat 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.hero-closed-flap {
+  transform-origin: 256px 178px;
+  animation: heroClosedFlap 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-open-flap {
+  transform-origin: 256px 178px;
+  animation: heroOpenFlap 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-letter-slide {
+  animation: heroLetterSlide 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-envelope-float,
+  .hero-closed-flap,
+  .hero-open-flap,
+  .hero-letter-slide {
+    animation: none;
+  }
+}
