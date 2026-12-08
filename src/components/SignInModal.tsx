@@ -224,9 +224,12 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
 
         {/* Left Sign-In Panel (Existing Paid Mailboxes Only) */}
         <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7">
-          <div className={`flex items-center ${inApp ? 'justify-center' : ''}`}>
-            <AivoryMailLogo size="md" />
-          </div>
+          {/* In an app the logo is part of the heading below, so the name shows once. */}
+          {!inApp && (
+            <div className="flex items-center">
+              <AivoryMailLogo size="md" />
+            </div>
+          )}
 
           <div className="mx-auto my-6 w-full max-w-sm">
             <div className="text-center">
@@ -234,9 +237,15 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                 id="aivory-auth-title"
                 className="text-2xl font-bold tracking-[-0.025em] text-[#1d1d1f] sm:text-3xl"
               >
-                Sign in to Aivory Mail
+                {inApp ? (
+                  <span className="flex flex-col items-center gap-4">
+                    Sign in to <AivoryMailLogo size="lg" />
+                  </span>
+                ) : (
+                  'Sign in to Aivory Mail'
+                )}
               </h2>
-              <p className="mt-2 text-xs text-[#6e6e73] sm:text-sm">
+              <p className={`${inApp ? 'mt-4' : 'mt-2'} text-xs text-[#6e6e73] sm:text-sm`}>
                 {inApp
                   ? 'Use your mailbox address and password.'
                   : 'For active workspace mailboxes. Don’t have a plan yet? Start checkout first.'}
