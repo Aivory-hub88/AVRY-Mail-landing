@@ -5,6 +5,7 @@ import {
   APPLE_GLASS_PILL_BTN,
   LIQUID_GLASS_WINDOW,
 } from '../lib/liquidGlass';
+import { inApp, passkeysAvailable } from '../lib/appMode';
 import { signInBody } from '../lib/keySignIn';
 import { AivoryMailLogo } from './AivoryMailLogo';
 import { GlitchFloraScene } from './GlitchFloraScene';
@@ -32,7 +33,7 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [saveDevice, setSaveDevice] = useState(true);
-  const [createPasskey, setCreatePasskey] = useState(true);
+  const [createPasskey, setCreatePasskey] = useState(passkeysAvailable);
   const [statusMessage, setStatusMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -42,7 +43,8 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
     setStatusMessage('');
     setErrorMessage('');
     if (!open) return;
-    const timer = setTimeout(() => emailInputRef.current?.focus(), 60);
+    // Not in an app: focusing would open the keyboard over the screen.
+    const timer = setTimeout(() => !inApp && emailInputRef.current?.focus(), 60);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -196,23 +198,33 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
       role="dialog"
       aria-modal="true"
       aria-labelledby="aivory-auth-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-3 backdrop-blur-md sm:p-6"
+      className={
+        inApp
+          ? 'fixed inset-0 z-50 flex overflow-y-auto bg-[#f5f5f7] pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-[#1d1d1f]'
+          : 'fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-3 backdrop-blur-md sm:p-6'
+      }
     >
       <div
-        className={`relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-[2.25rem] lg:grid-cols-12 lg:overflow-hidden ${LIQUID_GLASS_WINDOW}`}
+        className={
+          inApp
+            ? 'm-auto w-full max-w-md'
+            : `relative grid max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-[2.25rem] lg:grid-cols-12 lg:overflow-hidden ${LIQUID_GLASS_WINDOW}`
+        }
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close modal"
-          className={`absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full ${APPLE_GLASS_PILL_BTN}`}
-        >
-          <X className="h-4 w-4" />
-        </button>
+        {!inApp && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className={`absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full ${APPLE_GLASS_PILL_BTN}`}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
 
         {/* Left Sign-In Panel (Existing Paid Mailboxes Only) */}
         <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7">
-          <div className="flex items-center">
+          <div className={`flex items-center ${inApp ? 'justify-center' : ''}`}>
             <AivoryMailLogo size="md" />
           </div>
 
@@ -225,7 +237,9 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                 Sign in to Aivory Mail
               </h2>
               <p className="mt-2 text-xs text-[#6e6e73] sm:text-sm">
-                For active workspace mailboxes. Don’t have a plan yet? Start checkout first.
+                {inApp
+                  ? 'Use your mailbox address and password.'
+                  : 'For active workspace mailboxes. Don’t have a plan yet? Start checkout first.'}
               </p>
             </div>
 
@@ -306,7 +320,7 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                   </label>
                 </div>
 
-                <div className="flex items-start gap-2.5">
+                <div className={passkeysAvailable ? 'flex items-start gap-2.5' : 'hidden'}>
                   <input
                     id="create-passkey"
                     name="create_passkey"
@@ -353,7 +367,7 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                 </p>
               )}
 
-              <div className="flex items-center gap-3 py-1">
+              <div className={passkeysAvailable ? 'flex items-center gap-3 py-1' : 'hidden'}>
                 <div className="h-px flex-1 bg-black/[0.08]" />
                 <span className="text-[11px] text-[#86868b]">or</span>
                 <div className="h-px flex-1 bg-black/[0.08]" />
@@ -363,7 +377,8 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                 type="button"
                 disabled={submitting}
                 onClick={handlePasskeySignIn}
-                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full text-xs font-semibold disabled:opacity-60 ${APPLE_GLASS_PILL_BTN}`}
+                hidden={!passkeysAvailable}
+                className={`${passkeysAvailable ? 'inline-flex' : 'hidden'} min-h-11 w-full items-center justify-center gap-2 rounded-full text-xs font-semibold disabled:opacity-60 ${APPLE_GLASS_PILL_BTN}`}
               >
                 <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
                 Sign in with a passkey
@@ -371,6 +386,7 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
             </form>
 
             {/* Mandatory Checkout Redirect for New Customers (No Free Tier) */}
+            {!inApp && (
             <div className="mt-6 rounded-2xl bg-[#f5f5f7] p-4 text-center">
               <p className="text-xs text-[#424245]">
                 New to Aivory Mail? Get 15 accounts for <strong>$15/year</strong>.
@@ -387,12 +403,14 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
+            )}
           </div>
 
           <div />
         </div>
 
         {/* Right Serene Porcelain Glitch Flora Panel */}
+        {!inApp && (
         <div className="relative hidden min-h-[560px] flex-col justify-end overflow-hidden border-l border-black/[0.06] p-8 lg:col-span-5 lg:flex">
           <GlitchFloraScene
             paletteKey="porcelain"
@@ -408,6 +426,7 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
             </p>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

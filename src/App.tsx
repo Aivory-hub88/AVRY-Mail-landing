@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AiAndByoaSection } from './components/AiAndByoaSection';
 import { AivoryMailLogo } from './components/AivoryMailLogo';
 import { DomainTransferSection } from './components/DomainTransferSection';
@@ -11,12 +11,15 @@ import { PricingBuilder } from './components/PricingBuilder';
 import { PrivacySecuritySection } from './components/PrivacySecuritySection';
 import { SignInModal } from './components/SignInModal';
 import { CheckoutPage } from './components/checkout/CheckoutPage';
+import { inApp } from './lib/appMode';
 import { goToBuy } from './lib/buy';
 import {
   APPLE_DARK_PILL_BTN,
   APPLE_GLASS_PILL_BTN,
   LIQUID_GLASS_WINDOW,
 } from './lib/liquidGlass';
+
+const noop = () => {};
 
 export function App() {
   // The app's /login redirects here with ?signin=1 (and expired=1).
@@ -44,6 +47,17 @@ export function App() {
       setSignInOpen(true);
     }
   };
+
+  // A signed-in app that lands here goes straight back to its mail.
+  useEffect(() => {
+    if (inApp && !sessionExpired && (localStorage.getItem('aivory_mail_token') || sessionStorage.getItem('aivory_mail_token'))) {
+      window.location.replace('/inbox');
+    }
+  }, [sessionExpired]);
+
+  if (inApp) {
+    return <SignInModal expired={sessionExpired} open onClose={noop} onGoToCheckout={noop} />;
+  }
 
   if (window.location.pathname.startsWith('/checkout')) {
     return <CheckoutPage onBackToLanding={() => window.location.assign('/')} />;
