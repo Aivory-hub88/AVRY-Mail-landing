@@ -204,7 +204,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                       Aivory Mail Assistant for all {totalAccounts} accounts
                     </p>
                     <p className="mt-1 text-[13px] leading-relaxed text-[#6e6e73]">
-                      One flat team subscription. Prefer your own AI stack? Bring Your Own Agent (BYOA) is included free.
+                      One flat team subscription. Prefer your own AI stack? Bring Your Own Agent (BYOA) is included at no extra cost.
                     </p>
                   </div>
                 </div>

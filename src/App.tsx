@@ -10,6 +10,7 @@ import { SignInModal } from './components/SignInModal';
 import { CheckoutPage } from './components/checkout/CheckoutPage';
 import { inApp } from './lib/appMode';
 import { goToBuy } from './lib/buy';
+import { FaqSection } from './components/FaqSection';
 import { APP_SIGN_IN, leaveForRightHost, onSite } from './lib/hosts';
 
 const noop = () => {};
@@ -70,6 +71,7 @@ export function App() {
         <DomainTransferSection onStartTransfer={goToBuy} />
         <AiAndByoaSection />
         <PrivacySecuritySection onOpenAuth={handleAuthAction} />
+        <FaqSection />
       </main>
 
       <Footer onOpenAuth={handleAuthAction} />
