@@ -113,15 +113,15 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             id="hero-heading"
             className="mt-4 text-[28px] font-normal tracking-[-0.03em] leading-[1.1] text-[#111214] sm:text-[42px] lg:whitespace-nowrap lg:text-[50px]"
           >
-            Smart business email{' '}
-            <span className="font-light text-[#111214]/75">without the per-seat tax</span>
+            Private, smart email{' '}
+            <span className="font-light text-[#111214]/75">for your business</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-3xl text-[16px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:whitespace-nowrap sm:text-[19px]">
-            <span className="font-medium text-[#111214]">15 private mailboxes for $15/year</span>{' '}
-            — with built-in{' '}
-            <span className="font-medium text-[#111214]">Mail Guard</span> &amp;{' '}
-            <span className="font-medium text-[#111214]">$5/mo team AI</span>
+          <p className="mx-auto mt-4 max-w-2xl text-[16px] font-normal leading-[1.5] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:text-[19px]">
+            Turn on <span className="font-medium text-[#111214]">zero-access encryption</span>, stop
+            trackers and phishing with <span className="font-medium text-[#111214]">Mail Guard</span>,
+            and let <span className="font-medium text-[#111214]">AI summarize and draft</span> only
+            with your permission.
           </p>
 
           {/* Clean Modern CTA Row */}

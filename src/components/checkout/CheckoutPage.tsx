@@ -484,7 +484,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                   <strong className="font-semibold text-[#1d1d1f]">
                     Paid workspace required:
                   </strong>{' '}
-                  Aivory Mail has no ad-supported free tier. Complete checkout to unlock your{' '}
+                  Complete checkout to unlock your{' '}
                   15 private mailboxes.
                 </div>
 
