@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AiAndByoaSection } from './components/AiAndByoaSection';
+import { BusinessBanner } from './components/BusinessBanner';
 import { DomainTransferSection } from './components/DomainTransferSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -72,6 +73,7 @@ export function App() {
         <AiAndByoaSection />
         <PrivacySecuritySection onOpenAuth={handleAuthAction} />
         <FaqSection />
+        <BusinessBanner onBuy={goToBuy} />
       </main>
 
       <Footer onOpenAuth={handleAuthAction} />

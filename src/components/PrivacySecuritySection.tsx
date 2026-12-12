@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { DnsShieldIcon, MailGuardBadgeIcon, PasskeyIcon, VaultLayersIcon } from './AivoryMailIcons';
+import { GlassBuyButton, GlassSecondaryButton } from './GlassButtons';
 
 interface PrivacySecuritySectionProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
@@ -147,21 +148,9 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                 signatures, Mail Guard protection, and AI assistant stay in sync across every
                 device.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a
-                  href="#pricing"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-[#111214] transition hover:bg-white/90"
-                >
-                  Get started — $15/yr
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth('signin')}
-                  className="inline-flex items-center rounded-full border border-white/25 px-5 py-2.5 text-[13px] font-medium text-white transition hover:bg-white/10"
-                >
-                  Open Webmail
-                </button>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <GlassBuyButton label="Get started" href="#pricing" />
+                <GlassSecondaryButton label="Open Webmail" onClick={() => onOpenAuth('signin')} />
               </div>
             </div>
 
