@@ -172,9 +172,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
 
           <div className="flex flex-wrap items-center gap-7">
             <a
-              href="https://aivory.uk/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/privacy"
               className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
             >
               Privacy Policy
