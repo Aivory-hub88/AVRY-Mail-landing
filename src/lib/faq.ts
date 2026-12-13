@@ -17,7 +17,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What if my team needs more than 15 mailboxes?',
-    a: 'Add them any time: one extra mailbox is $0.50 a year, five are $2 a year, and ten are $5 a year.',
+    a: 'Add them any time: one extra mailbox is $1 a year, five are $5 a year, and ten are $10 a year.',
   },
   {
     q: 'Do I have to pay for the AI assistant?',

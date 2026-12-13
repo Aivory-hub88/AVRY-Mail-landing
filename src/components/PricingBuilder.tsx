@@ -25,7 +25,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
   const extraAccounts = pack1 * 1 + pack5 * 5 + pack10 * 10;
   const totalAccounts = baseAccounts + extraAccounts;
 
-  const extraYearlyCost = pack1 * 0.5 + pack5 * 2 + pack10 * 5;
+  const extraYearlyCost = pack1 * 1 + pack5 * 5 + pack10 * 10;
   const yearlyMailCost = baseYearlyPrice + extraYearlyCost;
   const monthlyAiCost = includeAi ? 5 : 0;
   const totalFirstYearCombined = yearlyMailCost + monthlyAiCost * 12;
@@ -107,22 +107,22 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 {[
                   {
                     title: '+1 Mailbox',
-                    priceLabel: '+$0.50 / yr',
-                    sub: '$0.50 per seat',
+                    priceLabel: '+$1.00 / yr',
+                    sub: '$1.00 per seat',
                     count: pack1,
                     setCount: setPack1,
                   },
                   {
                     title: '+5 Mailboxes',
-                    priceLabel: '+$2.00 / yr',
-                    sub: '$0.40 per seat · Best value',
+                    priceLabel: '+$5.00 / yr',
+                    sub: '$1.00 per seat · 5-seat block',
                     count: pack5,
                     setCount: setPack5,
                   },
                   {
                     title: '+10 Mailboxes',
-                    priceLabel: '+$5.00 / yr',
-                    sub: '$0.50 per seat · 10-seat block',
+                    priceLabel: '+$10.00 / yr',
+                    sub: '$1.00 per seat · 10-seat block',
                     count: pack10,
                     setCount: setPack10,
                   },

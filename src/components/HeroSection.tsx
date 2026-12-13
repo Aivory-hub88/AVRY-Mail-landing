@@ -58,7 +58,7 @@ const HIGHLIGHT_CARDS = [
     highlight: '15 business mailboxes',
     after: ' for $15 a year',
     detail:
-      'Give everyone on your team an @aivorymail.com address from day one, or your own domain once you connect it ($1/mailbox/year). Add more anytime in simple annual blocks: +1 for $0.50, +5 for $2, or +10 for $5.',
+      'Give everyone on your team an @aivorymail.com address from day one, or your own domain once you connect it ($1/mailbox/year). Add more anytime in simple annual blocks: +1 for $1, +5 for $5, or +10 for $10.',
   },
   {
     id: 'ai',
