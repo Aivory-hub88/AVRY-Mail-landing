@@ -89,7 +89,7 @@ export function OrderSummarySidebar({
         </div>
         {product === 'mail_annual' && (
           <p className="mt-3 rounded-2xl bg-white/70 p-3.5 text-xs leading-relaxed text-[#424245] border border-black/[0.06]">
-            Extra mailboxes (from {formatPrice(0.5)} a year) and the Mail Assistant ({formatPrice(5)} a month) can be added any
+            Extra mailboxes (from {formatPrice(1)} a year) and the Mail Assistant ({formatPrice(5)} a month) can be added any
             time after this.
           </p>
         )}
