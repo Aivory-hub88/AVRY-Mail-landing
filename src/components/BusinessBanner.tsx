@@ -1,6 +1,6 @@
 import { Lock, Paperclip, Users } from 'lucide-react';
 import { AivoryMailLogo } from './AivoryMailLogo';
-import { GlassBuyButton } from './GlassButtons';
+import { LiquidGlassActionButton } from './LiquidGlassButton';
 
 /** Clear glass over a photo: thin veil, strong blur, bright rim and a top sheen. */
 const GLASS =
@@ -41,18 +41,20 @@ export function BusinessBanner({ onBuy }: { onBuy: () => void }) {
 
           <div>
             <AivoryMailLogo size="md" className="[&_img:last-child]:brightness-0 [&_img:last-child]:invert" />
-            <h2 id="business-banner-title" className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[44px]">
-              Secure your business email.
+            <h2 id="business-banner-title" className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[42px]">
+              The future of business communication starts here.
             </h2>
             <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/70 sm:text-[17px]">
-              Your own domain, an address for everyone on your team, and zero-access encryption you
-              can turn on for each mailbox. No ads, no trackers.
+              Private communication. Intelligent capabilities. AI-ready infrastructure. Make your
+              inbox ready for what&apos;s next.
             </p>
             <div className="mt-7">
-              <GlassBuyButton label="Get Aivory Mail" onClick={onBuy} />
+              <LiquidGlassActionButton material="tinted" onClick={onBuy} className="min-h-[44px] text-[14px]">
+                Get Aivory Mail
+              </LiquidGlassActionButton>
             </div>
             <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] text-white/70">
-              <li className="inline-flex items-center gap-2"><Users className="h-4 w-4" aria-hidden="true" /> 15 addresses included</li>
+              <li className="inline-flex items-center gap-2"><Users className="h-4 w-4" aria-hidden="true" /> 5, 10, or 15 addresses · Early Access from $7/yr</li>
             </ul>
           </div>
         </div>

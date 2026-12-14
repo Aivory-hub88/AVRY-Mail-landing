@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import * as api from '../../checkout/api';
-import { formatPrice, PRODUCTS, type ProductId, type PromoQuote } from '../../checkout/rules';
+import { formatPrice, isBaseProduct, PRODUCTS, type ProductId, type PromoQuote } from '../../checkout/rules';
 import { LIQUID_GLASS_WINDOW } from '../../lib/liquidGlass';
 import { GlitchFloraScene } from '../GlitchFloraScene';
 
@@ -73,7 +73,7 @@ export function OrderSummarySidebar({
           <div className="flex items-center justify-between gap-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">Your Address</p>
             <span className="shrink-0 rounded-full bg-[#1d1d1f] px-2.5 py-0.5 text-[11px] font-medium text-white">
-              15 Seats
+              {item.seats > 0 ? `${item.seats} ${item.seats === 1 ? 'Seat' : 'Seats'}` : 'Team Add-on'}
             </span>
           </div>
           <p className="mt-1 break-all text-sm font-bold text-[#1d1d1f]">{name || 'yourname@aivorymail.com'}</p>
@@ -87,9 +87,9 @@ export function OrderSummarySidebar({
           </div>
           <span className="font-semibold whitespace-nowrap text-[#1d1d1f]">{formatPrice(item.usd)}</span>
         </div>
-        {product === 'mail_annual' && (
+        {isBaseProduct(product) && (
           <p className="mt-3 rounded-2xl bg-white/70 p-3.5 text-xs leading-relaxed text-[#424245] border border-black/[0.06]">
-            Extra mailboxes (from {formatPrice(0.5)} a year) and the Mail Assistant ({formatPrice(5)} a month) can be added any
+            Extra mailboxes (from {formatPrice(1)} a year) and the Mail Assistant ({formatPrice(5)} a month · {formatPrice(8)} from Feb 2027) can be added any
             time after this.
           </p>
         )}

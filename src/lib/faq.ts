@@ -4,8 +4,8 @@
  */
 export const FAQ: { q: string; a: string }[] = [
   {
-    q: 'What do I get for $15 a year?',
-    a: '15 business mailboxes for one year, with Mail Guard protection and passkey sign-in. There is no per-seat monthly fee.',
+    q: 'What do I get with Early Access pricing?',
+    a: 'Until February 2027, get 5 mailboxes for $7/yr, 10 mailboxes for $11/yr, or 15 business mailboxes for $15/yr (normal price $35/yr) with Mail Guard protection and passkey sign-in.',
   },
   {
     q: 'Is my email private?',
@@ -16,12 +16,12 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Yes. You start with an address on @aivorymail.com and can connect your own domain from Settings once your plan is active.',
   },
   {
-    q: 'What if my team needs more than 15 mailboxes?',
-    a: 'Add them any time: one extra mailbox is $0.50 a year, five are $2 a year, and ten are $5 a year.',
+    q: 'What if my team needs more mailboxes?',
+    a: 'Add them any time in checkout or directly inside webmail: +1 mailbox is $1/yr, +5 are $5/yr, and +10 are $9/yr.',
   },
   {
     q: 'Do I have to pay for the AI assistant?',
-    a: 'Only if you want ours. The Mail Assistant is $5 a month, shared by the whole workspace. Connecting your own agent costs nothing extra.',
+    a: 'Only if you want ours. The Mail Assistant is $5 a month during Early Access ($8 a month starting February 2027), shared by the whole workspace. Connecting your own agent (BYOA) is free.',
   },
   {
     q: 'How do I pay, and does the plan renew automatically?',

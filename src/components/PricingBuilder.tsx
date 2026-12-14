@@ -1,9 +1,13 @@
 import { Check, Minus, Plus, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { MailboxesIcon } from './AivoryMailIcons';
+import { LiquidGlassActionButton } from './LiquidGlassButton';
+import { LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
+import type { BaseProductId } from '../checkout/rules';
 
 interface PricingBuilderProps {
   onSelectBundle: (summary: {
+    baseProduct: BaseProductId;
     totalAccounts: number;
     yearlyMailCost: number;
     includeAi: boolean;
@@ -13,19 +17,57 @@ interface PricingBuilderProps {
   }) => void;
 }
 
+const PLAN_TIERS: {
+  id: BaseProductId;
+  seats: number;
+  label: string;
+  earlyUsd: number;
+  normalUsd: number;
+  tagline: string;
+  badge?: string;
+}[] = [
+  {
+    id: 'mail_annual_5',
+    seats: 5,
+    label: '5 Mailboxes',
+    earlyUsd: 7,
+    normalUsd: 15,
+    tagline: 'For founders & solo operators',
+  },
+  {
+    id: 'mail_annual_10',
+    seats: 10,
+    label: '10 Mailboxes',
+    earlyUsd: 11,
+    normalUsd: 25,
+    tagline: 'For lean growing teams',
+  },
+  {
+    id: 'mail_annual',
+    seats: 15,
+    label: '15 Mailboxes',
+    earlyUsd: 15,
+    normalUsd: 35,
+    tagline: 'Full business workspace',
+    badge: 'Best value',
+  },
+];
+
 export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
+  const [selectedTier, setSelectedTier] = useState<BaseProductId>('mail_annual');
   const [pack1, setPack1] = useState(0);
   const [pack5, setPack5] = useState(0);
   const [pack10, setPack10] = useState(0);
   const [includeAi, setIncludeAi] = useState(true);
 
-  const baseAccounts = 15;
-  const baseYearlyPrice = 15;
+  const tier = PLAN_TIERS.find((t) => t.id === selectedTier) ?? PLAN_TIERS[2];
+  const baseAccounts = tier.seats;
+  const baseYearlyPrice = tier.earlyUsd;
 
   const extraAccounts = pack1 * 1 + pack5 * 5 + pack10 * 10;
   const totalAccounts = baseAccounts + extraAccounts;
 
-  const extraYearlyCost = pack1 * 0.5 + pack5 * 2 + pack10 * 5;
+  const extraYearlyCost = pack1 * 1 + pack5 * 5 + pack10 * 9;
   const yearlyMailCost = baseYearlyPrice + extraYearlyCost;
   const monthlyAiCost = includeAi ? 5 : 0;
   const totalFirstYearCombined = yearlyMailCost + monthlyAiCost * 12;
@@ -53,42 +95,94 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center justify-center gap-2 text-[17px] font-semibold tracking-[-0.012em] text-[#1d1d1f] sm:text-[19px]">
             <MailboxesIcon className="h-6 w-6 shrink-0" />
-            <span>Simple Business Pricing</span>
+            <span>Early Access until Feb 2027</span>
           </div>
           <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
             15 business mailboxes, $15 a year.
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:text-[19px]">
-            Start with 15 private mailboxes on @aivorymail.com or your own domain, add seats as you grow, and enable optional{' '}
-            <span className="font-medium text-[#1d1d1f]">$5/mo shared team AI</span>.
+            Lock in <strong className="font-bold text-[#1d1d1f]">Early Access</strong> pricing before normal rates (<strong className="font-bold text-[#1d1d1f] line-through">$35/yr</strong> for 15 seats) begin in February 2027. Enable optional{' '}
+            <strong className="font-bold text-[#1d1d1f]">$5/mo team AI</strong> (<strong className="font-bold text-[#1d1d1f]">$8/mo</strong> from Feb 2027) or bring your own agent free.
           </p>
         </div>
 
-        <div className="mt-14 grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Apple Store-style Clean Configurator */}
-          <div className="flex h-full flex-col justify-between gap-8 lg:col-span-7">
-            {/* Base Bundle Row */}
-            <div className="flex items-baseline justify-between border-b border-black/[0.08] pb-6">
+        {/* 3 Modern Borderless Plan Tier Cards */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+          {PLAN_TIERS.map((card) => {
+            const active = card.id === selectedTier;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => setSelectedTier(card.id)}
+                className={`group relative flex flex-col justify-between rounded-[26px] p-6 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  active
+                    ? 'bg-[#111214] text-white shadow-[0_24px_48px_-18px_rgba(15,23,42,0.38),inset_0_1px_0_rgba(255,255,255,0.18)] scale-[1.01]'
+                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#ededf0]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`text-[18px] font-semibold tracking-[-0.02em] ${active ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                      {card.label}
+                    </span>
+                    {card.badge && (
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          active ? 'bg-white/15 text-white' : 'bg-[#111214] text-white'
+                        }`}
+                      >
+                        {card.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className={`mt-1 text-[13px] ${active ? 'text-white/65' : 'text-[#6e6e73]'}`}>
+                    {card.tagline}
+                  </p>
+                </div>
+
+                <div className="mt-7 flex items-baseline gap-2">
+                  <span className={`text-[36px] font-bold tracking-[-0.03em] tabular-nums ${active ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                    ${card.earlyUsd}
+                  </span>
+                  <span className={`text-[14px] font-medium ${active ? 'text-white/65' : 'text-[#6e6e73]'}`}>/ yr</span>
+                  <span className={`ml-1 text-[15px] font-bold line-through tabular-nums ${active ? 'text-white/45' : 'text-[#6e6e73]'}`}>
+                    ${card.normalUsd}
+                  </span>
+                </div>
+                <p className={`mt-1.5 text-[12px] font-semibold ${active ? 'text-[#5aa9ff]' : 'text-[#0071e3]'}`}>
+                  Early Access · ${(card.earlyUsd / card.seats).toFixed(2)}/mailbox/yr
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left: Borderless Grouped Configurator */}
+          <div className="flex h-full flex-col justify-between gap-7 lg:col-span-7">
+            {/* Selected Base Bundle Row */}
+            <div className="flex items-baseline justify-between px-1">
               <div>
                 <h3 className="text-[21px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
-                  15 Business Mailboxes
+                  {tier.label} · Early Access
                 </h3>
                 <p className="mt-1 text-[14px] text-[#6e6e73]">
                   Custom domain, Mail Guard protection, and passkey sign-in included.
                 </p>
               </div>
               <div className="shrink-0 pl-4 text-right">
-                <span className="text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] tabular-nums">
-                  $15
+                <span className="text-[24px] font-bold tracking-[-0.02em] text-[#1d1d1f] tabular-nums">
+                  ${tier.earlyUsd}
                 </span>
                 <span className="text-[14px] text-[#6e6e73]"> / yr</span>
               </div>
             </div>
 
-            {/* Extra Seats: Clean Apple Store Option Rows */}
+            {/* Extra Seats: Unified Borderless Group */}
             <div>
-              <div className="mb-4 flex items-center justify-between">
-                <h4 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+              <div className="mb-3 flex items-center justify-between px-1">
+                <h4 className="text-[15px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
                   Need more mailboxes?
                 </h4>
                 {extraAccounts > 0 && (
@@ -103,26 +197,26 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 )}
               </div>
 
-              <div className="space-y-3">
+              <div className="divide-y divide-black/[0.05] overflow-hidden rounded-[24px] bg-[#f5f5f7]">
                 {[
                   {
                     title: '+1 Mailbox',
-                    priceLabel: '+$0.50 / yr',
-                    sub: '$0.50 per seat',
+                    priceLabel: '+$1.00 / yr',
+                    sub: '$1.00 per seat · Add individually any time',
                     count: pack1,
                     setCount: setPack1,
                   },
                   {
                     title: '+5 Mailboxes',
-                    priceLabel: '+$2.00 / yr',
-                    sub: '$0.40 per seat · Best value',
+                    priceLabel: '+$5.00 / yr',
+                    sub: '$1.00 per seat · 5-seat block',
                     count: pack5,
                     setCount: setPack5,
                   },
                   {
                     title: '+10 Mailboxes',
-                    priceLabel: '+$5.00 / yr',
-                    sub: '$0.50 per seat · 10-seat block',
+                    priceLabel: '+$9.00 / yr',
+                    sub: '$0.90 per seat · Best value extra block',
                     count: pack10,
                     setCount: setPack10,
                   },
@@ -131,31 +225,29 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   return (
                     <div
                       key={pack.title}
-                      className={`flex items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-all duration-150 ${
-                        active
-                          ? 'border-[#0071e3] bg-[#0071e3]/[0.03]'
-                          : 'border-[#d2d2d7] bg-white hover:border-[#86868b]'
+                      className={`flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 ${
+                        active ? 'bg-[#0071e3]/[0.05]' : ''
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-baseline gap-x-2.5">
-                          <span className="text-[16px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                          <span className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
                             {pack.title}
                           </span>
-                          <span className="text-[14px] font-medium text-[#0071e3] tabular-nums">
+                          <span className="text-[13.5px] font-semibold text-[#0071e3] tabular-nums">
                             {pack.priceLabel}
                           </span>
                         </div>
                         <p className="mt-0.5 text-[13px] text-[#6e6e73]">{pack.sub}</p>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-3">
+                      <div className="flex shrink-0 items-center gap-2.5">
                         <button
                           type="button"
                           onClick={() => pack.setCount((c) => Math.max(0, c - 1))}
                           disabled={pack.count === 0}
                           aria-label={`Remove ${pack.title}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#d2d2d7] bg-white text-[#1d1d1f] transition-transform duration-100 active:scale-95 disabled:opacity-30 hover:border-[#86868b]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1d1d1f] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-transform duration-150 hover:scale-105 active:scale-95 disabled:opacity-30"
                         >
                           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -166,7 +258,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                           type="button"
                           onClick={() => pack.setCount((c) => c + 1)}
                           aria-label={`Add ${pack.title}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#d2d2d7] bg-white text-[#1d1d1f] transition-transform duration-100 active:scale-95 hover:border-[#86868b]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1d1d1f] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-transform duration-150 hover:scale-105 active:scale-95"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -177,46 +269,55 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               </div>
             </div>
 
-            {/* AI Add-on: Apple Store Selection Card */}
+            {/* AI Add-on + BYOA: Borderless Toggle Card */}
             <div>
-              <h4 className="mb-4 text-[17px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+              <h4 className="mb-3 px-1 text-[15px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
                 Team Intelligence
               </h4>
-              <label
-                htmlFor="workspace-ai-toggle"
-                className={`flex cursor-pointer items-start justify-between gap-4 rounded-2xl border p-5 transition-all duration-150 ${
-                  includeAi
-                    ? 'border-[#0071e3] bg-[#0071e3]/[0.03]'
-                    : 'border-[#d2d2d7] bg-white hover:border-[#86868b]'
-                }`}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={includeAi}
+                onClick={() => setIncludeAi((v) => !v)}
+                className="flex w-full items-start justify-between gap-4 rounded-[24px] bg-[#f5f5f7] p-5 text-left transition-colors duration-150 hover:bg-[#ededf0]"
               >
-                <div className="flex items-start gap-3.5">
-                  <input
-                    id="workspace-ai-toggle"
-                    name="include_ai"
-                    type="checkbox"
-                    checked={includeAi}
-                    onChange={(e) => setIncludeAi(e.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded accent-[#0071e3]"
-                  />
-                  <div>
-                    <p className="text-[16px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
                       Aivory Mail Assistant for all {totalAccounts} accounts
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-[#6e6e73]">
-                      One flat team subscription. Prefer your own AI stack? Bring Your Own Agent (BYOA) is included at no extra cost.
-                    </p>
+                    <span className="text-[13px] font-bold text-[#1d1d1f] tabular-nums">+$5/mo</span>
+                    <span className="text-[11.5px] font-bold text-[#6e6e73]">($8/mo Feb 2027)</span>
                   </div>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#6e6e73]">
+                    One flat team subscription (<strong className="font-bold text-[#1d1d1f]">$5/mo</strong> Early Access, <strong className="font-bold text-[#1d1d1f]">$8/mo</strong> starting Feb 2027). Prefer your own AI stack? Bring Your Own Agent (BYOA) is always free.
+                  </p>
                 </div>
-                <span className="shrink-0 text-[15px] font-semibold text-[#1d1d1f] tabular-nums">
-                  +$5 / mo
+
+                {/* Apple-style Pill Switch */}
+                <span
+                  aria-hidden="true"
+                  className={`relative mt-0.5 inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ${
+                    includeAi ? 'bg-[#0071e3]' : 'bg-black/[0.14]'
+                  }`}
+                >
+                  <span
+                    className={`h-6 w-6 rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.2)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      includeAi ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
                 </span>
-              </label>
+              </button>
             </div>
           </div>
 
-          {/* Right: Clean Apple Bag Summary Panel */}
-          <div className="flex h-full flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-7 sm:p-9 lg:col-span-5">
+          {/* Right: Liquid Glass Summary Panel */}
+          <div className="relative isolate flex h-full flex-col justify-between overflow-hidden rounded-[30px] bg-[#eef2f7] p-4 sm:p-5 lg:col-span-5">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(120,175,255,0.28),transparent_55%),radial-gradient(circle_at_85%_80%,rgba(255,190,130,0.26),transparent_55%)] blur-2xl"
+            />
+            <div className={`flex h-full flex-col justify-between rounded-[24px] p-6 sm:p-7 ${LIQUID_GLASS_WINDOW}`}>
             <div>
               <div className="flex items-baseline justify-between">
                 <span className="text-[15px] font-semibold text-[#1d1d1f]">Your Workspace</span>
@@ -226,44 +327,49 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               </div>
 
               <div className="mt-5 border-b border-black/[0.08] pb-6">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-[42px] font-semibold tracking-[-0.035em] leading-none text-[#1d1d1f] tabular-nums">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[42px] font-bold tracking-[-0.035em] leading-none text-[#1d1d1f] tabular-nums">
                     ${yearlyMailCost.toFixed(2)}
                   </span>
-                  <span className="text-[15px] text-[#6e6e73]">/ year</span>
+                  <span className="text-[15px] font-medium text-[#6e6e73]">/ year</span>
+                  {extraAccounts === 0 && (
+                    <span className="text-[16px] font-bold text-[#6e6e73] line-through tabular-nums">
+                      ${tier.normalUsd}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-2 text-[13px] text-[#6e6e73] tabular-nums">
                   ${perAccountPerYear} per mailbox per year
-                  {includeAi ? ' · +$5/mo team AI' : ' · BYOA included ($0)'}
+                  {includeAi ? ' · +$5/mo team AI ($8/mo Feb 2027)' : ' · BYOA included ($0)'}
                 </p>
               </div>
 
               <div className="mt-5 space-y-3 border-b border-black/[0.08] pb-5 text-[14px]">
-                <div className="flex items-center justify-between">
-                  <span className="text-[#6e6e73]">Base 15 mailboxes</span>
-                  <span className="font-medium text-[#1d1d1f] tabular-nums">$15.00 / yr</span>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[#6e6e73]">Base {baseAccounts} mailboxes (Early Access)</span>
+                  <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">${tier.earlyUsd.toFixed(2)} / yr</span>
                 </div>
                 {extraAccounts > 0 && (
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-4">
                     <span className="text-[#6e6e73]">+{extraAccounts} extra mailboxes</span>
-                    <span className="font-medium text-[#1d1d1f] tabular-nums">
+                    <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">
                       +${extraYearlyCost.toFixed(2)} / yr
                     </span>
                   </div>
                 )}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <span className="text-[#6e6e73]">
                     {includeAi ? 'Team AI Assistant' : 'Bring Your Own Agent'}
                   </span>
-                  <span className="font-medium text-[#1d1d1f] tabular-nums">
+                  <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">
                     {includeAi ? '$5.00 / mo' : '$0.00'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center justify-between gap-4 pt-1">
                   <span className="text-[#6e6e73]">
                     vs. typical suites (${bigTechTotalYearly.toLocaleString()}/yr)
                   </span>
-                  <span className="font-semibold text-[#15803d] tabular-nums">
+                  <span className="shrink-0 whitespace-nowrap font-semibold text-[#15803d] tabular-nums">
                     Save {savingsPercent}%
                   </span>
                 </div>
@@ -283,10 +389,12 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               </ul>
             </div>
 
-            <button
+            <LiquidGlassActionButton
               type="button"
+              material="tinted"
               onClick={() =>
                 onSelectBundle({
+                  baseProduct: selectedTier,
                   totalAccounts,
                   yearlyMailCost,
                   includeAi,
@@ -295,10 +403,11 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   pack10,
                 })
               }
-              className="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white transition-all duration-150 hover:bg-[#0077ed] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]"
+              className="mt-7 min-h-[46px] w-full text-[15px]"
             >
-              Get Aivory Mail
-            </button>
+              Get {tier.label} · ${tier.earlyUsd}/yr
+            </LiquidGlassActionButton>
+          </div>
           </div>
         </div>
       </div>

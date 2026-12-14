@@ -1,14 +1,7 @@
-import {
-  ArrowRight,
-  ChevronRight,
-  Fingerprint,
-  Plus,
-  Sparkles,
-  Smartphone,
-  X,
-} from 'lucide-react';
+import { ChevronRight, Fingerprint, Plus, Sparkles, Smartphone, X } from 'lucide-react';
 import { useState } from 'react';
 import { AgentNodeIcon, AiSparkleIcon, MailGuardBadgeIcon, MailboxesIcon } from './AivoryMailIcons';
+import { LiquidGlassActionButton, LiquidGlassButton } from './LiquidGlassButton';
 
 interface HeroSectionProps {
   onBuy: () => void;
@@ -45,7 +38,7 @@ const SHOWCASE_TABS: {
       id: 'passkey',
       label: 'Passkey Sign-In',
       caption: 'Passwordless security by default',
-      sub: 'Sign in with Touch ID, Face ID, or a hardware security key—zero password leaks.',
+      sub: 'Sign in with Touch ID, Face ID, or a hardware security key, with zero password leaks.',
     },
   ];
 
@@ -53,32 +46,63 @@ const HIGHLIGHT_CARDS = [
   {
     id: 'bulk',
     icon: MailboxesIcon,
-    accentText: 'text-[#4F8BFF]',
+    accentText: 'text-[#0071e3]',
+    accentDarkText: 'text-[#60a5fa]',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(79,139,255,0.22),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.18),transparent_55%)]',
     before: 'Start with ',
-    highlight: '15 business mailboxes',
-    after: ' for $15 a year',
-    detail:
-      'Give everyone on your team an @aivorymail.com address from day one, or your own domain once you connect it ($1/mailbox/year). Add more anytime in simple annual blocks: +1 for $0.50, +5 for $2, or +10 for $5.',
+    highlight: '5, 10, or 15 mailboxes',
+    after: (
+      <>
+        {' from '}
+        <strong className="font-bold">$7</strong>
+        {' a year'}
+      </>
+    ),
+    detail: (
+      <>
+        Lock in Early Access pricing (<strong className="font-semibold">$7</strong>,{' '}
+        <strong className="font-semibold">$11</strong>, or{' '}
+        <strong className="font-semibold">$15/yr</strong> until Feb 2027) on @aivorymail.com or
+        your own domain. Add extra seats any time: +1 for{' '}
+        <strong className="font-semibold">$1</strong>, +5 for{' '}
+        <strong className="font-semibold">$5</strong>, or +10 for{' '}
+        <strong className="font-semibold">$9</strong>.
+      </>
+    ),
   },
   {
     id: 'ai',
     icon: AiSparkleIcon,
     accentText: 'text-[#d96518]',
+    accentDarkText: 'text-[#fb923c]',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(251,146,60,0.22),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(253,186,116,0.18),transparent_55%)]',
     before: 'Unlock ',
     highlight: '$5/month smart AI',
     after: ' for your entire company',
-    detail:
-      'No $20-per-person add-ons. One flat $5/month subscription gives every mailbox instant thread summaries, smart triage, and polite reply drafts.',
+    detail: (
+      <>
+        No $20-per-person add-ons. One flat <strong className="font-semibold">$5/month</strong>{' '}
+        Early Access subscription (<strong className="font-semibold">$8/month</strong> from Feb
+        2027) gives every mailbox instant thread summaries, smart triage, and reply drafts.
+      </>
+    ),
   },
   {
     id: 'byoa',
     icon: AgentNodeIcon,
     accentText: 'text-[#0e8a92]',
+    accentDarkText: 'text-[#2dd4bf]',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(20,184,166,0.20),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(94,234,212,0.16),transparent_55%)]',
     before: 'Connect ',
     highlight: 'your own AI agent',
     after: ' whenever you’re ready',
-    detail:
-      'Prefer your own AI stack? Plug in your MCP server, OpenAI or Claude key, or private local model at $0 extra cost—with approval controls built in.',
+    detail: (
+      <>
+        Prefer your own AI stack? Plug in your MCP server, OpenAI or Claude key, or private local
+        model at <strong className="font-semibold">$0</strong> extra cost, with approval controls
+        built in.
+      </>
+    ),
   },
 ] as const;
 
@@ -111,38 +135,39 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
 
           <h1
             id="hero-heading"
-            className="mt-4 text-[28px] font-normal tracking-[-0.03em] leading-[1.1] text-[#111214] sm:text-[42px] lg:whitespace-nowrap lg:text-[50px]"
+            className="mt-5 text-[28px] font-normal tracking-[-0.03em] leading-[1.1] text-[#111214] sm:text-[42px] lg:whitespace-nowrap lg:text-[48px]"
           >
-            Private, smart email{' '}
-            <span className="font-light text-[#111214]/75">for your business</span>
+            Private, intelligent email{' '}
+            <span className="font-light text-[#111214]/75">for the agentic era</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-[16px] font-normal leading-[1.5] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:text-[19px]">
-            Turn on <span className="font-medium text-[#111214]">zero-access encryption</span>, stop
-            trackers and phishing with <span className="font-medium text-[#111214]">Mail Guard</span>,
-            and let <span className="font-medium text-[#111214]">AI summarize and draft</span> only
-            with your permission.
+            A private business email experience designed for people and{' '}
+            <span className="font-medium text-[#111214]">AI agents</span>. Built with{' '}
+            <span className="font-medium text-[#111214]">Mail Guard</span> security, seamless
+            collaboration, and control at its core.
           </p>
 
-          {/* Clean Modern CTA Row */}
+          {/* Clean Modern CTA Row (Liquid Glass Action Button) */}
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button
+            <LiquidGlassActionButton
               type="button"
-              onClick={onBuy}
-              className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full bg-[#111214] px-6 py-2.5 text-[13.5px] font-medium text-white shadow-[0_12px_28px_-12px_rgba(17,18,20,0.45)] transition-all duration-150 hover:bg-[#1f2126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
+              material="dark"
+              onClick={() => onBuy()}
+              className="min-h-[44px] text-[13.5px]"
             >
-              Get Aivory Mail — $15/yr
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+              Get Aivory Mail · from $7/yr
+            </LiquidGlassActionButton>
 
-            <button
+            <LiquidGlassButton
               type="button"
+              material="clear"
               onClick={() => onOpenAuth('signin')}
-              className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full border border-black/[0.12] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#1d1d1f] transition-colors duration-150 hover:border-black/[0.24] hover:bg-[#f5f5f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111214]"
+              className="min-h-[44px] px-5 py-2.5 text-[13.5px]"
             >
               <Fingerprint className="h-3.5 w-3.5 text-[#6e6e73]" aria-hidden="true" />
               Sign in with passkey
-            </button>
+            </LiquidGlassButton>
           </div>
         </div>
 
@@ -178,8 +203,12 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             </a>
           </div>
 
-          {/* Interactive Feature Switcher */}
-          <div className="mt-8 overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#f5f5f7] p-5 sm:p-8">
+          {/* Interactive Feature Switcher (Borderless Liquid Glass Stage) */}
+          <div className="relative isolate mt-8 overflow-hidden rounded-[32px] bg-[#eef2f7] p-5 sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-16 -z-10 bg-[radial-gradient(circle_at_18%_22%,rgba(120,175,255,0.28),transparent_52%),radial-gradient(circle_at_84%_78%,rgba(255,190,130,0.24),transparent_52%)] blur-2xl"
+            />
             <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12 lg:items-center">
               <div className="space-y-2 lg:col-span-4">
                 {SHOWCASE_TABS.map((tab) => {
@@ -189,21 +218,24 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
                       key={tab.id}
                       type="button"
                       onClick={() => setShowcaseTab(tab.id)}
-                      className={`w-full rounded-2xl p-4 text-left transition-all ${active
-                        ? 'bg-white shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.06]'
-                        : 'hover:bg-white/60'
-                        }`}
+                      className={`w-full rounded-[22px] p-4 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        active
+                          ? 'bg-[#111214] text-white shadow-[0_18px_36px_-16px_rgba(15,23,42,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]'
+                          : 'text-[#1d1d1f] hover:bg-white/65'
+                      }`}
                     >
-                      <div className="flex items-center gap-2 text-sm font-semibold text-[#1d1d1f]">
-                        {tab.id === 'desktop' && <Sparkles className="h-4 w-4 text-[#2563eb]" />}
-                        {tab.id === 'mobile' && <Smartphone className="h-4 w-4 text-[#2563eb]" />}
+                      <div className={`flex items-center gap-2 text-sm font-semibold ${active ? 'text-white' : 'text-[#1d1d1f]'}`}>
+                        {tab.id === 'desktop' && <Sparkles className={`h-4 w-4 ${active ? 'text-[#5aa9ff]' : 'text-[#2563eb]'}`} />}
+                        {tab.id === 'mobile' && <Smartphone className={`h-4 w-4 ${active ? 'text-[#5aa9ff]' : 'text-[#2563eb]'}`} />}
                         {tab.id === 'guard' && <MailGuardBadgeIcon className="h-5 w-5 shrink-0" />}
-                        {tab.id === 'passkey' && <Fingerprint className="h-4 w-4 text-[#0e8a92]" />}
+                        {tab.id === 'passkey' && <Fingerprint className={`h-4 w-4 ${active ? 'text-[#2dd4bf]' : 'text-[#0e8a92]'}`} />}
                         <span>{tab.label}</span>
                       </div>
-                      <p className="mt-1 text-xs font-medium text-[#424245]">{tab.caption}</p>
+                      <p className={`mt-1 text-xs font-medium ${active ? 'text-white/80' : 'text-[#424245]'}`}>
+                        {tab.caption}
+                      </p>
                       {active && (
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#6e6e73]">{tab.sub}</p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-white/65">{tab.sub}</p>
                       )}
                     </button>
                   );
@@ -211,7 +243,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               </div>
 
               <div className="lg:col-span-8">
-                <div className="flex min-h-[320px] items-center justify-center overflow-hidden rounded-2xl bg-[#f5f5f7] p-2 sm:min-h-[420px]">
+                <div className="flex min-h-[320px] items-center justify-center overflow-hidden rounded-[24px] border border-white/85 bg-white/75 p-3 backdrop-blur-2xl shadow-[0_20px_50px_-20px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] sm:min-h-[420px]">
                   {showcaseTab === 'desktop' && (
                     <video
                       key="mac-inbox-vid"
@@ -280,18 +312,46 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               return (
                 <article
                   key={card.id}
-                  className="relative flex min-h-[230px] flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-7 sm:p-8 lg:col-span-4"
+                  className={`group relative isolate flex min-h-[236px] flex-col justify-between overflow-hidden rounded-[28px] p-7 transition-all duration-300 sm:p-8 lg:col-span-4 ${
+                    isExpanded
+                      ? 'bg-[#111214] text-white shadow-[0_24px_48px_-16px_rgba(17,18,20,0.38)]'
+                      : 'bg-[#eef2f7]/80 text-[#1d1d1f] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_32px_-16px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 hover:bg-[#eef2f7] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_18px_36px_-16px_rgba(15,23,42,0.12)]'
+                  }`}
                 >
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-8 -z-10 transition-opacity duration-300 ${card.glow} ${
+                      isExpanded ? 'opacity-45' : 'opacity-90'
+                    }`}
+                  />
                   <div>
-                    <Icon className="h-10 w-10" aria-hidden="true" />
-                    <h3 className="mt-5 pr-6 text-[21px] font-normal leading-[1.24] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
+                    <div
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl transition-colors duration-300 ${
+                        isExpanded
+                          ? 'bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
+                          : 'bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]'
+                      }`}
+                    >
+                      <Icon className="h-7 w-7" aria-hidden="true" />
+                    </div>
+                    <h3
+                      className={`mt-5 pr-4 text-[21px] font-normal leading-[1.26] tracking-[-0.02em] sm:text-[22px] ${
+                        isExpanded ? 'text-white' : 'text-[#1d1d1f]'
+                      }`}
+                    >
                       {card.before}
-                      <span className={card.accentText}>{card.highlight}</span>
+                      <span
+                        className={`font-semibold ${
+                          isExpanded ? card.accentDarkText : card.accentText
+                        }`}
+                      >
+                        {card.highlight}
+                      </span>
                       {card.after}
                     </h3>
 
                     {isExpanded && (
-                      <p className="mt-3.5 pr-8 text-sm leading-relaxed text-[#6e6e73]">
+                      <p className="mt-3.5 pr-6 text-[13.5px] leading-relaxed text-[#a1a1aa]">
                         {card.detail}
                       </p>
                     )}
@@ -305,7 +365,11 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
                       aria-label={
                         isExpanded ? `Collapse ${card.highlight}` : `More about ${card.highlight}`
                       }
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#e8e8ed] text-[#1d1d1f]/80 transition-[transform,background-color,color] duration-150 ease-out-expo active:scale-95 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#d2d2d7] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]"
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc] ${
+                        isExpanded
+                          ? 'bg-white/[0.14] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:bg-white/[0.22]'
+                          : 'bg-white/80 text-[#1d1d1f] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.08)] hover:bg-white'
+                      }`}
                     >
                       {isExpanded ? (
                         <X className="h-4 w-4 stroke-[2.2]" />

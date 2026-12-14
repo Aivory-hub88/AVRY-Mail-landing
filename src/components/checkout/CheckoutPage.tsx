@@ -5,6 +5,7 @@ import { authenticate3ds, cardToken, loadMidtrans } from '../../checkout/midtran
 import {
   DOMAIN,
   formatPrice,
+  isBaseProduct,
   nameProblem,
   passwordProblem,
   PRODUCTS,
@@ -17,6 +18,7 @@ import { signInBody } from '../../lib/keySignIn';
 import { APPLE_DARK_PILL_BTN, APPLE_GLASS_PILL_BTN } from '../../lib/liquidGlass';
 import { AivoryMailLogo } from '../AivoryMailLogo';
 import { OrderSummarySidebar } from './OrderSummarySidebar';
+import { LiquidGlassTabs } from '../LiquidGlassButton';
 
 type PaymentChannel = 'credit_card' | 'gopay' | 'qris' | 'bank_transfer';
 
@@ -42,11 +44,17 @@ const VA_BANKS = [
   { id: 'permata', label: 'Permata', logo: '/payments/banks/permata.svg', hClass: 'h-5' },
 ] as const;
 
+function initialProductFromUrl(): ProductId {
+  if (typeof window === 'undefined') return 'mail_annual';
+  const raw = new URLSearchParams(window.location.search).get('product');
+  return raw && raw in PRODUCTS ? (raw as ProductId) : 'mail_annual';
+}
+
 export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void }) {
   const [session, setSession] = useState<api.Session | null>(() => api.savedSession());
   const [step, setStep] = useState<CheckoutStep>(() => (api.savedSession() ? 'processing' : 'auth'));
   const [status, setStatus] = useState<api.PlanStatus | null>(null);
-  const [product, setProduct] = useState<ProductId>('mail_annual');
+  const [product, setProduct] = useState<ProductId>(initialProductFromUrl);
   const [promo, setPromo] = useState<PromoQuote | null>(null);
 
   const [authMode, setAuthMode] = useState<'signup' | 'signin'>('signup');
@@ -112,12 +120,14 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
     setStatus(next);
     setPromo(null);
     if (!next.plan_active) {
-      setProduct('mail_annual');
+      setProduct((cur) => (isBaseProduct(cur) ? cur : 'mail_annual'));
+      setStep('method');
+    } else if (!isBaseProduct(product)) {
       setStep('method');
     } else if (next.used_mailboxes === 0) setStep('claim');
     else setStep('plan');
     return next;
-  }, []);
+  }, [product]);
 
   useEffect(() => {
     const saved = api.savedSession();
@@ -485,46 +495,33 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                     Paid workspace required:
                   </strong>{' '}
                   Complete checkout to unlock your{' '}
-                  15 private mailboxes.
+                  {PRODUCTS[product].seats > 0 ? PRODUCTS[product].seats : 15} private mailboxes.
                 </div>
 
                 <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#1d1d1f]">
                   {authMode === 'signup' ? 'Claim your address.' : 'Sign in to your plan.'}
                 </h1>
                 <p className="mt-1.5 text-sm text-[#6e6e73]">
-                  15 Mailboxes ·{' '}
-                  <strong className="font-semibold text-[#1d1d1f]">{priceLabel}</strong> a year
+                  {PRODUCTS[product].seats > 0 ? `${PRODUCTS[product].seats} Mailboxes` : PRODUCTS[product].name} ·{' '}
+                  <strong className="font-semibold text-[#1d1d1f]">{priceLabel}</strong>{' '}
+                  {product === 'mail_assistant' ? 'a month' : 'a year'}
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 rounded-full bg-[#f5f5f7] p-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthMode('signup');
+                <div className="mt-6">
+                  <LiquidGlassTabs
+                    ariaLabel="Checkout account mode"
+                    fullWidth
+                    value={authMode}
+                    onChange={(next) => {
+                      setAuthMode(next);
                       setError(null);
                     }}
-                    className={`min-h-9 rounded-full text-xs font-semibold transition-colors ${
-                      authMode === 'signup'
-                        ? 'bg-white text-[#1d1d1f] shadow-sm'
-                        : 'text-[#6e6e73]'
-                    }`}
-                  >
-                    New Address
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthMode('signin');
-                      setError(null);
-                    }}
-                    className={`min-h-9 rounded-full text-xs font-semibold transition-colors ${
-                      authMode === 'signin'
-                        ? 'bg-white text-[#1d1d1f] shadow-sm'
-                        : 'text-[#6e6e73]'
-                    }`}
-                  >
-                    Manage My Plan
-                  </button>
+                    options={[
+                      { id: 'signup', label: 'New Address' },
+                      { id: 'signin', label: 'Manage My Plan' },
+                    ]}
+                    className="[&_button]:min-h-9"
+                  />
                 </div>
 
                 <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
@@ -604,10 +601,10 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
               <div>
                 <button
                   type="button"
-                  onClick={product === 'mail_annual' ? signOut : () => setStep('plan')}
+                  onClick={isBaseProduct(product) ? signOut : () => setStep('plan')}
                   className="mb-4 inline-flex items-center gap-1 text-xs font-medium text-[#6e6e73] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
                 >
-                  {product === 'mail_annual' ? `← Account (${session?.email ?? ''})` : '← Your plan'}
+                  {isBaseProduct(product) ? `← Account (${session?.email ?? ''})` : '← Your plan'}
                 </button>
 
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">

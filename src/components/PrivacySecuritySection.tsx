@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { DnsShieldIcon, MailGuardBadgeIcon, PasskeyIcon, VaultLayersIcon } from './AivoryMailIcons';
-import { GlassBuyButton, GlassSecondaryButton } from './GlassButtons';
+import { LiquidGlassActionButton, LiquidGlassButton } from './LiquidGlassButton';
 
 interface PrivacySecuritySectionProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
@@ -9,22 +9,25 @@ interface PrivacySecuritySectionProps {
 const VALUE_CARDS = [
   {
     icon: DnsShieldIcon,
-    title: 'Zero-access PGP encryption',
-    body: 'New mail and attachments are sealed to your mailbox public key before hitting disk—never scanned for ads or outside AI training.',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(16,185,129,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(52,211,153,0.12),transparent_55%)]',
+    title: 'Private Communication',
+    body: 'Privacy-focused architecture with zero-access PGP encryption. New mail is sealed to your key before hitting disk, never scanned for ads or training.',
     linkLabel: 'Explore encryption architecture',
     href: '#pricing',
   },
   {
     icon: PasskeyIcon,
-    title: 'Modern passkey sign-in',
-    body: 'Sign in across Mac, iPhone, and desktop with Touch ID, Face ID, or a security key. Passwordless protection that keeps every business account safe.',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(99,102,241,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(129,140,248,0.14),transparent_55%)]',
+    title: 'Passkey Authentication',
+    body: 'A more secure and convenient way to access your account across Mac, iPhone, and desktop using Touch ID, Face ID, or a hardware security key.',
     linkLabel: 'Sign in with a passkey',
     action: 'signin' as const,
   },
   {
     icon: VaultLayersIcon,
-    title: 'Effortless for every team',
-    body: 'Guided domain connection and instant account switching make it simple to run multiple brands, client domains, and departments in one place.',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.14),transparent_55%)]',
+    title: 'Built for Teams',
+    body: 'One team. Multiple inboxes. Create mailboxes for people, departments, and AI agents with centralized administration and zero per-seat tax.',
     linkLabel: 'See guided domain setup',
     href: '#domain-transfer',
   },
@@ -40,29 +43,35 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
             <span>Aivory Mail Guard</span>
           </div>
           <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[50px]">
-            Protection that works quietly before you ever click.
+            Your inbox. Your data. Your control.
           </h2>
         </div>
 
         {/* Hero Apple Product Tile: Real iPhone Mail Guard Render */}
-        <article className="mt-10 grid items-center overflow-hidden rounded-[28px] bg-[#f5f5f7] md:grid-cols-12">
+        <article className="relative isolate mt-10 grid items-center overflow-hidden rounded-[32px] bg-[#eef2f7]/85 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_20px_50px_-24px_rgba(15,23,42,0.12)] md:grid-cols-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(circle_at_78%_42%,rgba(59,130,246,0.18),transparent_55%),radial-gradient(circle_at_18%_85%,rgba(16,185,129,0.12),transparent_55%)] blur-2xl"
+          />
           <div className="flex flex-col justify-center p-8 sm:p-12 md:col-span-6">
             <h3 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1d1d1f] sm:text-[36px]">
-              No trackers. No phishing. No malware.
+              Your business communication deserves more than a password.
             </h3>
             <p className="mt-4 text-[16px] leading-relaxed text-[#6e6e73] sm:text-[17px]">
-              Every incoming email is inspected in Rust for SPF, DKIM, and DMARC alignment,
-              deceptive links, dangerous attachments, and hidden tracking pixels—before it ever
-              reaches your screen.
+              Every incoming email is inspected in Rust for SPF, DKIM, and DMARC authentication,
+              suspicious links, tracking pixels, and potentially malicious attachments before it
+              ever reaches your screen.
             </p>
-            <div className="mt-6">
-              <a
-                href="#pricing"
-                className="inline-flex items-center gap-1 text-[16px] font-medium text-[#0071e3] hover:underline"
+            <div className="mt-7">
+              <LiquidGlassButton
+                material="clear"
+                onClick={() =>
+                  document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })
+                }
               >
-                Get Mail Guard protection
+                <span>Get Mail Guard protection</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </LiquidGlassButton>
             </div>
           </div>
           <figure className="flex items-center justify-center px-6 pt-8 sm:px-10 sm:pt-10 md:col-span-6">
@@ -83,10 +92,16 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
             return (
               <article
                 key={card.title}
-                className="flex flex-col justify-between rounded-[28px] bg-[#f5f5f7] p-8 sm:p-9"
+                className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 p-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_32px_-16px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_18px_36px_-16px_rgba(15,23,42,0.12)] sm:p-9"
               >
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -inset-8 -z-10 opacity-90 transition-opacity duration-300 group-hover:opacity-100 ${card.glow}`}
+                />
                 <div>
-                  <Icon className="h-10 w-10" aria-hidden="true" />
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
+                    <Icon className="h-7 w-7" aria-hidden="true" />
+                  </div>
                   <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
                     {card.title}
                   </h3>
@@ -100,7 +115,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                     <button
                       type="button"
                       onClick={() => onOpenAuth(card.action)}
-                      className="inline-flex items-center gap-0.5 text-[14px] font-medium text-[#0071e3] [@media(hover:hover)_and_(pointer:fine)]:hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+                      className="inline-flex items-center gap-1 rounded-full bg-white/75 px-3.5 py-1.5 text-[13px] font-medium text-[#0071e3] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(15,23,42,0.05)] transition-all duration-150 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
                     >
                       {card.linkLabel}
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -108,7 +123,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                   ) : (
                     <a
                       href={card.href}
-                      className="inline-flex items-center gap-0.5 text-[14px] font-medium text-[#0071e3] [@media(hover:hover)_and_(pointer:fine)]:hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+                      className="inline-flex items-center gap-1 rounded-full bg-white/75 px-3.5 py-1.5 text-[13px] font-medium text-[#0071e3] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(15,23,42,0.05)] transition-all duration-150 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
                     >
                       {card.linkLabel}
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -121,7 +136,11 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
         </div>
 
         {/* Cross-Device Dark Apple Band: Mac, iPhone, and Web */}
-        <div className="mt-6 overflow-hidden rounded-[28px] bg-[#000000] p-8 text-white sm:p-12">
+        <div className="relative isolate mt-6 overflow-hidden rounded-[32px] bg-[#111214] p-8 text-white shadow-[0_24px_60px_-20px_rgba(17,18,20,0.45)] sm:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-16 -z-10 bg-[radial-gradient(circle_at_75%_30%,rgba(59,130,246,0.22),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(168,85,247,0.14),transparent_55%)] blur-2xl"
+          />
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3">
@@ -148,9 +167,22 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                 signatures, Mail Guard protection, and AI assistant stay in sync across every
                 device.
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <GlassBuyButton label="Get started" href="#pricing" />
-                <GlassSecondaryButton label="Open Webmail" onClick={() => onOpenAuth('signin')} />
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <LiquidGlassActionButton
+                  material="tinted"
+                  onClick={() =>
+                    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                >
+                  Get started
+                </LiquidGlassActionButton>
+                <LiquidGlassButton
+                  onClick={() => onOpenAuth('signin')}
+                  material="dark"
+                  className="!bg-white/[0.10] !border-white/25 hover:!bg-white/[0.18]"
+                >
+                  Open Webmail
+                </LiquidGlassButton>
               </div>
             </div>
 

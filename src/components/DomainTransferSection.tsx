@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react';
 import { DnsShieldIcon, DomainGlobeIcon, TeamPlusIcon } from './AivoryMailIcons';
+import { LiquidGlassActionButton } from './LiquidGlassButton';
 
 interface DomainTransferSectionProps {
   onStartTransfer: () => void;
@@ -24,13 +24,21 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
 
         {/* Apple Bento 3-Column Product Showcase (Real Assets, Zero Fake UI) */}
         <div className="mt-14 grid gap-6 md:grid-cols-3">
-          <article className="flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#f5f5f7] pt-8 sm:pt-9">
+          <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]"
+            />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
-                <DomainGlobeIcon className="h-9 w-9" aria-hidden="true" />
-                <span className="text-[12px] font-semibold tracking-[0.04em] text-[#6e6e73]">01</span>
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
+                  <DomainGlobeIcon className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                  01
+                </span>
               </div>
-              <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
+              <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
                 Connect your domain.
               </h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
@@ -43,18 +51,26 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                 alt="Aivory Mail guided sign-in and workspace setup"
                 loading="lazy"
                 decoding="async"
-                className="h-52 w-full rounded-t-2xl object-cover object-top shadow-[0_12px_32px_-12px_rgba(0,0,0,0.16)]"
+                className="h-52 w-full rounded-t-2xl object-cover object-top ring-1 ring-white/80 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.18)]"
               />
             </div>
           </article>
 
-          <article className="flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#f5f5f7] pt-8 sm:pt-9">
+          <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(16,185,129,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(52,211,153,0.14),transparent_55%)]"
+            />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
-                <DnsShieldIcon className="h-9 w-9" aria-hidden="true" />
-                <span className="text-[12px] font-semibold tracking-[0.04em] text-[#6e6e73]">02</span>
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
+                  <DnsShieldIcon className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                  02
+                </span>
               </div>
-              <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
+              <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
                 Approve once.
               </h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
@@ -68,22 +84,30 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                 loop
                 muted
                 playsInline
-                className="h-52 w-full rounded-t-2xl object-cover shadow-[0_12px_32px_-12px_rgba(0,0,0,0.16)]"
+                className="h-52 w-full rounded-t-2xl object-cover ring-1 ring-white/80 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.18)]"
               />
             </div>
           </article>
 
-          <article className="flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#f5f5f7] pt-8 sm:pt-9">
+          <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(245,158,11,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(251,191,36,0.14),transparent_55%)]"
+            />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
-                <TeamPlusIcon className="h-9 w-9" aria-hidden="true" />
-                <span className="text-[12px] font-semibold tracking-[0.04em] text-[#6e6e73]">03</span>
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
+                  <TeamPlusIcon className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                  03
+                </span>
               </div>
-              <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
+              <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
                 Open your inbox.
               </h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
-                15 business mailboxes go live immediately with Mail Guard and passkey sign-in.
+                Your business mailboxes go live immediately with Mail Guard and passkey sign-in.
               </p>
             </div>
             <div className="mt-8 pl-6">
@@ -92,21 +116,21 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                 alt="Aivory Mail desktop inbox ready for your team"
                 loading="lazy"
                 decoding="async"
-                className="h-52 w-full rounded-tl-2xl object-cover object-left-top shadow-[0_12px_32px_-12px_rgba(0,0,0,0.16)]"
+                className="h-52 w-full rounded-tl-2xl object-cover object-left-top ring-1 ring-white/80 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.18)]"
               />
             </div>
           </article>
         </div>
 
         <div className="mt-10 flex justify-center">
-          <button
+          <LiquidGlassActionButton
             type="button"
+            material="tinted"
             onClick={onStartTransfer}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3 text-[15px] font-medium text-white transition-all duration-150 hover:bg-[#0077ed] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]"
+            className="min-h-[46px] text-[15px]"
           >
             Switch to Aivory Mail
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </LiquidGlassActionButton>
         </div>
       </div>
     </section>

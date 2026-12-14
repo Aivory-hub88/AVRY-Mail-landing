@@ -1,12 +1,21 @@
 export const DOMAIN = 'aivorymail.com';
 
 export const PRODUCTS = {
-  mail_annual: { name: 'Aivory Mail', note: '15 mailboxes, one year', usd: 15 },
-  mail_extra_1: { name: '+1 mailbox', note: 'One year', usd: 0.5 },
-  mail_extra_5: { name: '+5 mailboxes', note: 'One year', usd: 2 },
-  mail_extra_10: { name: '+10 mailboxes', note: 'One year', usd: 5 },
-  mail_assistant: { name: 'Mail Assistant', note: 'One month', usd: 5 },
+  mail_annual_5: { name: 'Aivory Mail (5)', note: '5 mailboxes, one year · Early Access', usd: 7, seats: 5 },
+  mail_annual_10: { name: 'Aivory Mail (10)', note: '10 mailboxes, one year · Early Access', usd: 11, seats: 10 },
+  mail_annual: { name: 'Aivory Mail (15)', note: '15 mailboxes, one year · Early Access', usd: 15, seats: 15 },
+  mail_extra_1: { name: '+1 mailbox', note: 'One year', usd: 1, seats: 1 },
+  mail_extra_5: { name: '+5 mailboxes', note: 'One year', usd: 5, seats: 5 },
+  mail_extra_10: { name: '+10 mailboxes', note: 'One year', usd: 9, seats: 10 },
+  mail_assistant: { name: 'Mail Assistant', note: 'One month ($8/mo from Feb 2027)', usd: 5, seats: 0 },
 } as const;
+
+export const BASE_PRODUCTS = ['mail_annual_5', 'mail_annual_10', 'mail_annual'] as const;
+export type BaseProductId = (typeof BASE_PRODUCTS)[number];
+
+export function isBaseProduct(id: ProductId): id is BaseProductId {
+  return id === 'mail_annual_5' || id === 'mail_annual_10' || id === 'mail_annual';
+}
 
 export type ProductId = keyof typeof PRODUCTS;
 
