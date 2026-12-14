@@ -1,6 +1,7 @@
-import { ArrowRight, Eye, EyeOff, Fingerprint, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Eye, EyeOff, Fingerprint, X } from 'lucide-react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { inApp, passkeysAvailable } from '../lib/appMode';
+import { inApp, passkeysAvailable, webPurchase } from '../lib/appMode';
+import { SITE_ORIGIN } from '../lib/hosts';
 import { signInBody } from '../lib/keySignIn';
 import { AivoryMailLogo } from './AivoryMailLogo';
 
@@ -167,7 +168,12 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
         const token = json?.data?.token as string | undefined;
         if (!json?.success || !token) {
           setStatusMessage('');
-          setErrorMessage(json?.error || 'Invalid mailbox address or password.');
+          // The API's wording asks to renew, which an app may not do.
+          setErrorMessage(
+            inApp && json?.code === 'account_expired'
+              ? "This account's subscription has ended. Mail sent to you is still being kept."
+              : json?.error || 'Invalid mailbox address or password.',
+          );
           return;
         }
         const resolvedEmail = (json?.data?.email as string | undefined) || trimmedEmail;
@@ -362,6 +368,20 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
               </a>
             </div>
           </form>
+
+          {webPurchase && (
+            <div className="mt-6 border-t border-black/[0.06] pt-5 text-center text-[13px] text-[#6e6e73]">
+              Need a workspace?{' '}
+              {/* Outside the app's own hosts, so the app opens it in the browser. */}
+              <a
+                href={`${SITE_ORIGIN}/checkout`}
+                className="inline-flex items-center gap-1 font-medium text-[#0071e3] hover:underline"
+              >
+                Get Aivory Mail on the web
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          )}
 
           {!inApp && (
             <div className="mt-6 border-t border-black/[0.06] pt-5 text-center text-[13px] text-[#6e6e73]">
