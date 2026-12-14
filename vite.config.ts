@@ -1,5 +1,7 @@
+import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { FAQ } from './src/lib/faq';
 
 /** Crawlers that do not run JavaScript still read the FAQ from the head. */
@@ -24,7 +26,12 @@ const faqStructuredData = (): Plugin => ({
 });
 
 export default defineConfig({
-  plugins: [react(), faqStructuredData()],
+  plugins: [tailwindcss(), react(), faqStructuredData()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+    },
+  },
   build: {
     target: 'esnext',
   },
