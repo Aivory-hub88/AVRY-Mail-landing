@@ -1,3 +1,4 @@
+import { PRIVACY_URL } from '../lib/hosts';
 import { AivoryMailLogo } from './AivoryMailLogo';
 
 interface FooterProps {
@@ -20,7 +21,7 @@ const FOOTER_GROUPS: Array<{ title: string; items: FooterLinkItem[] }> = [
       { label: 'Guided Domain Setup', href: '#domain-transfer' },
       { label: 'Shared AI ($5/mo)', href: '#ai-agents' },
       { label: 'BYOA Protocol', href: '#ai-agents' },
-      { label: 'Privacy', href: '#privacy' },
+      { label: 'Privacy', href: PRIVACY_URL },
     ],
   },
   {
@@ -172,7 +173,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
 
           <div className="flex flex-wrap items-center gap-7">
             <a
-              href="/privacy"
+              href={PRIVACY_URL}
               className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
             >
               Privacy Policy

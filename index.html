@@ -101,10 +101,20 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <!-- The text in #prerender is for crawlers that don't run scripts. It has no
+         styling, so people must not see it flash by before React mounts. If the
+         app script fails to load, it shows again instead of a blank page. -->
+    <script>
+      document.documentElement.classList.add('js');
+      addEventListener('error', function (e) {
+        if (e.target.type === 'module') document.documentElement.classList.remove('js');
+      }, true);
+    </script>
+    <style>.js #prerender { display: none }</style>
   </head>
   <body class="bg-white text-[#1d1d1f] font-sans overflow-x-hidden">
     <div id="root">
-      <main>
+      <main id="prerender">
         <header>
           <h1>Smart business email without the per-seat tax</h1>
           <p>15 private mailboxes for $15/year — with built-in Mail Guard &amp; $5/mo team AI, or Bring Your Own Agent (BYOA).</p>
@@ -117,7 +127,7 @@
         </header>
         <section>
           <h2>Simple Business Pricing</h2>
-          <p>Start with 15 private business mailboxes on @aivorymail.com or your own custom domain for $15 per year ($1.00 per mailbox per year). Add extra seats anytime (+1 for $0.50/yr, +5 for $2.00/yr, +10 for $5.00/yr) and optional $5/month shared team AI.</p>
+          <p>Start with 15 private business mailboxes on @aivorymail.com or your own custom domain for $15 per year ($1.00 per mailbox per year). Add extra seats anytime (+1 for $1/yr, +5 for $5/yr, +10 for $10/yr) and optional $5/month shared team AI.</p>
         </section>
         <section>
           <h2>Switch to Aivory Mail in Three Steps</h2>

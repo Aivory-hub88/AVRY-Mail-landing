@@ -5,6 +5,7 @@ import {
   APPLE_GLASS_PILL_BTN,
   LIQUID_GLASS_WINDOW,
 } from '../lib/liquidGlass';
+import { PRIVACY_URL } from '../lib/hosts';
 import { AivoryMailLogo } from './AivoryMailLogo';
 
 interface NavbarProps {
@@ -15,7 +16,7 @@ const LINKS = [
   ['#pricing', 'Pricing'],
   ['#domain-transfer', 'Domain Setup'],
   ['#ai-agents', 'Intelligence & BYOA'],
-  ['#privacy', 'Privacy'],
+  [PRIVACY_URL, 'Privacy'],
   ['#faq', 'FAQ'],
 ];
 
@@ -110,7 +111,7 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
           <a href="#ai-agents" onClick={() => setMobileOpen(false)} className="py-2 font-medium">
             Intelligence &amp; BYOA
           </a>
-          <a href="#privacy" onClick={() => setMobileOpen(false)} className="py-2 font-medium">
+          <a href={PRIVACY_URL} onClick={() => setMobileOpen(false)} className="py-2 font-medium">
             Privacy
           </a>
           <a href="#faq" onClick={() => setMobileOpen(false)} className="py-2 font-medium">

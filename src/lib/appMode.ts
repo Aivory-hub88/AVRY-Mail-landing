@@ -4,12 +4,17 @@
  */
 declare global {
   interface Window {
-    __AIVORY_APP__?: { passkeys?: boolean };
+    __AIVORY_APP__?: { passkeys?: boolean; webPurchase?: boolean };
   }
 }
 
 export const appShell = typeof window !== 'undefined' ? window.__AIVORY_APP__ : undefined;
 export const inApp = !!appShell;
+/**
+ * The app sets this only where its store allows pointing at a checkout on the web (iOS with a
+ * United States storefront). Everywhere else there is no link, button or wording about buying.
+ */
+export const webPurchase = !!appShell?.webPurchase;
 /** Off until the app is signed for the domain; the app turns it on itself. */
 export const passkeysAvailable = !appShell || !!appShell.passkeys;
 
