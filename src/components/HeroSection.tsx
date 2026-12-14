@@ -92,7 +92,7 @@ const HIGHLIGHT_CARDS = [
     icon: AgentNodeIcon,
     accentText: 'text-[#0e8a92]',
     accentDarkText: 'text-[#2dd4bf]',
-    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(20,184,166,0.20),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(94,234,212,0.16),transparent_55%)]',
+    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(99,102,241,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]',
     before: 'Connect ',
     highlight: 'your own AI agent',
     after: ' whenever you’re ready',
