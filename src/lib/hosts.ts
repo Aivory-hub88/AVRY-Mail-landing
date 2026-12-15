@@ -14,6 +14,7 @@ export const onApp = host === 'mail.aivory.uk';
 export const APP_SIGN_IN = `${APP_ORIGIN}/?signin=1`;
 // Absolute: this page is also served on mail.aivory.uk, where /privacy is a 404.
 export const PRIVACY_URL = `${SITE_ORIGIN}/privacy`;
+export const SUPPORT_URL = `${SITE_ORIGIN}/support`;
 
 function hasToken(): boolean {
   return !!(localStorage.getItem('aivory_mail_token') || sessionStorage.getItem('aivory_mail_token'));
