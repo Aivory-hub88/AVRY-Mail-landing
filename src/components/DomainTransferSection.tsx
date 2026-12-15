@@ -31,9 +31,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
-                  <DomainGlobeIcon className="h-6 w-6" aria-hidden="true" />
-                </div>
+                <DomainGlobeIcon className="h-10 w-10" aria-hidden="true" />
                 <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
                   01
                 </span>
@@ -63,9 +61,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
-                  <DnsShieldIcon className="h-6 w-6" aria-hidden="true" />
-                </div>
+                <DnsShieldIcon className="h-10 w-10" aria-hidden="true" />
                 <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
                   02
                 </span>
@@ -96,9 +92,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
-                  <TeamPlusIcon className="h-6 w-6" aria-hidden="true" />
-                </div>
+                <TeamPlusIcon className="h-10 w-10" aria-hidden="true" />
                 <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
                   03
                 </span>

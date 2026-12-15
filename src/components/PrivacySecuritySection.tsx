@@ -99,9 +99,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                   className={`pointer-events-none absolute -inset-8 -z-10 opacity-90 transition-opacity duration-300 group-hover:opacity-100 ${card.glow}`}
                 />
                 <div>
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(15,23,42,0.06)]">
-                    <Icon className="h-7 w-7" aria-hidden="true" />
-                  </div>
+                  <Icon className="h-11 w-11" aria-hidden="true" />
                   <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
                     {card.title}
                   </h3>
