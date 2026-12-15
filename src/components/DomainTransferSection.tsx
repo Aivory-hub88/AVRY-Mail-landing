@@ -59,7 +59,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
           <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(99,102,241,0.16),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.14),transparent_55%)]"
+              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]"
             />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
@@ -92,7 +92,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
           <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(245,158,11,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(251,191,36,0.14),transparent_55%)]"
+              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]"
             />
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
