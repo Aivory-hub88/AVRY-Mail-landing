@@ -1,4 +1,4 @@
-import { PRIVACY_URL } from '../lib/hosts';
+import { PRIVACY_URL, SUPPORT_URL } from '../lib/hosts';
 import { AivoryMailLogo } from './AivoryMailLogo';
 
 interface FooterProps {
@@ -22,6 +22,7 @@ const FOOTER_GROUPS: Array<{ title: string; items: FooterLinkItem[] }> = [
       { label: 'Shared AI ($5/mo)', href: '#ai-agents' },
       { label: 'BYOA Protocol', href: '#ai-agents' },
       { label: 'Privacy', href: PRIVACY_URL },
+      { label: 'Support', href: SUPPORT_URL },
     ],
   },
   {
