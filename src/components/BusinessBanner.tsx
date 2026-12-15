@@ -13,7 +13,11 @@ export function BusinessBanner({ onBuy }: { onBuy: () => void }) {
   return (
     <section aria-labelledby="business-banner-title" className="bg-white pb-20 sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 overflow-hidden rounded-[28px] bg-[#111214] p-6 text-white sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-12">
+        <div className="relative isolate grid items-center gap-10 overflow-hidden rounded-[32px] bg-[#111214] p-6 text-white shadow-[0_24px_60px_-20px_rgba(17,18,20,0.45)] sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-16 -z-10 bg-[radial-gradient(circle_at_75%_30%,rgba(59,130,246,0.22),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(168,85,247,0.14),transparent_55%)] blur-2xl"
+          />
           <div aria-hidden="true" className="relative mx-auto w-full max-w-md">
             <div className="aspect-[4/3.4] overflow-hidden rounded-[22px] bg-[url('/visuals/mail-mist.jpg')] bg-cover bg-center" />
 
