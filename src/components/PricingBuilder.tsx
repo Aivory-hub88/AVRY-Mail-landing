@@ -14,8 +14,14 @@ interface PricingBuilderProps {
     pack1: number;
     pack5: number;
     pack10: number;
+    storage50: number;
   }) => void;
 }
+
+/** Storage is pooled per workspace: every mailbox adds this much to the shared pool. */
+const GB_PER_MAILBOX = 2;
+const STORAGE_PACK_GB = 50;
+const STORAGE_PACK_USD = 12;
 
 const PLAN_TIERS: {
   id: BaseProductId;
@@ -58,6 +64,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
   const [pack1, setPack1] = useState(0);
   const [pack5, setPack5] = useState(0);
   const [pack10, setPack10] = useState(0);
+  const [storage50, setStorage50] = useState(0);
   const [includeAi, setIncludeAi] = useState(true);
 
   const tier = PLAN_TIERS.find((t) => t.id === selectedTier) ?? PLAN_TIERS[2];
@@ -68,7 +75,10 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
   const totalAccounts = baseAccounts + extraAccounts;
 
   const extraYearlyCost = pack1 * 1 + pack5 * 5 + pack10 * 9;
-  const yearlyMailCost = baseYearlyPrice + extraYearlyCost;
+  const extraStorageGb = storage50 * STORAGE_PACK_GB;
+  const storageYearlyCost = storage50 * STORAGE_PACK_USD;
+  const totalStorageGb = totalAccounts * GB_PER_MAILBOX + extraStorageGb;
+  const yearlyMailCost = baseYearlyPrice + extraYearlyCost + storageYearlyCost;
   const monthlyAiCost = includeAi ? 5 : 0;
   const totalFirstYearCombined = yearlyMailCost + monthlyAiCost * 12;
 
@@ -81,7 +91,8 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
     Math.round((savingsAmount / Math.max(1, bigTechTotalYearly)) * 100)
   );
 
-  const perAccountPerYear = (yearlyMailCost / totalAccounts).toFixed(2);
+  // Mailboxes only: the storage add-on is listed on its own line.
+  const perAccountPerYear = ((baseYearlyPrice + extraYearlyCost) / totalAccounts).toFixed(2);
 
   const resetPacks = () => {
     setPack1(0);
@@ -153,6 +164,9 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 <p className={`mt-1.5 text-[12px] font-semibold ${active ? 'text-[#5aa9ff]' : 'text-[#0071e3]'}`}>
                   Early Access · ${(card.earlyUsd / card.seats).toFixed(2)}/mailbox/yr
                 </p>
+                <p className={`mt-1 text-[12px] font-semibold ${active ? 'text-white/65' : 'text-[#6e6e73]'}`}>
+                  {card.seats * GB_PER_MAILBOX} GB pooled storage · {GB_PER_MAILBOX} GB per mailbox
+                </p>
               </button>
             );
           })}
@@ -168,7 +182,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   {tier.label} · Early Access
                 </h3>
                 <p className="mt-1 text-[14px] text-[#6e6e73]">
-                  Custom domain, Mail Guard protection, and passkey sign-in included.
+                  Custom domain, Mail Guard protection, passkey sign-in, and {baseAccounts * GB_PER_MAILBOX} GB of shared storage included.
                 </p>
               </div>
               <div className="shrink-0 pl-4 text-right">
@@ -269,6 +283,70 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               </div>
             </div>
 
+            {/* Extra Storage: same borderless row as the mailbox packs */}
+            <div>
+              <div className="mb-3 flex items-center justify-between px-1">
+                <h4 className="text-[15px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                  Need more storage?
+                </h4>
+                {storage50 > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setStorage50(0)}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071e3] transition-opacity hover:opacity-80"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Reset (+{extraStorageGb} GB)
+                  </button>
+                )}
+              </div>
+
+              <div className="overflow-hidden rounded-[24px] bg-[#f5f5f7]">
+                <div
+                  className={`flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 ${
+                    storage50 > 0 ? 'bg-[#0071e3]/[0.05]' : ''
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5">
+                      <span className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                        +{STORAGE_PACK_GB} GB Storage
+                      </span>
+                      <span className="text-[13.5px] font-semibold text-[#0071e3] tabular-nums">
+                        +${STORAGE_PACK_USD.toFixed(2)} / yr
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[13px] text-[#6e6e73]">
+                      Added to the shared pool · Every mailbox can use it
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setStorage50((c) => Math.max(0, c - 1))}
+                      disabled={storage50 === 0}
+                      aria-label={`Remove +${STORAGE_PACK_GB} GB Storage`}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1d1d1f] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-transform duration-150 hover:scale-105 active:scale-95 disabled:opacity-30"
+                    >
+                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                    <span className="min-w-[1.5rem] text-center text-[15px] font-semibold text-[#1d1d1f] tabular-nums">
+                      {storage50}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setStorage50((c) => c + 1)}
+                      aria-label={`Add +${STORAGE_PACK_GB} GB Storage`}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1d1d1f] shadow-[0_2px_6px_rgba(15,23,42,0.08)] transition-transform duration-150 hover:scale-105 active:scale-95"
+                    >
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* AI Add-on + BYOA: Borderless Toggle Card */}
             <div>
               <h4 className="mb-3 px-1 text-[15px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
@@ -322,7 +400,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               <div className="flex items-baseline justify-between">
                 <span className="text-[15px] font-semibold text-[#1d1d1f]">Your Workspace</span>
                 <span className="text-[14px] font-medium text-[#6e6e73] tabular-nums">
-                  {totalAccounts} mailboxes
+                  {totalAccounts} mailboxes · {totalStorageGb} GB
                 </span>
               </div>
 
@@ -332,7 +410,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                     ${yearlyMailCost.toFixed(2)}
                   </span>
                   <span className="text-[15px] font-medium text-[#6e6e73]">/ year</span>
-                  {extraAccounts === 0 && (
+                  {extraAccounts === 0 && storage50 === 0 && (
                     <span className="text-[16px] font-bold text-[#6e6e73] line-through tabular-nums">
                       ${tier.normalUsd}
                     </span>
@@ -357,6 +435,14 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                     </span>
                   </div>
                 )}
+                {storage50 > 0 && (
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[#6e6e73]">+{extraStorageGb} GB extra storage</span>
+                    <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">
+                      +${storageYearlyCost.toFixed(2)} / yr
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[#6e6e73]">
                     {includeAi ? 'Team AI Assistant' : 'Bring Your Own Agent'}
@@ -377,6 +463,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
 
               <ul className="mt-5 space-y-2.5 text-[13px] text-[#424245]">
                 {[
+                  `${totalStorageGb} GB pooled storage, shared by every mailbox`,
                   'Guided domain transfer with zero downtime',
                   'Hardware passkeys on every mailbox',
                   'Open BYOA for MCP, OpenAI, Claude & local models',
@@ -401,6 +488,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   pack1,
                   pack5,
                   pack10,
+                  storage50,
                 })
               }
               className="mt-7 min-h-[46px] w-full text-[15px]"
