@@ -50,6 +50,20 @@ function initialProductFromUrl(): ProductId {
   return raw && raw in PRODUCTS ? (raw as ProductId) : 'mail_annual';
 }
 
+function initialAuthModeFromUrl(): 'signup' | 'signin' {
+  if (typeof window === 'undefined') return 'signup';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'signin') return 'signin';
+  const raw = params.get('product');
+  if (raw && raw in PRODUCTS && !isBaseProduct(raw as ProductId)) return 'signin';
+  return 'signup';
+}
+
+function initialEmailFromUrl(): string {
+  if (typeof window === 'undefined') return '';
+  return new URLSearchParams(window.location.search).get('email') ?? '';
+}
+
 export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void }) {
   const [session, setSession] = useState<api.Session | null>(() => api.savedSession());
   const [step, setStep] = useState<CheckoutStep>(() => (api.savedSession() ? 'processing' : 'auth'));
@@ -57,10 +71,10 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
   const [product, setProduct] = useState<ProductId>(initialProductFromUrl);
   const [promo, setPromo] = useState<PromoQuote | null>(null);
 
-  const [authMode, setAuthMode] = useState<'signup' | 'signin'>('signup');
+  const [authMode, setAuthMode] = useState<'signup' | 'signin'>(initialAuthModeFromUrl);
   const [name, setName] = useState('');
   const [nameCheck, setNameCheck] = useState<{ ok: boolean; message: string } | null>(null);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialEmailFromUrl);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [accountPassword, setAccountPassword] = useState('');
@@ -491,38 +505,54 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
             {step === 'auth' && (
               <div>
                 <div className="mb-6 rounded-2xl bg-[#f5f5f7] px-4 py-3 text-xs leading-relaxed text-[#424245]">
-                  <strong className="font-semibold text-[#1d1d1f]">
-                    Paid workspace required:
-                  </strong>{' '}
-                  Complete checkout to unlock your{' '}
-                  {PRODUCTS[product].seats > 0 ? PRODUCTS[product].seats : 15} private mailboxes.
+                  {isBaseProduct(product) ? (
+                    <>
+                      <strong className="font-semibold text-[#1d1d1f]">
+                        Paid workspace required:
+                      </strong>{' '}
+                      Complete checkout to unlock your{' '}
+                      {PRODUCTS[product].seats > 0 ? PRODUCTS[product].seats : 15} private mailboxes.
+                    </>
+                  ) : (
+                    <>
+                      <strong className="font-semibold text-[#1d1d1f]">
+                        Existing plan required:
+                      </strong>{' '}
+                      Sign in to your billing account to add{' '}
+                      {PRODUCTS[product].seats > 0 ? `+${PRODUCTS[product].seats} extra mailboxes` : PRODUCTS[product].name} to your plan.
+                    </>
+                  )}
                 </div>
 
                 <h1 className="text-3xl font-bold tracking-[-0.03em] text-[#1d1d1f]">
                   {authMode === 'signup' ? 'Claim your address.' : 'Sign in to your plan.'}
                 </h1>
                 <p className="mt-1.5 text-sm text-[#6e6e73]">
-                  {PRODUCTS[product].seats > 0 ? `${PRODUCTS[product].seats} Mailboxes` : PRODUCTS[product].name} ·{' '}
-                  <strong className="font-semibold text-[#1d1d1f]">{priceLabel}</strong>{' '}
+                  {isBaseProduct(product) && PRODUCTS[product].seats > 0
+                    ? `${PRODUCTS[product].seats} Mailboxes`
+                    : PRODUCTS[product].name}{' '}
+                  · <strong className="font-semibold text-[#1d1d1f]">{priceLabel}</strong>{' '}
                   {product === 'mail_assistant' ? 'a month' : 'a year'}
                 </p>
 
-                <div className="mt-6">
-                  <LiquidGlassTabs
-                    ariaLabel="Checkout account mode"
-                    fullWidth
-                    value={authMode}
-                    onChange={(next) => {
-                      setAuthMode(next);
-                      setError(null);
-                    }}
-                    options={[
-                      { id: 'signup', label: 'New Address' },
-                      { id: 'signin', label: 'Manage My Plan' },
-                    ]}
-                    className="[&_button]:min-h-9"
-                  />
-                </div>
+                {isBaseProduct(product) && (
+                  <div className="mt-6">
+                    <LiquidGlassTabs
+                      ariaLabel="Checkout account mode"
+                      fullWidth
+                      value={authMode}
+                      onChange={(next) => {
+                        setAuthMode(next);
+                        setError(null);
+                      }}
+                      options={[
+                        { id: 'signup', label: 'New Address' },
+                        { id: 'signin', label: 'Manage My Plan' },
+                      ]}
+                      className="[&_button]:min-h-9"
+                    />
+                  </div>
+                )}
 
                 <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
                   {authMode === 'signup' && (
