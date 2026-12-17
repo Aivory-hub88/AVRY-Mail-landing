@@ -7,6 +7,7 @@ export const PRODUCTS = {
   mail_extra_1: { name: '+1 mailbox', note: 'One year', usd: 1, seats: 1 },
   mail_extra_5: { name: '+5 mailboxes', note: 'One year', usd: 5, seats: 5 },
   mail_extra_10: { name: '+10 mailboxes', note: 'One year', usd: 9, seats: 10 },
+  mail_storage_50: { name: '+50 GB storage', note: 'One year · shared by every mailbox', usd: 12, seats: 0 },
   mail_assistant: { name: 'Mail Assistant', note: 'One month ($8/mo from Feb 2027)', usd: 5, seats: 0 },
 } as const;
 

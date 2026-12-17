@@ -33,7 +33,7 @@ type CheckoutStep =
   | 'success';
 
 const DEAD = ['deny', 'cancel', 'expire', 'expired', 'failure', 'failed'];
-const ADD_ONS: ProductId[] = ['mail_extra_1', 'mail_extra_5', 'mail_extra_10', 'mail_assistant'];
+const ADD_ONS: ProductId[] = ['mail_extra_1', 'mail_extra_5', 'mail_extra_10', 'mail_storage_50', 'mail_assistant'];
 
 const VA_BANKS = [
   { id: 'bni', label: 'BNI', logo: '/payments/banks/bni.svg', hClass: 'h-4' },

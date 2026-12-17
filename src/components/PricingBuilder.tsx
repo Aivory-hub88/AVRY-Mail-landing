@@ -285,20 +285,28 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
 
             {/* Extra Storage: same borderless row as the mailbox packs */}
             <div>
-              <div className="mb-3 flex items-center justify-between px-1">
+              <div className="mb-3 flex items-center justify-between gap-3 px-1">
                 <h4 className="text-[15px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
                   Need more storage?
                 </h4>
-                {storage50 > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setStorage50(0)}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071e3] transition-opacity hover:opacity-80"
+                <div className="flex items-center gap-3">
+                  <a
+                    href="/checkout?product=mail_storage_50"
+                    className="text-[13px] font-medium text-[#0071e3] transition-opacity hover:opacity-80"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Already a customer? Add storage
+                  </a>
+                  {storage50 > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setStorage50(0)}
+                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0071e3] transition-opacity hover:opacity-80"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     Reset (+{extraStorageGb} GB)
                   </button>
                 )}
+                </div>
               </div>
 
               <div className="overflow-hidden rounded-[24px] bg-[#f5f5f7]">

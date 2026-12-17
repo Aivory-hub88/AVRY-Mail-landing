@@ -77,7 +77,9 @@ export function OrderSummarySidebar({
             <span className="shrink-0 rounded-full bg-[#1d1d1f] px-2.5 py-0.5 text-[11px] font-medium text-white">
               {item.seats > 0
                 ? `${isBaseProduct(product) ? '' : '+'}${item.seats} ${item.seats === 1 ? 'Seat' : 'Seats'}`
-                : 'Team Add-on'}
+                : product === 'mail_storage_50'
+                  ? '+50 GB'
+                  : 'Team Add-on'}
             </span>
           </div>
           <p className="mt-1 break-all text-sm font-bold text-[#1d1d1f]">
@@ -110,13 +112,19 @@ export function OrderSummarySidebar({
                 'Hardware passkey sign-in',
                 'Bring your own agent at no extra cost',
               ]
-            : [
-                item.seats > 0
-                  ? 'Seats added as soon as payment arrives'
-                  : 'Activated as soon as payment arrives',
-                'Added directly to your existing plan',
-                'Manage addresses in Team settings',
-              ]
+            : product === 'mail_storage_50'
+              ? [
+                  'Storage added as soon as payment arrives',
+                  'Shared by every mailbox on your plan',
+                  'Manage usage in Team settings',
+                ]
+              : [
+                  item.seats > 0
+                    ? 'Seats added as soon as payment arrives'
+                    : 'Activated as soon as payment arrives',
+                  'Added directly to your existing plan',
+                  'Manage addresses in Team settings',
+                ]
           ).map((text) => (
             <li key={text} className="flex items-center gap-2">
               <Check className="h-3.5 w-3.5 shrink-0 text-[#0e8a92]" aria-hidden="true" />

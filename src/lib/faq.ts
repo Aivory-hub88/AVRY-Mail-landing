@@ -20,6 +20,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Add them any time in checkout or directly inside webmail: +1 mailbox is $1/yr, +5 are $5/yr, and +10 are $9/yr.',
   },
   {
+    q: 'How much storage do I get?',
+    a: 'Every plan includes 2 GB per mailbox pooled across the whole account (so 15 mailboxes = 30 GB shared). Need more? Add +50 GB for $12/yr any time — stackable. You get warnings at 80%, 90%, and 95%. At 100%, sending and drafts pause and incoming mail is temporarily deferred until space is freed; Trash and Spam are cleaned automatically after 30 days.',
+  },
+  {
     q: 'Do I have to pay for the AI assistant?',
     a: 'Only if you want ours. The Mail Assistant is $5 a month during Early Access ($8 a month starting February 2027), shared by the whole workspace. Connecting your own agent (BYOA) is free.',
   },
