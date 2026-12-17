@@ -68,15 +68,23 @@ export function OrderSummarySidebar({
           {orderId && <span className="break-all font-mono text-xs font-medium text-[#6e6e73]">#{orderId}</span>}
         </div>
 
-        {/* Chosen Address Pill */}
+        {/* Account / Chosen Address Pill */}
         <div className="mt-5 rounded-2xl bg-white/75 px-4 py-3 border border-black/[0.06]">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">Your Address</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">
+              {isBaseProduct(product) ? 'Your Address' : 'Plan Add-on'}
+            </p>
             <span className="shrink-0 rounded-full bg-[#1d1d1f] px-2.5 py-0.5 text-[11px] font-medium text-white">
-              {item.seats > 0 ? `${item.seats} ${item.seats === 1 ? 'Seat' : 'Seats'}` : 'Team Add-on'}
+              {item.seats > 0
+                ? `${isBaseProduct(product) ? '' : '+'}${item.seats} ${item.seats === 1 ? 'Seat' : 'Seats'}`
+                : 'Team Add-on'}
             </span>
           </div>
-          <p className="mt-1 break-all text-sm font-bold text-[#1d1d1f]">{name || 'yourname@aivorymail.com'}</p>
+          <p className="mt-1 break-all text-sm font-bold text-[#1d1d1f]">
+            {isBaseProduct(product)
+              ? name || 'yourname@aivorymail.com'
+              : session?.email || 'Existing Aivory Mail account'}
+          </p>
         </div>
 
         {/* Line Items */}
@@ -96,14 +104,23 @@ export function OrderSummarySidebar({
 
         {/* Included Entitlements */}
         <ul className="mt-5 space-y-1.5 border-t border-black/[0.07] pt-4 text-xs text-[#424245]">
-          {[
-            'Mailbox created as soon as payment arrives',
-            'Hardware passkey sign-in',
-            'Bring your own agent at no extra cost',
-          ].map((item) => (
-            <li key={item} className="flex items-center gap-2">
+          {(isBaseProduct(product)
+            ? [
+                'Mailbox created as soon as payment arrives',
+                'Hardware passkey sign-in',
+                'Bring your own agent at no extra cost',
+              ]
+            : [
+                item.seats > 0
+                  ? 'Seats added as soon as payment arrives'
+                  : 'Activated as soon as payment arrives',
+                'Added directly to your existing plan',
+                'Manage addresses in Team settings',
+              ]
+          ).map((text) => (
+            <li key={text} className="flex items-center gap-2">
               <Check className="h-3.5 w-3.5 shrink-0 text-[#0e8a92]" aria-hidden="true" />
-              <span>{item}</span>
+              <span>{text}</span>
             </li>
           ))}
         </ul>
