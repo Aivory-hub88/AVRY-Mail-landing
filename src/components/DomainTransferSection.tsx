@@ -108,21 +108,32 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                   <clipPath id="dtBodyClip">
                     <rect x="12" y="130" width="488" height="376" rx="48" ry="48" />
                   </clipPath>
+                  <clipPath id="dtInside">
+                    <path d="M12 178 A48 48 0 0 1 60 130 H452 A48 48 0 0 1 500 178 V220 L256 336 L12 220Z" />
+                  </clipPath>
                   <clipPath id="dtFlapOpen">
                     <path d="M12 178 C12 158 20.67 142.67 38 132 L232 16 Q256 2 280 16 L474 132 C491.33 142.67 500 158 500 178 Z" />
                   </clipPath>
                 </defs>
+                <g clipPath="url(#dtInside)">
+                  <rect x="0" y="0" width="176" height="350" fill="url(#dtBandLeft)" />
+                  <rect x="176" y="0" width="160" height="350" fill="url(#dtBandMid)" />
+                  <rect x="336" y="0" width="176" height="350" fill="url(#dtBandRight)" />
+                </g>
                 <g clipPath="url(#dtFlapOpen)">
                   <rect x="0" y="0" width="176" height="350" fill="url(#dtBandLeft)" />
                   <rect x="176" y="0" width="160" height="350" fill="url(#dtBandMid)" />
                   <rect x="336" y="0" width="176" height="350" fill="url(#dtBandRight)" />
                 </g>
-                <g className="animate-[dtLetterFloat_3.4s_ease-in-out_infinite]">
-                  <rect x="86" y="56" width="340" height="220" rx="16" fill="#ffffff" />
-                  <rect x="118" y="88" width="110" height="16" rx="8" fill="#FF6D0F" />
-                  <rect x="118" y="124" width="276" height="10" rx="5" fill="#D7D8DE" />
-                  <rect x="118" y="150" width="248" height="10" rx="5" fill="#D7D8DE" />
-                  <rect x="118" y="176" width="264" height="10" rx="5" fill="#D7D8DE" />
+                <g
+                  className="animate-[dtLetterFloat_3.4s_ease-in-out_infinite]"
+                  style={{ filter: 'drop-shadow(0 8px 16px rgba(15,23,42,0.14))' }}
+                >
+                  <rect x="76" y="56" width="360" height="236" rx="16" fill="#ffffff" />
+                  <rect x="110" y="88" width="116" height="16" rx="8" fill="#FF6D0F" />
+                  <rect x="110" y="124" width="292" height="10" rx="5" fill="#D7D8DE" />
+                  <rect x="110" y="150" width="262" height="10" rx="5" fill="#D7D8DE" />
+                  <rect x="110" y="176" width="280" height="10" rx="5" fill="#D7D8DE" />
                 </g>
                 <g clipPath="url(#dtBodyClip)">
                   <path d="M 12 178 L 256 326 L 500 474 L 500 512 L 12 512 Z" fill="url(#dtLeftFold)" />
