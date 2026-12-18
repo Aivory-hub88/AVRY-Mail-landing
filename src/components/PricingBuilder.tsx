@@ -479,7 +479,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   'Guided domain transfer with zero downtime',
                   'Hardware passkeys on every mailbox',
                   'Open BYOA for MCP, OpenAI, Claude & local models',
-                  'Bring your own outbound SMTP relay in webmail ($0)',
+                  'Bring your own SMTP relay for email marketing in webmail ($0)',
                 ].map((perk) => (
                   <li key={perk} className="flex items-center gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#0071e3]" aria-hidden="true" />
