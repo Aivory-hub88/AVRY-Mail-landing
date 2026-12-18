@@ -199,10 +199,10 @@ export function Footer({ onOpenAuth }: FooterProps) {
           </div>
         </div>
 
-        {/* Subtle Oversized Wordmark Signature (top 1/2 peek) */}
+        {/* Subtle Oversized Wordmark Signature (top 3/4 peek) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none flex h-[32px] w-full justify-center overflow-hidden sm:h-[45px]"
+          className="pointer-events-none select-none flex h-[48px] w-full justify-center overflow-hidden sm:h-[68px]"
         >
           <img
             src="/aivory-mail-wordmark.svg"
