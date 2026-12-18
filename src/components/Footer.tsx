@@ -21,6 +21,7 @@ const FOOTER_GROUPS: Array<{ title: string; items: FooterLinkItem[] }> = [
       { label: 'Guided Domain Setup', href: '#domain-transfer' },
       { label: 'Shared AI', href: '#ai-agents' },
       { label: 'BYOA Protocol', href: '#ai-agents' },
+      { label: 'BYO SMTP Relay', href: '#ai-agents' },
       { label: 'Privacy', href: PRIVACY_URL },
       { label: 'Support', href: SUPPORT_URL },
     ],
@@ -77,7 +78,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
         <button
           type="button"
           onClick={() => onOpenAuth(mode)}
-          className="text-left text-[14px] text-[#6e6e73] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]"
+          className="text-left text-[14px] text-[#a1a1aa] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38bdf8]"
         >
           {item.label}
         </button>
@@ -89,7 +90,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
         href={item.href}
         target={item.external ? '_blank' : undefined}
         rel={item.external ? 'noopener noreferrer' : undefined}
-        className="text-[14px] text-[#6e6e73] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]"
+        className="text-[14px] text-[#a1a1aa] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38bdf8]"
       >
         {item.label}
       </a>
@@ -97,26 +98,33 @@ export function Footer({ onOpenAuth }: FooterProps) {
   };
 
   return (
-    <footer aria-label="Site footer" className="border-t border-black/[0.08] bg-[#f5f5f7]">
-      <div className="mx-auto flex min-h-[540px] max-w-6xl flex-col justify-between px-4 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
+    <footer
+      aria-label="Site footer"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#12141a] to-[#090a0d] text-[#f5f5f7]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+      />
+      <div className="mx-auto flex max-w-6xl flex-col justify-between px-4 pb-10 pt-16 sm:px-6 sm:pb-12 sm:pt-20">
         {/* Spacious Top Directory */}
-        <div className="grid gap-14 pb-20 sm:pb-28 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-12 pb-14 sm:pb-16 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col justify-between lg:col-span-4">
             <div>
               <a
                 href="#"
                 aria-label="Aivory Mail Home"
-                className="inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066cc]"
+                className="inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38bdf8]"
               >
-                <AivoryMailLogo size="md" />
+                <AivoryMailLogo size="md" tone="light" />
               </a>
-              <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-[#6e6e73]">
+              <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-[#a1a1aa]">
                 Smart, private business email on @aivorymail.com or your own domain, built for modern companies and
                 effortless teamwork.
               </p>
               <a
                 href="mailto:hello@aivory.uk"
-                className="mt-6 inline-block text-[14px] font-semibold text-[#1d1d1f] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#0066cc]"
+                className="mt-6 inline-block text-[14px] font-semibold text-[#f5f5f7] transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#38bdf8]"
               >
                 hello@aivory.uk
               </a>
@@ -125,26 +133,26 @@ export function Footer({ onOpenAuth }: FooterProps) {
                   href="https://aivory.uk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[13px] text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-[12.5px] text-[#d4d4d8] transition-colors hover:border-white/[0.2] hover:bg-white/[0.08] hover:text-white"
                 >
                   <span className="font-bold">Powered by</span>
                   <img
                     src="/aivory-wordmark.svg"
                     alt="Aivory"
-                    className="h-3.5 w-auto brightness-0 opacity-85"
+                    className="h-3 w-auto brightness-0 invert opacity-90"
                   />
                 </a>
               </div>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-5 text-[13px] text-[#6e6e73]">
+            <div className="mt-10 flex flex-wrap items-center gap-5 text-[13px] text-[#a1a1aa]">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
+                  className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
                 >
                   {social.label}
                 </a>
@@ -155,7 +163,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_GROUPS.map((group) => (
               <div key={group.title}>
-                <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f]">
+                <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[#f5f5f7]">
                   {group.title}
                 </h3>
                 <ul className="mt-5 space-y-3.5">
@@ -168,14 +176,14 @@ export function Footer({ onOpenAuth }: FooterProps) {
           </div>
         </div>
 
-        {/* Spacious Bottom Legal Bar */}
-        <div className="flex flex-col justify-between gap-4 border-t border-black/[0.08] pt-8 text-[13px] text-[#6e6e73] sm:flex-row sm:items-center">
+        {/* Bottom Legal Bar */}
+        <div className="flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-8 text-[13px] text-[#8e8e93] sm:flex-row sm:items-center">
           <p>Copyright © 2026 Aivory. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-7">
             <a
               href={PRIVACY_URL}
-              className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
+              className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
             >
               Privacy Policy
             </a>
@@ -183,7 +191,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
               href="https://aivory.uk/terms"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
+              className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
             >
               Terms of Service
             </a>
@@ -191,7 +199,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
               href="https://aivory.uk/cookie-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-[#1d1d1f]"
+              className="transition-colors duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:text-white"
             >
               Cookie Policy
             </a>
