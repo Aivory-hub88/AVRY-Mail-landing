@@ -18,7 +18,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             Move your domain in minutes.
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:text-[19px]">
-            No raw DNS tables. No lost messages. Connect your domain and team mailboxes in three clean steps.
+            Start immediately on <strong className="font-semibold text-[#1d1d1f]">@aivorymail.com</strong>, then move your own domain from Settings in three clean steps.
           </p>
         </div>
 
@@ -37,10 +37,10 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                 </span>
               </div>
               <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
-                Connect your domain.
+                Start on @aivorymail.com, then add your domain.
               </h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
-                We detect Cloudflare, Namecheap, GoDaddy, or Google Workspace automatically.
+                Your workspace launches with @aivorymail.com first. Once active, connect Cloudflare, Namecheap, GoDaddy, or Google Workspace from Settings.
               </p>
             </div>
             <div className="mt-8 px-6">
