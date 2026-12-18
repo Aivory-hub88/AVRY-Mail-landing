@@ -199,12 +199,18 @@ export function Footer({ onOpenAuth }: FooterProps) {
           </div>
         </div>
 
-        {/* Subtle Oversized Wordmark Signature */}
+        {/* Subtle Oversized Wordmark Signature (top 1/4 peek) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none overflow-hidden pb-2 text-center font-bold tracking-[-0.04em] text-white/[0.035] text-[clamp(2.75rem,10vw,7.25rem)] leading-none"
+          className="pointer-events-none select-none flex h-[18px] w-full justify-center overflow-hidden sm:h-[24px]"
         >
-          AIVORY MAIL
+          <img
+            src="/aivory-mail-wordmark.svg"
+            alt=""
+            width={342}
+            height={30}
+            className="h-auto w-full max-w-5xl shrink-0 self-start brightness-0 invert opacity-[0.07]"
+          />
         </div>
 
         {/* Bottom Legal Bar */}
