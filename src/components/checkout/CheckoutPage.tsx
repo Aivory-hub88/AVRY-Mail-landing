@@ -9,6 +9,7 @@ import {
   nameProblem,
   passwordProblem,
   PRODUCTS,
+  type BaseProductId,
   type ProductId,
   type PromoQuote,
 } from '../../checkout/rules';
@@ -330,12 +331,23 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
     window.location.assign(onSite ? APP_SIGN_IN : '/?signin=1');
   };
 
+  const selectBaseProduct = (next: BaseProductId) => {
+    setProduct(next);
+    setPromo(null);
+    setError(null);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('product', next);
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
   const signOut = () => {
     api.clearSession();
     setSession(null);
     setStatus(null);
     setPromo(null);
-    setProduct('mail_annual');
+    setProduct((cur) => (isBaseProduct(cur) ? cur : 'mail_annual'));
     setNeedsAccountPassword(false);
     setError(null);
     setStep('auth');
@@ -536,7 +548,19 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                 </p>
 
                 {isBaseProduct(product) && (
-                  <div className="mt-6">
+                  <div className="mt-4 space-y-3">
+                    <LiquidGlassTabs
+                      ariaLabel="Select mailbox plan"
+                      fullWidth
+                      value={product}
+                      onChange={selectBaseProduct}
+                      options={[
+                        { id: 'mail_annual_5', label: '5 seats · $7/yr' },
+                        { id: 'mail_annual_10', label: '10 seats · $11/yr' },
+                        { id: 'mail_annual', label: '15 seats · $15/yr' },
+                      ]}
+                      className="[&_button]:min-h-9"
+                    />
                     <LiquidGlassTabs
                       ariaLabel="Checkout account mode"
                       fullWidth
@@ -648,6 +672,23 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                   <strong className="font-semibold text-[#1d1d1f]">{item.name}</strong> ({item.note}).
                   {free && ' There is nothing to pay.'}
                 </p>
+
+                {isBaseProduct(product) && (
+                  <div className="mt-4">
+                    <LiquidGlassTabs
+                      ariaLabel="Select mailbox plan"
+                      fullWidth
+                      value={product}
+                      onChange={selectBaseProduct}
+                      options={[
+                        { id: 'mail_annual_5', label: '5 seats · $7/yr' },
+                        { id: 'mail_annual_10', label: '10 seats · $11/yr' },
+                        { id: 'mail_annual', label: '15 seats · $15/yr' },
+                      ]}
+                      className="[&_button]:min-h-9"
+                    />
+                  </div>
+                )}
 
                 {!free && (
                 <fieldset className="mt-7">

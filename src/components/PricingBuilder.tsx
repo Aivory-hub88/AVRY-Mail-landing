@@ -4,6 +4,7 @@ import { MailboxesIcon } from './AivoryMailIcons';
 import { LiquidGlassActionButton } from './LiquidGlassButton';
 import { LIQUID_GLASS_WINDOW } from '../lib/liquidGlass';
 import type { BaseProductId } from '../checkout/rules';
+import { saveSelectedTier } from '../lib/buy';
 
 interface PricingBuilderProps {
   onSelectBundle: (summary: {
@@ -125,7 +126,10 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               <button
                 key={card.id}
                 type="button"
-                onClick={() => setSelectedTier(card.id)}
+                onClick={() => {
+                  setSelectedTier(card.id);
+                  saveSelectedTier(card.id);
+                }}
                 className={`group relative flex flex-col justify-between rounded-[26px] p-6 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   active
                     ? 'bg-[#111214] text-white shadow-[0_24px_48px_-18px_rgba(15,23,42,0.38),inset_0_1px_0_rgba(255,255,255,0.18)] scale-[1.01]'
