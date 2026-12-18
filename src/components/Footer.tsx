@@ -17,9 +17,9 @@ const FOOTER_GROUPS: Array<{ title: string; items: FooterLinkItem[] }> = [
     title: 'Mail',
     items: [
       { label: 'Overview', href: '#' },
-      { label: 'Bulk Pricing ($15/yr)', href: '#pricing' },
+      { label: 'Pricing', href: '#pricing' },
       { label: 'Guided Domain Setup', href: '#domain-transfer' },
-      { label: 'Shared AI ($5/mo)', href: '#ai-agents' },
+      { label: 'Shared AI', href: '#ai-agents' },
       { label: 'BYOA Protocol', href: '#ai-agents' },
       { label: 'Privacy', href: PRIVACY_URL },
       { label: 'Support', href: SUPPORT_URL },
