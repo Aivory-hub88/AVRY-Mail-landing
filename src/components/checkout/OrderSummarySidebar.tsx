@@ -115,7 +115,7 @@ export function OrderSummarySidebar({
             : product === 'mail_storage_50'
               ? [
                   'Storage added as soon as payment arrives',
-                  'Shared by every mailbox on your plan',
+                  'Shared across all mailboxes on your plan',
                   'Manage usage in Team settings',
                 ]
               : [

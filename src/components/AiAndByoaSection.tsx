@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { AgentNodeIcon, AiSparkleIcon } from './AivoryMailIcons';
 import { LiquidGlassTabs } from './LiquidGlassButton';
 
-type AgentPreset = 'mcp' | 'api' | 'local';
+type AgentPreset = 'mcp' | 'api' | 'local' | 'relay';
 
 export function AiAndByoaSection() {
   const [preset, setPreset] = useState<AgentPreset>('mcp');
@@ -94,6 +94,7 @@ export function AiAndByoaSection() {
                     { id: 'mcp', label: 'MCP Bridge' },
                     { id: 'api', label: 'Own API Key' },
                     { id: 'local', label: 'Private Model' },
+                    { id: 'relay', label: 'BYO Relay' },
                   ]}
                 />
               </div>
@@ -121,6 +122,14 @@ export function AiAndByoaSection() {
                     <p>endpoint: &quot;https://llm.internal.corp/v1&quot;</p>
                     <p>transport: &quot;mutual_tls_verified&quot;</p>
                     <p className="text-[#0e8a92]">external_data_egress: &quot;none&quot;</p>
+                  </div>
+                )}
+                {preset === 'relay' && (
+                  <div className="space-y-1">
+                    <p className="text-[#6e6e73]">// Bring Your Own Outbound SMTP Relay (Webmail)</p>
+                    <p>host: &quot;smtp.yourdomain.com:587&quot;</p>
+                    <p>security: &quot;STARTTLS | Implicit TLS&quot;</p>
+                    <p className="text-[#0e8a92]">reputation: &quot;isolated_per_workspace&quot;</p>
                   </div>
                 )}
               </div>

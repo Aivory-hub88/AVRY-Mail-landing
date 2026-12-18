@@ -21,11 +21,15 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How much storage do I get?',
-    a: 'Every plan includes 2 GB per mailbox pooled across the whole account (so 15 mailboxes = 30 GB shared). Need more? Add +50 GB for $12/yr any time — stackable. You get warnings at 80%, 90%, and 95%. At 100%, sending and drafts pause and incoming mail is temporarily deferred until space is freed; Trash and Spam are cleaned automatically after 30 days.',
+    a: 'Every plan includes 2 GB per mailbox as shared workspace storage (for example, 15 mailboxes = 30 GB total shared across your team). Need more? Add +50 GB for $12/yr any time — stackable. You get warnings at 80%, 90%, and 95%. At 100%, sending and drafts pause and incoming mail is temporarily deferred until space is freed; Trash and Spam are cleaned automatically after 30 days.',
   },
   {
     q: 'Do I have to pay for the AI assistant?',
     a: 'Only if you want ours. The Mail Assistant is $5 a month during Early Access ($8 a month starting February 2027), shared by the whole workspace. Connecting your own agent (BYOA) is free.',
+  },
+  {
+    q: 'Can I use my own outbound SMTP relay?',
+    a: 'Yes. Workspace owners can connect a custom outbound SMTP relay (STARTTLS, Implicit TLS, or plain) directly in webmail Settings at no extra cost, keeping your marketing or bulk sending reputation isolated from shared infrastructure.',
   },
   {
     q: 'How do I pay, and does the plan renew automatically?',

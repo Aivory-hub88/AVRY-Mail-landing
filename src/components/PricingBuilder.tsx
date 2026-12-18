@@ -169,7 +169,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   Early Access · ${(card.earlyUsd / card.seats).toFixed(2)}/mailbox/yr
                 </p>
                 <p className={`mt-1 text-[12px] font-semibold ${active ? 'text-white/65' : 'text-[#6e6e73]'}`}>
-                  {card.seats * GB_PER_MAILBOX} GB pooled storage · {GB_PER_MAILBOX} GB per mailbox
+                  {card.seats * GB_PER_MAILBOX} GB shared storage ({GB_PER_MAILBOX} GB per mailbox)
                 </p>
               </button>
             );
@@ -329,7 +329,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                       </span>
                     </div>
                     <p className="mt-0.5 text-[13px] text-[#6e6e73]">
-                      Added to the shared pool · Every mailbox can use it
+                      Shared across all mailboxes in your plan
                     </p>
                   </div>
 
@@ -475,10 +475,11 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
 
               <ul className="mt-5 space-y-2.5 text-[13px] text-[#424245]">
                 {[
-                  `${totalStorageGb} GB pooled storage, shared by every mailbox`,
+                  `${totalStorageGb} GB shared storage across all mailboxes`,
                   'Guided domain transfer with zero downtime',
                   'Hardware passkeys on every mailbox',
                   'Open BYOA for MCP, OpenAI, Claude & local models',
+                  'Bring your own outbound SMTP relay in webmail ($0)',
                 ].map((perk) => (
                   <li key={perk} className="flex items-center gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#0071e3]" aria-hidden="true" />
