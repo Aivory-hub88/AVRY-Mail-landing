@@ -127,7 +127,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[13px] text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
                 >
-                  <span>Powered by</span>
+                  <span className="font-bold">Powered by</span>
                   <img
                     src="/aivory-wordmark.svg"
                     alt="Aivory"
