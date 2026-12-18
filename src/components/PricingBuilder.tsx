@@ -473,7 +473,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 </div>
               </div>
 
-              <ul className="mt-5 space-y-2.5 text-[13px] text-[#424245]">
+              <ul className="mt-5 space-y-2.5 text-[13px] font-semibold text-[#1d1d1f]">
                 {[
                   `${totalStorageGb} GB shared storage across all mailboxes`,
                   'Guided domain transfer with zero downtime',

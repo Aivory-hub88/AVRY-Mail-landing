@@ -73,15 +73,67 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
                 MX routing, SPF, DKIM, DMARC, and TLS are configured for you with zero downtime.
               </p>
             </div>
-            <div className="mt-8 px-6">
-              <video
-                src="/showcase/amplop.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="h-52 w-full rounded-t-2xl object-cover ring-1 ring-white/80 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.18)]"
-              />
+            <div className="mt-4 flex h-52 items-end justify-center px-6 pb-5">
+              <svg
+                viewBox="0 -60 512 580"
+                aria-hidden="true"
+                className="h-44 w-44 overflow-visible"
+              >
+                <defs>
+                  <linearGradient id="dtBandLeft" x1="12" y1="60" x2="175" y2="290" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFE47A" />
+                    <stop offset="100%" stopColor="#F5B638" />
+                  </linearGradient>
+                  <linearGradient id="dtBandMid" x1="175" y1="0" x2="338" y2="325" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FF9429" />
+                    <stop offset="100%" stopColor="#FF5E00" />
+                  </linearGradient>
+                  <linearGradient id="dtBandRight" x1="338" y1="60" x2="500" y2="290" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#F23B29" />
+                    <stop offset="100%" stopColor="#C80815" />
+                  </linearGradient>
+                  <linearGradient id="dtLeftFold" x1="12" y1="180" x2="496" y2="504" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#706B78" />
+                    <stop offset="100%" stopColor="#363846" />
+                  </linearGradient>
+                  <linearGradient id="dtBodyGrad" x1="160" y1="184" x2="496" y2="508" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#272C40" />
+                    <stop offset="55%" stopColor="#131622" />
+                    <stop offset="100%" stopColor="#090B12" />
+                  </linearGradient>
+                  <linearGradient id="dtAvatarGrad" x1="40" y1="90" x2="470" y2="430" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFFFFF" />
+                    <stop offset="100%" stopColor="#DCE3F5" />
+                  </linearGradient>
+                  <clipPath id="dtBodyClip">
+                    <rect x="12" y="130" width="488" height="376" rx="48" ry="48" />
+                  </clipPath>
+                  <clipPath id="dtFlapOpen">
+                    <path d="M12 178 C12 158 20.67 142.67 38 132 L232 16 Q256 2 280 16 L474 132 C491.33 142.67 500 158 500 178 Z" />
+                  </clipPath>
+                </defs>
+                <g clipPath="url(#dtFlapOpen)">
+                  <rect x="0" y="0" width="176" height="350" fill="url(#dtBandLeft)" />
+                  <rect x="176" y="0" width="160" height="350" fill="url(#dtBandMid)" />
+                  <rect x="336" y="0" width="176" height="350" fill="url(#dtBandRight)" />
+                </g>
+                <g className="animate-[dtLetterFloat_3.4s_ease-in-out_infinite]">
+                  <rect x="86" y="56" width="340" height="220" rx="16" fill="#ffffff" />
+                  <rect x="118" y="88" width="110" height="16" rx="8" fill="#FF6D0F" />
+                  <rect x="118" y="124" width="276" height="10" rx="5" fill="#D7D8DE" />
+                  <rect x="118" y="150" width="248" height="10" rx="5" fill="#D7D8DE" />
+                  <rect x="118" y="176" width="264" height="10" rx="5" fill="#D7D8DE" />
+                </g>
+                <g clipPath="url(#dtBodyClip)">
+                  <path d="M 12 178 L 256 326 L 500 474 L 500 512 L 12 512 Z" fill="url(#dtLeftFold)" />
+                  <path d="M 500 178 L 256 326 L 12 474 L 12 512 L 500 512 Z" fill="url(#dtBodyGrad)" />
+                </g>
+                <g transform="translate(274, 342) scale(4.25)">
+                  <path d="M6.92904e-07 29.5566L12.8992 8.08315C16.818 1.63296 19.3488 0.0816498 29.309 0.0816498H40.7387V29.5566H34.8606V5.22547C23.9207 5.22547 21.798 4.00075 16.573 12.4921L6.53125 29.5566H0.0816416H6.92904e-07Z" fill="url(#dtAvatarGrad)" />
+                  <path d="M15.8383 22.3715C12.6543 23.5146 10.3684 24.3311 6.36797 29.6382H6.92904e-07C4.00039 23.1064 6.04141 18.0442 17.1445 17.5543L34.8606 17.3094L15.8383 22.4532V22.3715Z" fill="url(#dtAvatarGrad)" />
+                </g>
+              </svg>
+              <style>{`@keyframes dtLetterFloat { 0%, 100% { transform: translateY(18px); } 50% { transform: translateY(-6px); } }`}</style>
             </div>
           </article>
 
