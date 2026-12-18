@@ -140,7 +140,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
       />
-      <div className="mx-auto flex max-w-6xl flex-col justify-between px-4 pb-10 pt-16 sm:px-6 sm:pb-12 sm:pt-20">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between px-4 pb-0 pt-16 sm:px-6 sm:pt-20">
         {/* Spacious Top Directory */}
         <div className="grid gap-12 pb-14 sm:pb-16 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col justify-between lg:col-span-4">
@@ -199,22 +199,8 @@ export function Footer({ onOpenAuth }: FooterProps) {
           </div>
         </div>
 
-        {/* Subtle Oversized Wordmark Signature (top 3/4 peek) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none flex h-[48px] w-full justify-center overflow-hidden sm:h-[68px]"
-        >
-          <img
-            src="/aivory-mail-wordmark.svg"
-            alt=""
-            width={342}
-            height={30}
-            className="h-auto w-full max-w-5xl shrink-0 self-start brightness-0 invert opacity-[0.07]"
-          />
-        </div>
-
         {/* Bottom Legal Bar */}
-        <div className="flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-8 text-[13px] text-[#8e8e93] sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 pb-8 text-[13px] text-[#8e8e93] sm:flex-row sm:items-center sm:pb-10">
           <div className="flex flex-wrap items-center gap-4">
             <p>Copyright © 2026 Aivory. All rights reserved.</p>
             <a
@@ -256,6 +242,20 @@ export function Footer({ onOpenAuth }: FooterProps) {
               Cookie Policy
             </a>
           </div>
+        </div>
+
+        {/* Subtle Oversized Wordmark Signature (flush to bottom edge, top 3/4 peek) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none flex h-[48px] w-full justify-center overflow-hidden sm:h-[68px]"
+        >
+          <img
+            src="/aivory-mail-wordmark.svg"
+            alt=""
+            width={342}
+            height={30}
+            className="h-auto w-full max-w-5xl shrink-0 self-start brightness-0 invert opacity-[0.07]"
+          />
         </div>
       </div>
     </footer>
