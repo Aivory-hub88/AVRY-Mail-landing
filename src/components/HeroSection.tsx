@@ -4,7 +4,7 @@ import { AgentNodeIcon, AiSparkleIcon, MailGuardBadgeIcon, MailboxesIcon } from 
 import { LiquidGlassActionButton, LiquidGlassButton } from './LiquidGlassButton';
 
 interface HeroSectionProps {
-  onBuy: () => void;
+  onBuy: (summary?: { baseProduct?: string }) => void;
   onOpenAuth: (mode: 'signin' | 'signup') => void;
 }
 
@@ -154,7 +154,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             <LiquidGlassActionButton
               type="button"
               material="dark"
-              onClick={() => onBuy()}
+              onClick={() => onBuy({ baseProduct: 'mail_annual_5' })}
               className="min-h-[44px] text-[13.5px]"
             >
               Get Aivory Mail · from $7/yr
