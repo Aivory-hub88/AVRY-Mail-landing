@@ -562,7 +562,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                         { id: 'mail_annual_10', label: '10 seats · $11/yr' },
                         { id: 'mail_annual', label: '15 seats · $15/yr' },
                       ]}
-                      className="border border-black/[0.08] bg-[#f5f5f7] [&_button]:min-h-9 [&_button]:font-bold [&_button[aria-selected=false]]:!text-[#1d1d1f]/80 [&_button[aria-selected=false]]:hover:!text-[#1d1d1f]"
+                      className="border border-black/[0.08] bg-[#f5f5f7] [&_[role=radio]]:min-h-9 [&_[role=radio]]:!font-bold [&_[role=radio][aria-checked=false]]:!text-[#1d1d1f]"
                     />
                     <LiquidGlassTabs
                       ariaLabel="Checkout account mode"
@@ -688,7 +688,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                         { id: 'mail_annual_10', label: '10 seats · $11/yr' },
                         { id: 'mail_annual', label: '15 seats · $15/yr' },
                       ]}
-                      className="border border-black/[0.08] bg-[#f5f5f7] [&_button]:min-h-9 [&_button]:font-bold [&_button[aria-selected=false]]:!text-[#1d1d1f]/80 [&_button[aria-selected=false]]:hover:!text-[#1d1d1f]"
+                      className="border border-black/[0.08] bg-[#f5f5f7] [&_[role=radio]]:min-h-9 [&_[role=radio]]:!font-bold [&_[role=radio][aria-checked=false]]:!text-[#1d1d1f]"
                     />
                   </div>
                 )}
