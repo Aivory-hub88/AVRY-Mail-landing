@@ -24,6 +24,10 @@ const GB_PER_MAILBOX = 2;
 const STORAGE_PACK_GB = 50;
 const STORAGE_PACK_USD = 12;
 
+function formatPrice(amount: number): string {
+  return Number.isInteger(amount) ? `$${amount}` : `$${amount.toFixed(2)}`;
+}
+
 const PLAN_TIERS: {
   id: BaseProductId;
   seats: number;
@@ -219,21 +223,21 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 {[
                   {
                     title: '+1 Mailbox',
-                    priceLabel: '+$1.00 / yr',
-                    sub: '$1.00 per seat · Add individually any time',
+                    priceLabel: '+$1 / yr',
+                    sub: '$1 per seat · Add individually any time',
                     count: pack1,
                     setCount: setPack1,
                   },
                   {
                     title: '+5 Mailboxes',
-                    priceLabel: '+$5.00 / yr',
-                    sub: '$1.00 per seat · 5-seat block',
+                    priceLabel: '+$5 / yr',
+                    sub: '$1 per seat · 5-seat block',
                     count: pack5,
                     setCount: setPack5,
                   },
                   {
                     title: '+10 Mailboxes',
-                    priceLabel: '+$9.00 / yr',
+                    priceLabel: '+$9 / yr',
                     sub: '$0.90 per seat · Best value extra block',
                     count: pack10,
                     setCount: setPack10,
@@ -325,7 +329,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                         +{STORAGE_PACK_GB} GB Storage
                       </span>
                       <span className="text-[13.5px] font-semibold text-[#0071e3] tabular-nums">
-                        +${STORAGE_PACK_USD.toFixed(2)} / yr
+                        +{formatPrice(STORAGE_PACK_USD)} / yr
                       </span>
                     </div>
                     <p className="mt-0.5 text-[13px] text-[#6e6e73]">
@@ -419,9 +423,9 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
               <div className="mt-5 border-b border-black/[0.08] pb-6">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[42px] font-bold tracking-[-0.035em] leading-none text-[#1d1d1f] tabular-nums">
-                    ${yearlyMailCost.toFixed(2)}
+                    {formatPrice(yearlyMailCost)}
                   </span>
-                  <span className="text-[15px] font-medium text-[#6e6e73]">/ year</span>
+                  <span className="text-[15px] font-medium text-[#6e6e73]">/ yr</span>
                   {extraAccounts === 0 && storage50 === 0 && (
                     <span className="text-[16px] font-bold text-[#6e6e73] line-through tabular-nums">
                       ${tier.normalUsd}
@@ -430,20 +434,20 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                 </div>
                 <p className="mt-2 text-[13px] text-[#6e6e73] tabular-nums">
                   ${perAccountPerYear} per mailbox per year
-                  {includeAi ? ' · +$5/mo team AI ($8/mo Feb 2027)' : ' · BYOA included ($0)'}
+                  {includeAi ? ' · +$5 / mo team AI ($8 / mo Feb 2027)' : ' · BYOA included ($0)'}
                 </p>
               </div>
 
               <div className="mt-5 space-y-3 border-b border-black/[0.08] pb-5 text-[14px]">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[#6e6e73]">Base {baseAccounts} mailboxes (Early Access)</span>
-                  <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">${tier.earlyUsd.toFixed(2)} / yr</span>
+                  <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">{formatPrice(tier.earlyUsd)} / yr</span>
                 </div>
                 {extraAccounts > 0 && (
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[#6e6e73]">+{extraAccounts} extra mailboxes</span>
                     <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">
-                      +${extraYearlyCost.toFixed(2)} / yr
+                      +{formatPrice(extraYearlyCost)} / yr
                     </span>
                   </div>
                 )}
@@ -451,7 +455,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[#6e6e73]">+{extraStorageGb} GB extra storage</span>
                     <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">
-                      +${storageYearlyCost.toFixed(2)} / yr
+                      +{formatPrice(storageYearlyCost)} / yr
                     </span>
                   </div>
                 )}
@@ -460,12 +464,12 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                     {includeAi ? 'Team AI Assistant' : 'Bring Your Own Agent'}
                   </span>
                   <span className="shrink-0 whitespace-nowrap font-semibold text-[#1d1d1f] tabular-nums">
-                    {includeAi ? '$5.00 / mo' : '$0.00'}
+                    {includeAi ? '$5 / mo' : '$0'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4 pt-1">
                   <span className="text-[#6e6e73]">
-                    vs. typical suites (${bigTechTotalYearly.toLocaleString()}/yr)
+                    vs. typical suites (${bigTechTotalYearly.toLocaleString()} / yr)
                   </span>
                   <span className="shrink-0 whitespace-nowrap font-semibold text-[#15803d] tabular-nums">
                     Save {savingsPercent}%
