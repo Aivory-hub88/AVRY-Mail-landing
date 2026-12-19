@@ -169,6 +169,25 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               Sign in with passkey
             </LiquidGlassButton>
           </div>
+
+          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12.5px] text-[#6e6e73]">
+            <span>Download for macOS:</span>
+            <a
+              href="https://aivorymail.com/downloads/Aivory-Mail-0.1.5-arm64.dmg"
+              download
+              className="font-medium text-[#111214] underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#0066cc] hover:decoration-[#0066cc]"
+            >
+              Apple Silicon
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://aivorymail.com/downloads/Aivory-Mail-0.1.5-x64.dmg"
+              download
+              className="font-medium text-[#111214] underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#0066cc] hover:decoration-[#0066cc]"
+            >
+              Intel
+            </a>
+          </p>
         </div>
 
         {/* Real Mac + iPhone Product Hero Stage (Obsidian Dark) */}

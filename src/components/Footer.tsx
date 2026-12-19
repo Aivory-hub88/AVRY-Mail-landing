@@ -22,6 +22,8 @@ const FOOTER_GROUPS: Array<{ title: string; items: FooterLinkItem[] }> = [
       { label: 'Shared AI', href: '#ai-agents' },
       { label: 'BYOA Protocol', href: '#ai-agents' },
       { label: 'BYO SMTP Relay', href: '#ai-agents' },
+      { label: 'Mac App (Apple Silicon)', href: 'https://aivorymail.com/downloads/Aivory-Mail-0.1.5-arm64.dmg' },
+      { label: 'Mac App (Intel)', href: 'https://aivorymail.com/downloads/Aivory-Mail-0.1.5-x64.dmg' },
       { label: 'Privacy', href: PRIVACY_URL },
       { label: 'Support', href: SUPPORT_URL },
     ],
