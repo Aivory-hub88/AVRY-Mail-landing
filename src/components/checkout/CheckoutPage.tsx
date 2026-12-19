@@ -380,7 +380,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
   const nameField = (
     <div>
       <label htmlFor="checkout-name" className={labelCls}>
-        Your New Address
+        Onboarding Address
       </label>
       <div className="flex min-h-12 items-center rounded-2xl border border-black/[0.12] bg-white pr-4 focus-within:border-[#0066cc]">
         <input
@@ -401,6 +401,9 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
           {nameCheck.message}
         </p>
       )}
+      <p className="mt-1.5 text-[12px] text-[#6e6e73]">
+        Onboard with @aivorymail.com first, then bring your own domain in Settings.
+      </p>
     </div>
   );
 
@@ -559,7 +562,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                         { id: 'mail_annual_10', label: '10 seats · $11/yr' },
                         { id: 'mail_annual', label: '15 seats · $15/yr' },
                       ]}
-                      className="[&_button]:min-h-9"
+                      className="[&_button]:min-h-9 [&_button]:font-bold"
                     />
                     <LiquidGlassTabs
                       ariaLabel="Checkout account mode"
@@ -685,7 +688,7 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                         { id: 'mail_annual_10', label: '10 seats · $11/yr' },
                         { id: 'mail_annual', label: '15 seats · $15/yr' },
                       ]}
-                      className="[&_button]:min-h-9"
+                      className="[&_button]:min-h-9 [&_button]:font-bold"
                     />
                   </div>
                 )}

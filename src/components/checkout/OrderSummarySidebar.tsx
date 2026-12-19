@@ -72,7 +72,7 @@ export function OrderSummarySidebar({
         <div className="mt-5 rounded-2xl bg-white/75 px-4 py-3 border border-black/[0.06]">
           <div className="flex items-center justify-between gap-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">
-              {isBaseProduct(product) ? 'Your Address' : 'Plan Add-on'}
+              {isBaseProduct(product) ? 'Onboarding Address' : 'Plan Add-on'}
             </p>
             <span className="shrink-0 rounded-full bg-[#1d1d1f] px-2.5 py-0.5 text-[11px] font-medium text-white">
               {item.seats > 0
@@ -87,6 +87,11 @@ export function OrderSummarySidebar({
               ? name || 'yourname@aivorymail.com'
               : session?.email || 'Existing Aivory Mail account'}
           </p>
+          {isBaseProduct(product) && (
+            <p className="mt-1 text-[11.5px] leading-snug text-[#6e6e73]">
+              Onboard with @aivorymail.com first, then bring your own domain in Settings.
+            </p>
+          )}
         </div>
 
         {/* Line Items */}
