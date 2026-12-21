@@ -225,6 +225,11 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               </a>
             </div>
           </div>
+          <p className="mt-2.5 text-[11.5px] text-[#6e6e73]">
+            Windows preview: if SmartScreen appears, click{' '}
+            <span className="font-medium text-[#111214]">More info</span> &rarr;{' '}
+            <span className="font-medium text-[#111214]">Run anyway</span>.
+          </p>
         </div>
 
         {/* Real Mac + iPhone Product Hero Stage (Obsidian Dark) */}
