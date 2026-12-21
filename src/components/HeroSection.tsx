@@ -171,7 +171,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             </LiquidGlassButton>
           </div>
 
-          <div className="mt-5 flex justify-center">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <div
               onMouseLeave={() => setMacDownloadOpen(false)}
               className="group inline-flex items-center rounded-full border border-black/[0.08] bg-white/75 p-1.5 shadow-[0_6px_24px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -211,6 +211,18 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
                   Intel
                 </a>
               </div>
+            </div>
+            <div className="inline-flex items-center rounded-full border border-black/[0.08] bg-white/75 p-1.5 shadow-[0_6px_24px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md">
+              <a
+                href="https://aivorymail.com/downloads/Aivory-Mail-0.1.5-x64-setup.exe"
+                download
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-[#111214] transition-colors hover:text-[#0066cc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066cc]"
+              >
+                <svg viewBox="0 0 88 88" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+                  <path d="M0 12.4 35.7 7.6v34.1H0zM40 7l48-7v41.7H40zM0 46.3h35.7v34.1L0 75.6zM40 46.3h48V88l-48-6.8z" />
+                </svg>
+                <span>Download for Windows</span>
+              </a>
             </div>
           </div>
         </div>
