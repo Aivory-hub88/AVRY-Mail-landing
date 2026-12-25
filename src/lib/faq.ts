@@ -5,7 +5,7 @@
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'What do I get with Early Access pricing?',
-    a: 'Until February 2027, get 5 mailboxes for $7/yr, 10 mailboxes for $11/yr, or 15 business mailboxes for $15/yr (normal price $35/yr) with Mail Guard protection and passkey sign-in.',
+    a: 'Until February 2027, get 5 mailboxes for $7/yr, 10 mailboxes for $11/yr, or 15 business mailboxes for $15/yr (normal price $69/yr) with Mail Guard protection and passkey sign-in.',
   },
   {
     q: 'Is my email private?',
