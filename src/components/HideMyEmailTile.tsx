@@ -2,9 +2,9 @@ import { ShieldMaskIcon } from './AivoryMailIcons';
 
 /** Addresses in the form the webmail makes them: the label, a dot and five random characters. */
 const ALIASES = [
-  { label: 'News', address: 'news.7c3e9@aivorymail.com', active: true },
-  { label: 'Vendor', address: 'vendor.b41d8@aivorymail.com', active: true },
-  { label: 'Shop', address: 'shop.e92a6@aivorymail.com', active: false },
+  { label: 'News', address: 'maple.harbor27@aivorymail.com', active: true },
+  { label: 'Vendor', address: 'quiet.meadow84@aivorymail.com', active: true },
+  { label: 'Shop', address: 'calm.ferry39@aivorymail.com', active: false },
 ];
 
 export function HideMyEmailTile() {
