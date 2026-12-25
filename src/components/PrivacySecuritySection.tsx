@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { DnsShieldIcon, MailGuardBadgeIcon, PasskeyIcon, VaultLayersIcon } from './AivoryMailIcons';
+import { HideMyEmailTile } from './HideMyEmailTile';
 import { LiquidGlassActionButton, LiquidGlassButton } from './LiquidGlassButton';
 
 interface PrivacySecuritySectionProps {
@@ -84,6 +85,8 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
             />
           </figure>
         </article>
+
+        <HideMyEmailTile />
 
         {/* Value Cards */}
         <div className="mt-6 grid gap-6 md:grid-cols-3">

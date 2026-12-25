@@ -12,6 +12,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Turn on encryption for a mailbox and new mail is sealed to its key before it is stored. Subject lines are not encrypted. The AI assistant reads your mail only after you give permission.',
   },
   {
+    q: 'What is Hide My Email?',
+    a: 'It creates extra addresses that deliver to your mailbox, so you can sign up or write to someone without giving out your real address. Create one in Settings or while writing an email, and pause or delete it any time.',
+  },
+  {
     q: 'Can I use my own domain?',
     a: 'Yes. You start with an address on @aivorymail.com and can connect your own domain from Settings once your plan is active.',
   },

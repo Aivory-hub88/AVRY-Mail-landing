@@ -258,3 +258,49 @@ export function MailGuardBadgeIcon({ className = 'h-5 w-5', ...props }: IconProp
     </svg>
   );
 }
+
+/** The Hide My Email shield, the same drawing as in the webmail composer. Grey while it is off. */
+export function ShieldMaskIcon({ active = true, className = 'h-9 w-9', ...props }: IconProps & { active?: boolean }) {
+  const id = useId();
+  const [top, middle, bottom] = active ? ['#8CA4FF', '#4F8BFF', '#1D4ED8'] : ['#CBD5E1', '#94A3B8', '#475569'];
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" {...props}>
+      <defs>
+        <linearGradient id={`${id}-body`} x1="4" y1="2.5" x2="20" y2="21.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={top} />
+          <stop offset={active ? '50%' : '55%'} stopColor={middle} />
+          <stop offset="100%" stopColor={bottom} />
+        </linearGradient>
+        <linearGradient id={`${id}-shade`} x1="12" y1="2.5" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0F172A" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#0F172A" stopOpacity="0.28" />
+        </linearGradient>
+        <linearGradient id={`${id}-rim`} x1="12" y1="2.5" x2="12" y2="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M12 2.4L4.6 5.5C4.2 5.7 4 6.1 4 6.5V11.8C4 16.5 7.4 20.3 11.7 21.5C11.9 21.6 12.1 21.6 12.3 21.5C16.6 20.3 20 16.5 20 11.8V6.5C20 6.1 19.8 5.7 19.4 5.5L12 2.4Z"
+        fill={`url(#${id}-body)`}
+      />
+      <path
+        d="M12 2.4V21.58C12.1 21.57 12.2 21.55 12.3 21.5C16.6 20.3 20 16.5 20 11.8V6.5C20 6.1 19.8 5.7 19.4 5.5L12 2.4Z"
+        fill={`url(#${id}-shade)`}
+      />
+      <path
+        d="M12 3.1L5.2 5.95C4.9 6.08 4.7 6.38 4.7 6.7V10.6C7 9.4 9.5 8.8 12 8.8C14.5 8.8 17 9.4 19.3 10.6V6.7C19.3 6.38 19.1 6.08 18.8 5.95L12 3.1Z"
+        fill={`url(#${id}-rim)`}
+      />
+      {active && (
+        <path
+          d="M8.8 12.2L10.9 14.3L15.4 9.8"
+          stroke="#FFFFFF"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+    </svg>
+  );
+}
