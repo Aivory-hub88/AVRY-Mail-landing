@@ -42,7 +42,7 @@ const PLAN_TIERS: {
     seats: 5,
     label: '5 Mailboxes',
     earlyUsd: 7,
-    normalUsd: 15,
+    normalUsd: 29,
     tagline: 'For founders & solo operators',
   },
   {
@@ -50,7 +50,7 @@ const PLAN_TIERS: {
     seats: 10,
     label: '10 Mailboxes',
     earlyUsd: 11,
-    normalUsd: 25,
+    normalUsd: 49,
     tagline: 'For lean growing teams',
   },
   {
@@ -58,7 +58,7 @@ const PLAN_TIERS: {
     seats: 15,
     label: '15 Mailboxes',
     earlyUsd: 15,
-    normalUsd: 35,
+    normalUsd: 69,
     tagline: 'Full business workspace',
     badge: 'Best value',
   },
@@ -117,7 +117,7 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
             15 business mailboxes, $15 a year.
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:text-[19px]">
-            Lock in <strong className="font-bold text-[#1d1d1f]">Early Access</strong> pricing before normal rates (<strong className="font-bold text-[#1d1d1f] line-through">$35/yr</strong> for 15 seats) begin in February 2027. Enable optional{' '}
+            Lock in <strong className="font-bold text-[#1d1d1f]">Early Access</strong> pricing before normal rates (<strong className="font-bold text-[#1d1d1f] line-through">$69/yr</strong> for 15 seats) begin in February 2027. Enable optional{' '}
             <strong className="font-bold text-[#1d1d1f]">$5/mo team AI</strong> (<strong className="font-bold text-[#1d1d1f]">$8/mo</strong> from Feb 2027) or bring your own agent free.
           </p>
         </div>
