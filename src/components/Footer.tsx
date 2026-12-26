@@ -255,7 +255,7 @@ export function Footer({ onOpenAuth }: FooterProps) {
           <img
             src="/aivory-mail-wordmark.svg"
             alt=""
-            width={342}
+            width={345}
             height={30}
             className="h-auto w-full max-w-5xl shrink-0 self-start brightness-0 invert opacity-[0.07]"
           />
