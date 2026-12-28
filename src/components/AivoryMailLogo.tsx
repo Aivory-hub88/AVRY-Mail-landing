@@ -23,7 +23,7 @@ export function AivoryMailLogo({ size = 'md', tone = 'dark', className = '' }: A
         className={`${iconSize} shrink-0 object-contain`}
       />
       <img
-        src="/aivory-mail-wordmark.svg"
+        src="/aivory-mail-wordmark.svg?v=2"
         alt="Aivory Mail"
         width={345}
         height={30}
