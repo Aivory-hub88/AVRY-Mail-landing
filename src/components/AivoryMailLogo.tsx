@@ -6,7 +6,7 @@ interface AivoryMailLogoProps {
 
 /**
  * Official Aivory Mail lockup pairing `/aivory-mail.svg` with the unified
- * vector `/aivory-mail-wordmark.svg` (AIVORY, with MAIL drawn to match).
+ * vector `/aivory-mail-wordmark.svg` (AIVORY, with Mail drawn to match).
  */
 export function AivoryMailLogo({ size = 'md', tone = 'dark', className = '' }: AivoryMailLogoProps) {
   const iconSize =
@@ -23,9 +23,9 @@ export function AivoryMailLogo({ size = 'md', tone = 'dark', className = '' }: A
         className={`${iconSize} shrink-0 object-contain`}
       />
       <img
-        src="/aivory-mail-wordmark.svg"
+        src="/aivory-mail-wordmark.svg?v=2"
         alt="Aivory Mail"
-        width={345}
+        width={310}
         height={30}
         className={`${wordmarkHeight} w-auto shrink-0 object-contain ${tone === 'light' ? 'brightness-0 invert' : ''}`}
       />
