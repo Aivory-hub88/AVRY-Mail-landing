@@ -253,11 +253,11 @@ export function Footer({ onOpenAuth }: FooterProps) {
           className="pointer-events-none select-none flex h-[48px] w-full justify-center overflow-hidden sm:h-[68px]"
         >
           <img
-            src="/aivory-mail-wordmark.svg?v=2"
+            src="/aivory-mail-wordmark.svg"
             alt=""
-            width={310}
+            width={345}
             height={30}
-            className="h-auto w-full max-w-[920px] shrink-0 self-start brightness-0 invert opacity-[0.07]"
+            className="h-auto w-full max-w-5xl shrink-0 self-start brightness-0 invert opacity-[0.07]"
           />
         </div>
       </div>
