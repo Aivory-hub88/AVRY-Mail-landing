@@ -136,10 +136,10 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
 
           <h1
             id="hero-heading"
-            className="mt-5 text-[28px] font-normal tracking-[-0.03em] leading-[1.1] text-[#111214] sm:text-[42px] lg:whitespace-nowrap lg:text-[48px]"
+            className="mt-5 text-[28px] font-bold tracking-[-0.03em] leading-[1.1] text-[#111214] sm:text-[42px] lg:whitespace-nowrap lg:text-[48px]"
           >
             Private, intelligent email{' '}
-            <span className="font-light text-[#111214]/75">for the agentic era</span>
+            <span className="text-[#111214]/75">for the agentic era</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-[16px] font-normal leading-[1.5] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:text-[19px]">
