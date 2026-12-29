@@ -11,6 +11,7 @@ export default {
       },
       fontFamily: {
         sans: [
+          '"Aivory Sans"',
           '-apple-system',
           'BlinkMacSystemFont',
           '"SF Pro Display"',
