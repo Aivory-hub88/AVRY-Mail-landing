@@ -394,7 +394,7 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
                 }}
                 className="inline-flex items-center gap-1 font-medium text-[#0071e3] hover:underline"
               >
-                Get 15 mailboxes ($15/yr)
+                Get 15 mailboxes ($35/yr)
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>

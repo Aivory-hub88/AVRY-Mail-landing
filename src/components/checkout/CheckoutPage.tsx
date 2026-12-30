@@ -558,9 +558,9 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                       value={product}
                       onChange={selectBaseProduct}
                       options={[
-                        { id: 'mail_annual_5', label: '5 seats · $7/yr' },
-                        { id: 'mail_annual_10', label: '10 seats · $11/yr' },
-                        { id: 'mail_annual', label: '15 seats · $15/yr' },
+                        { id: 'mail_annual_5', label: '5 seats · $15/yr' },
+                        { id: 'mail_annual_10', label: '10 seats · $25/yr' },
+                        { id: 'mail_annual', label: '15 seats · $35/yr' },
                       ]}
                       className="border border-black/[0.08] bg-[#f5f5f7] [&_[role=radio]]:min-h-9 [&_[role=radio]]:!font-bold [&_[role=radio][aria-checked=false]]:!text-[#1d1d1f]"
                     />
@@ -684,9 +684,9 @@ export function CheckoutPage({ onBackToLanding }: { onBackToLanding: () => void 
                       value={product}
                       onChange={selectBaseProduct}
                       options={[
-                        { id: 'mail_annual_5', label: '5 seats · $7/yr' },
-                        { id: 'mail_annual_10', label: '10 seats · $11/yr' },
-                        { id: 'mail_annual', label: '15 seats · $15/yr' },
+                        { id: 'mail_annual_5', label: '5 seats · $15/yr' },
+                        { id: 'mail_annual_10', label: '10 seats · $25/yr' },
+                        { id: 'mail_annual', label: '15 seats · $35/yr' },
                       ]}
                       className="border border-black/[0.08] bg-[#f5f5f7] [&_[role=radio]]:min-h-9 [&_[role=radio]]:!font-bold [&_[role=radio][aria-checked=false]]:!text-[#1d1d1f]"
                     />

@@ -12,7 +12,7 @@ export function GlassBuyButton({ label, onClick, href }: { label: string; onClic
   const content = (
     <>
       <span>{label}</span>
-      <span className="font-medium text-white/60">$15/yr</span>
+      <span className="font-medium text-white/60">$35/yr</span>
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#111214] shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
       </span>
