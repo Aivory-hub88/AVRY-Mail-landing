@@ -1,9 +1,9 @@
 export const DOMAIN = 'aivorymail.com';
 
 export const PRODUCTS = {
-  mail_annual_5: { name: 'Aivory Mail (5)', note: '5 mailboxes, one year · Early Access', usd: 7, seats: 5 },
-  mail_annual_10: { name: 'Aivory Mail (10)', note: '10 mailboxes, one year · Early Access', usd: 11, seats: 10 },
-  mail_annual: { name: 'Aivory Mail (15)', note: '15 mailboxes, one year · Early Access', usd: 15, seats: 15 },
+  mail_annual_5: { name: 'Aivory Mail (5)', note: '5 mailboxes, one year · Early Access', usd: 15, seats: 5 },
+  mail_annual_10: { name: 'Aivory Mail (10)', note: '10 mailboxes, one year · Early Access', usd: 25, seats: 10 },
+  mail_annual: { name: 'Aivory Mail (15)', note: '15 mailboxes, one year · Early Access', usd: 35, seats: 15 },
   mail_extra_1: { name: '+1 mailbox', note: 'One year', usd: 1, seats: 1 },
   mail_extra_5: { name: '+5 mailboxes', note: 'One year', usd: 5, seats: 5 },
   mail_extra_10: { name: '+10 mailboxes', note: 'One year', usd: 9, seats: 10 },

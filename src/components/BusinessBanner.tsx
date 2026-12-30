@@ -58,7 +58,7 @@ export function BusinessBanner({ onBuy }: { onBuy: () => void }) {
               </LiquidGlassActionButton>
             </div>
             <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] text-white/70">
-              <li className="inline-flex items-center gap-2"><Users className="h-4 w-4" aria-hidden="true" /> 5, 10, or 15 addresses · Early Access from $7/yr</li>
+              <li className="inline-flex items-center gap-2"><Users className="h-4 w-4" aria-hidden="true" /> 5, 10, or 15 addresses · Early Access from $15/yr</li>
             </ul>
           </div>
         </div>

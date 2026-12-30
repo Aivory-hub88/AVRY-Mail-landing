@@ -54,15 +54,15 @@ const HIGHLIGHT_CARDS = [
     after: (
       <>
         {' from '}
-        <strong className="font-bold">$7</strong>
+        <strong className="font-bold">$15</strong>
         {' a year'}
       </>
     ),
     detail: (
       <>
-        Lock in Early Access pricing (<strong className="font-semibold">$7</strong>,{' '}
-        <strong className="font-semibold">$11</strong>, or{' '}
-        <strong className="font-semibold">$15/yr</strong> until Feb 2027) on @aivorymail.com or
+        Lock in Early Access pricing (<strong className="font-semibold">$15</strong>,{' '}
+        <strong className="font-semibold">$25</strong>, or{' '}
+        <strong className="font-semibold">$35/yr</strong> until Feb 2027) on @aivorymail.com or
         your own domain. Add extra seats any time: +1 for{' '}
         <strong className="font-semibold">$1</strong>, +5 for{' '}
         <strong className="font-semibold">$5</strong>, or +10 for{' '}
@@ -157,7 +157,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               onClick={() => onBuy({ baseProduct: 'mail_annual_5' })}
               className="min-h-[44px] text-[13.5px]"
             >
-              Get Aivory Mail · from $7/yr
+              Get Aivory Mail · from $15/yr
             </LiquidGlassActionButton>
 
             <LiquidGlassButton
