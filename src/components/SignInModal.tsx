@@ -360,6 +360,9 @@ export function SignInModal({ open, onClose, onGoToCheckout, expired }: SignInMo
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[12px] text-[#6e6e73]">
+              <a href="/forgot" className="text-[#0071e3] hover:underline">
+                Forgot password?
+              </a>
               <a href="/recover" className="text-[#0071e3] hover:underline">
                 Use recovery key
               </a>
