@@ -30,7 +30,7 @@ services:
       - "traefik.http.routers.mailcom-signup.service=avry-mail@docker"
       - "traefik.http.routers.mailcom-signup.priority=40"
       # App pages typed on the marketing host go to the app.
-      - "traefik.http.routers.mailcom-app.rule=Host(`aivorymail.com`) && (PathPrefix(`/inbox`) || Path(`/login`) || Path(`/claim`) || Path(`/recover`))"
+      - "traefik.http.routers.mailcom-app.rule=Host(`aivorymail.com`) && (PathPrefix(`/inbox`) || Path(`/login`) || Path(`/claim`) || Path(`/recover`) || Path(`/forgot`))"
       - "traefik.http.routers.mailcom-app.entrypoints=websecure"
       - "traefik.http.routers.mailcom-app.tls.certresolver=letsencrypt"
       - "traefik.http.routers.mailcom-app.service=avry-mail-landing"
