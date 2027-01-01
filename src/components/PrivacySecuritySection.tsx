@@ -10,25 +10,40 @@ interface PrivacySecuritySectionProps {
 const VALUE_CARDS = [
   {
     icon: DnsShieldIcon,
-    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(16,185,129,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(52,211,153,0.12),transparent_55%)]',
-    title: 'Private Communication',
-    body: 'Privacy-focused architecture with zero-access PGP encryption. New mail is sealed to your key before hitting disk, never scanned for ads or training.',
-    linkLabel: 'Explore encryption architecture',
+    title: 'Zero-Access Encryption',
+    lead: 'Sealed on disk. Unreadable without your key.',
+    body: (
+      <>
+        Turn on <strong>per-mailbox zero-access encryption</strong> so stored message text and
+        attachments lock to your key. Never scanned for ads, never fed to model training.
+      </>
+    ),
+    linkLabel: 'See encryption details',
     href: '#pricing',
   },
   {
     icon: PasskeyIcon,
-    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(99,102,241,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(129,140,248,0.14),transparent_55%)]',
-    title: 'Passkey Authentication',
-    body: 'A more secure and convenient way to access your account across Mac, iPhone, and desktop using Touch ID, Face ID, or a hardware security key.',
+    title: 'Passkey Sign-In',
+    lead: 'No password to phish or leak.',
+    body: (
+      <>
+        Unlock your inbox with <strong>Touch ID, Face ID, or a hardware security key</strong> across
+        Mac, iPhone, and web. Faster than typing a password, resistant to phishing by design.
+      </>
+    ),
     linkLabel: 'Sign in with a passkey',
     action: 'signin' as const,
   },
   {
     icon: VaultLayersIcon,
-    glow: 'bg-[radial-gradient(circle_at_15%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.14),transparent_55%)]',
     title: 'Built for Teams',
-    body: 'One team. Multiple inboxes. Create mailboxes for people, departments, and AI agents with centralized administration and zero per-seat tax.',
+    lead: 'One flat plan. No per-seat tax.',
+    body: (
+      <>
+        Create mailboxes for <strong>people, departments, and AI agents</strong> under one admin
+        panel. Start on <strong>@aivorymail.com</strong> and move your own domain whenever ready.
+      </>
+    ),
     linkLabel: 'See guided domain setup',
     href: '#domain-transfer',
   },
@@ -48,20 +63,18 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
           </h2>
         </div>
 
-        {/* Hero Apple Product Tile: Real iPhone Mail Guard Render */}
-        <article className="relative isolate mt-10 grid items-center overflow-hidden rounded-[32px] bg-[#eef2f7]/85 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_20px_50px_-24px_rgba(15,23,42,0.12)] md:grid-cols-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(circle_at_78%_42%,rgba(59,130,246,0.18),transparent_55%),radial-gradient(circle_at_18%_85%,rgba(16,185,129,0.12),transparent_55%)] blur-2xl"
-          />
+        {/* Hero Mail Guard Tile: Real iPhone Mail Guard Render */}
+        <article className="mt-10 grid items-center overflow-hidden rounded-[28px] bg-[#f8fafc] md:grid-cols-12">
           <div className="flex flex-col justify-center p-8 sm:p-12 md:col-span-6">
-            <h3 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1d1d1f] sm:text-[36px]">
-              Your business communication deserves more than a password.
+            <h3 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[36px]">
+              Threats stopped before they reach your inbox.
             </h3>
-            <p className="mt-4 text-[16px] leading-relaxed text-[#6e6e73] sm:text-[17px]">
-              Every incoming email is inspected in Rust for SPF, DKIM, and DMARC authentication,
-              suspicious links, tracking pixels, and potentially malicious attachments before it
-              ever reaches your screen.
+            <p className="mt-4 text-[15.5px] leading-[1.65] text-[#475569] sm:text-[16.5px]">
+              Every incoming message is inspected in <strong className="font-semibold text-[#0f172a]">Rust</strong> for{' '}
+              <strong className="font-semibold text-[#0f172a]">SPF, DKIM, and DMARC</strong> alignment,{' '}
+              <strong className="font-semibold text-[#0f172a]">phishing links</strong>, and hidden{' '}
+              <strong className="font-semibold text-[#0f172a]">spy trackers</strong>. Dangerous attachments go straight into{' '}
+              <strong className="font-semibold text-[#0f172a]">malware quarantine</strong> before anyone can click them.
             </p>
             <div className="mt-7">
               <LiquidGlassButton
@@ -81,7 +94,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
               alt="Aivory Mail on iPhone showing the Mail Guard verification badge on an open message."
               loading="lazy"
               decoding="async"
-              className="max-h-[440px] w-auto object-contain drop-shadow-[0_24px_48px_rgba(15,23,42,0.16)]"
+              className="max-h-[440px] w-auto object-contain drop-shadow-[0_24px_48px_rgba(15,23,42,0.14)]"
             />
           </figure>
         </article>
@@ -89,24 +102,23 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
         <HideMyEmailTile />
 
         {/* Value Cards */}
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <div className="mt-5 grid gap-5 md:grid-cols-3">
           {VALUE_CARDS.map((card) => {
             const Icon = card.icon;
             return (
               <article
                 key={card.title}
-                className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 p-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_32px_-16px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_18px_36px_-16px_rgba(15,23,42,0.12)] sm:p-9"
+                className="flex flex-col justify-between rounded-[24px] bg-[#f8fafc] p-7 transition-colors duration-200 hover:bg-[#f1f5f9] sm:p-8"
               >
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -inset-8 -z-10 opacity-90 transition-opacity duration-300 group-hover:opacity-100 ${card.glow}`}
-                />
                 <div>
-                  <Icon className="h-11 w-11" aria-hidden="true" />
-                  <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1d1d1f] sm:text-[23px]">
+                  <Icon className="h-10 w-10" aria-hidden="true" />
+                  <h3 className="mt-5 text-[20px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0f172a]">
                     {card.title}
                   </h3>
-                  <p className="mt-3 text-[14px] leading-[1.52] text-[#6e6e73] sm:text-[15px]">
+                  <p className="mt-2 text-[14.5px] font-semibold leading-[1.4] text-[#0f172a]">
+                    {card.lead}
+                  </p>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-[#475569] [&_strong]:font-semibold [&_strong]:text-[#0f172a]">
                     {card.body}
                   </p>
                 </div>
@@ -116,7 +128,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                     <button
                       type="button"
                       onClick={() => onOpenAuth(card.action)}
-                      className="inline-flex items-center gap-1 rounded-full bg-white/75 px-3.5 py-1.5 text-[13px] font-medium text-[#0071e3] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(15,23,42,0.05)] transition-all duration-150 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0071e3] transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
                     >
                       {card.linkLabel}
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -124,7 +136,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
                   ) : (
                     <a
                       href={card.href}
-                      className="inline-flex items-center gap-1 rounded-full bg-white/75 px-3.5 py-1.5 text-[13px] font-medium text-[#0071e3] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(15,23,42,0.05)] transition-all duration-150 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0071e3] transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
                     >
                       {card.linkLabel}
                       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

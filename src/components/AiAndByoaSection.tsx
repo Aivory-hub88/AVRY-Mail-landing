@@ -16,12 +16,13 @@ export function AiAndByoaSection() {
             <AiSparkleIcon className="h-6 w-6 shrink-0" />
             <span>Smart Workspace AI</span>
           </div>
-          <h2 className="mt-2 text-[36px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[50px]">
             Your AI agents have a place here.
           </h2>
-          <p className="mt-4 text-[17px] font-normal leading-[1.4] tracking-[-0.012em] text-[#6e6e73] sm:text-[21px]">
-            <span className="font-medium text-[#1d1d1f]">One inbox for communication. A new interface for automation.</span>{' '}
-            Activate <strong className="font-bold text-[#1d1d1f]">$5/mo</strong> shared AI (<strong className="font-bold text-[#1d1d1f]">$8/mo</strong> from Feb 2027) or connect your own agent free.
+          <p className="mt-4 text-[17px] font-normal leading-[1.5] tracking-[-0.01em] text-[#475569] sm:text-[19px]">
+            One flat <strong className="font-semibold text-[#0f172a]">$5/mo</strong> shared team AI
+            (<strong className="font-semibold text-[#0f172a]">$8/mo</strong> from Feb 2027), or bring
+            your own agent over <strong className="font-semibold text-[#0f172a]">MCP for $0</strong>.
           </p>
         </div>
 
@@ -35,19 +36,22 @@ export function AiAndByoaSection() {
             <div>
               <AiSparkleIcon className="h-10 w-10" aria-hidden="true" />
 
-              <h3 className="mt-5 text-[22px] font-normal leading-[1.2] tracking-[-0.022em] text-white sm:text-[26px]">
-                More than an inbox: <span className="font-semibold text-[#ff9f5a]">$5/mo shared AI</span>
+              <h3 className="mt-5 text-[24px] font-semibold leading-[1.18] tracking-[-0.022em] text-white sm:text-[28px]">
+                One AI plan for the whole team.
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/70">
-                Less time managing email, more time moving business forward. Enable once for <strong className="font-bold text-white">$5/mo</strong> Early Access (<strong className="font-bold text-white">$8/mo</strong> starting Feb 2027) across your whole workspace.
+              <p className="mt-3 text-[15px] leading-[1.6] text-white/70">
+                No per-seat AI tax. Turn it on once for{' '}
+                <strong className="font-semibold text-white">$5/mo Early Access</strong> (
+                <strong className="font-semibold text-white">$8/mo</strong> from Feb 2027) and every
+                mailbox gets instant summaries, triage, and reply drafts.
               </p>
 
-              <ul className="mt-7 space-y-3 text-[15px] text-white/90">
+              <ul className="mt-7 space-y-3 text-[14.5px] text-white/90">
                 {[
-                  'Concise thread summaries across long client conversations',
-                  'Natural reply drafting in Indonesian, English, Japanese, and more',
-                  'Invoice and action-item extraction across shared team addresses',
-                  'Zero model training: private mail is never used to train external AI',
+                  'Thread summaries across long client conversations',
+                  'Multi-language reply drafts in your team’s tone',
+                  'Invoice and action-item extraction on shared inboxes',
+                  'Zero model training on your private correspondence',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <Check className="mt-1 h-4 w-4 shrink-0 text-[#ff9f5a]" aria-hidden="true" />
@@ -68,21 +72,19 @@ export function AiAndByoaSection() {
             </div>
           </div>
 
-          {/* Tile 2: Bring Your Own Agent (Ambient Mist + Liquid Glass) */}
-          <div className="relative isolate flex flex-col justify-between overflow-hidden rounded-[30px] bg-[#eef2f7] p-8 sm:p-10">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(circle_at_80%_20%,rgba(45,212,191,0.20),transparent_55%),radial-gradient(circle_at_20%_85%,rgba(120,175,255,0.22),transparent_55%)] blur-2xl"
-            />
+          {/* Tile 2: Bring Your Own Agent */}
+          <div className="flex flex-col justify-between rounded-[28px] bg-[#f8fafc] p-8 sm:p-10">
             <div>
               <AgentNodeIcon className="h-10 w-10" aria-hidden="true" />
 
-              <h3 className="mt-5 text-[22px] font-normal leading-[1.2] tracking-[-0.022em] text-[#1d1d1f] sm:text-[26px]">
-                Connect <span className="text-[#0e8a92]">your own AI agent</span> for $0
+              <h3 className="mt-5 text-[24px] font-semibold leading-[1.18] tracking-[-0.022em] text-[#0f172a] sm:text-[28px]">
+                Bring your own agent. <span className="text-[#0e8a92]">$0 extra.</span>
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#424245]">
-                Dedicated agent mailboxes, MCP-based connectivity, scoped access and permissions, and
-                human-controlled sending workflows, ready for your own AI stack.
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#475569]">
+                Give every agent a{' '}
+                <strong className="font-semibold text-[#0f172a]">dedicated mailbox</strong>,{' '}
+                <strong className="font-semibold text-[#0f172a]">scoped MCP permissions</strong>, and
+                human send approval before anything leaves your domain.
               </p>
 
               <div className="mt-6">

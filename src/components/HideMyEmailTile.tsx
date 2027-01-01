@@ -11,19 +11,18 @@ export function HideMyEmailTile() {
   return (
     <article
       id="hide-my-email"
-      className="relative isolate mt-6 grid scroll-mt-20 grid-cols-1 items-center overflow-hidden rounded-[32px] bg-[#eef2f7]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_20px_50px_-24px_rgba(15,23,42,0.12)] md:grid-cols-12"
+      className="mt-5 grid scroll-mt-20 grid-cols-1 items-center overflow-hidden rounded-[28px] bg-[#f8fafc] md:grid-cols-12"
     >
       <div className="p-8 sm:p-12 md:col-span-6">
-        <ShieldMaskIcon className="-ml-2 h-12 w-12" />
-        <h3 className="mt-5 text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1d1d1f] sm:text-[36px]">
-          Hide My Email keeps your real address private
+        <ShieldMaskIcon className="-ml-2 h-11 w-11" />
+        <h3 className="mt-5 text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[34px]">
+          Give out aliases. Keep your real address off every list.
         </h3>
-        <p className="mt-4 text-[16px] leading-relaxed text-[#6e6e73] sm:text-[17px]">
-          Create a separate address for every signup, vendor, or newsletter. Mail still lands in
-          your inbox, and when you write back from that address, it is the only one they see.
-        </p>
-        <p className="mt-3 text-[16px] leading-relaxed text-[#6e6e73] sm:text-[17px]">
-          Getting spam on one of them? Pause it, and its mail stops arriving.
+        <p className="mt-4 text-[15.5px] leading-[1.65] text-[#475569]">
+          Spin up a <strong className="font-semibold text-[#0f172a]">unique Hide My Email address</strong>{' '}
+          for every signup, vendor, or newsletter. Replies leave from the alias, so your real
+          address stays invisible. If one leaks or gets noisy,{' '}
+          <strong className="font-semibold text-[#0f172a]">pause it in one click</strong>.
         </p>
       </div>
 
