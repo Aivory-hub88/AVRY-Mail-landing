@@ -31,8 +31,8 @@ const SHOWCASE_TABS: {
     {
       id: 'guard',
       label: 'Mail Guard',
-      caption: 'Built-in anti-phishing & anti-malware',
-      sub: 'Every message is verified with SPF, DKIM, DMARC, attachment scanning, and Rspamd.',
+      caption: 'Anti-phishing & malware quarantine in Rust',
+      sub: 'Every message is checked for SPF, DKIM, DMARC, spy trackers, and malicious attachments.',
     },
     {
       id: 'passkey',
@@ -142,11 +142,12 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
             <span className="text-[#111214]/75">for the agentic era</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-[16px] font-normal leading-[1.5] tracking-[-0.012em] text-[#6e6e73] sm:mt-5 sm:text-[19px]">
-            A private business email experience designed for people and{' '}
-            <span className="font-medium text-[#111214]">AI agents</span>. Built with{' '}
-            <span className="font-medium text-[#111214]">Mail Guard</span> security, seamless
-            collaboration, and control at its core.
+          <p className="mx-auto mt-4 max-w-2xl text-[16px] font-normal leading-[1.58] tracking-[-0.01em] text-[#475569] sm:mt-5 sm:text-[18.5px]">
+            Custom-domain email with{' '}
+            <strong className="font-semibold text-[#0f172a]">Rust-powered Mail Guard</strong>,{' '}
+            <strong className="font-semibold text-[#0f172a]">malware quarantine</strong>,{' '}
+            <strong className="font-semibold text-[#0f172a]">Hide My Email</strong>, and{' '}
+            <strong className="font-semibold text-[#0f172a]">Passkeys</strong>. Zero per-seat AI tax.
           </p>
 
           {/* Clean Modern CTA Row (Liquid Glass Action Button) */}
@@ -247,7 +248,7 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
       <section className="bg-white pb-20 pt-8 sm:pb-24 sm:pt-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
-            <h2 className="text-[32px] font-normal tracking-[-0.028em] leading-[1.08] text-[#1d1d1f] sm:text-[44px]">
+            <h2 className="text-[32px] font-bold tracking-[-0.028em] leading-[1.08] text-[#0f172a] sm:text-[44px]">
               Modern business email, at a glance
             </h2>
             <a
@@ -368,18 +369,12 @@ export function HeroSection({ onBuy, onOpenAuth }: HeroSectionProps) {
               return (
                 <article
                   key={card.id}
-                  className={`group relative isolate flex min-h-[236px] flex-col justify-between overflow-hidden rounded-[28px] p-7 transition-all duration-300 sm:p-8 lg:col-span-4 ${
+                  className={`relative flex min-h-[228px] flex-col justify-between overflow-hidden rounded-[24px] p-7 transition-colors duration-200 sm:p-8 lg:col-span-4 ${
                     isExpanded
-                      ? 'bg-[#111214] text-white shadow-[0_24px_48px_-16px_rgba(17,18,20,0.38)]'
-                      : 'bg-[#eef2f7]/80 text-[#1d1d1f] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_32px_-16px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 hover:bg-[#eef2f7] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_18px_36px_-16px_rgba(15,23,42,0.12)]'
+                      ? 'bg-[#111214] text-white'
+                      : 'bg-[#f8fafc] text-[#0f172a] hover:bg-[#f1f5f9]'
                   }`}
                 >
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute -inset-8 -z-10 transition-opacity duration-300 ${card.glow} ${
-                      isExpanded ? 'opacity-45' : 'opacity-90'
-                    }`}
-                  />
                   <div>
                     <Icon className="h-11 w-11" aria-hidden="true" />
                     <h3

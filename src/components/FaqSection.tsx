@@ -5,7 +5,7 @@ export function FaqSection() {
   return (
     <section id="faq" className="scroll-mt-20 bg-white pb-20 pt-4 sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="max-w-3xl text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[50px]">
+        <h2 className="max-w-3xl text-[36px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[50px]">
           Questions, answered.
         </h2>
         <div className="mt-10 overflow-hidden rounded-[28px] bg-[#f5f5f7] px-6 sm:px-10">

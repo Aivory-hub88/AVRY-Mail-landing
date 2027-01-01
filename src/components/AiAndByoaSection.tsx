@@ -16,7 +16,7 @@ export function AiAndByoaSection() {
             <AiSparkleIcon className="h-6 w-6 shrink-0" />
             <span>Smart Workspace AI</span>
           </div>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[50px]">
+          <h2 className="mt-2 text-[36px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[50px]">
             Your AI agents have a place here.
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.5] tracking-[-0.01em] text-[#475569] sm:text-[19px]">
@@ -101,7 +101,7 @@ export function AiAndByoaSection() {
                 />
               </div>
 
-              <div className="mt-5 rounded-2xl border border-white/85 bg-white/80 p-5 font-mono text-xs leading-relaxed text-[#1d1d1f] backdrop-blur-2xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.10),inset_0_1px_0_rgba(255,255,255,0.95)]">
+              <div className="mt-5 rounded-2xl border border-white/85 bg-white/80 p-5 font-sans text-[13px] leading-relaxed text-[#1d1d1f] tabular-nums backdrop-blur-2xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.10),inset_0_1px_0_rgba(255,255,255,0.95)]">
                 {preset === 'mcp' && (
                   <div className="space-y-1">
                     <p className="text-[#6e6e73]">// Model Context Protocol</p>

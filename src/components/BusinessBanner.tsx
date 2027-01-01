@@ -45,7 +45,7 @@ export function BusinessBanner({ onBuy }: { onBuy: () => void }) {
 
           <div>
             <AivoryMailLogo size="md" className="[&_img:last-child]:brightness-0 [&_img:last-child]:invert" />
-            <h2 id="business-banner-title" className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[42px]">
+            <h2 id="business-banner-title" className="mt-5 text-[34px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[42px]">
               The future of business communication starts here.
             </h2>
             <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/70 sm:text-[17px]">

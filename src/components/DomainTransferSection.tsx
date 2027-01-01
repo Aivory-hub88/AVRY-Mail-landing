@@ -14,7 +14,7 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             <DomainGlobeIcon className="h-6 w-6 shrink-0" />
             <span>Switch to Aivory Mail</span>
           </div>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          <h2 className="mt-2 text-[36px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[52px]">
             Move your domain in minutes.
           </h2>
           <p className="mt-4 text-[17px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:text-[19px]">
@@ -22,25 +22,21 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
           </p>
         </div>
 
-        {/* Apple Bento 3-Column Product Showcase (Real Assets, Zero Fake UI) */}
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]"
-            />
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <article className="flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#f8fafc] pt-7 transition-colors duration-200 hover:bg-[#f1f5f9] sm:pt-8">
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
                 <DomainGlobeIcon className="h-10 w-10" aria-hidden="true" />
-                <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                <span className="text-[12px] font-semibold tracking-[0.06em] text-[#64748b]">
                   01
                 </span>
               </div>
-              <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
-                Start on @aivorymail.com, then add your domain.
+              <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.022em] text-[#0f172a]">
+                Launch first. Connect your domain next.
               </h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
-                Your workspace launches with @aivorymail.com first. Once active, connect Cloudflare, Namecheap, GoDaddy, or Google Workspace from Settings.
+              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#475569]">
+                Start right away on <strong className="font-semibold text-[#0f172a]">@aivorymail.com</strong>,
+                then link Cloudflare, Namecheap, GoDaddy, or Google Workspace from Settings.
               </p>
             </div>
             <div className="mt-8 px-6">
@@ -54,23 +50,20 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             </div>
           </article>
 
-          <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]"
-            />
+          <article className="flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#f8fafc] pt-7 transition-colors duration-200 hover:bg-[#f1f5f9] sm:pt-8">
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
                 <DnsShieldIcon className="h-10 w-10" aria-hidden="true" />
-                <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                <span className="text-[12px] font-semibold tracking-[0.06em] text-[#64748b]">
                   02
                 </span>
               </div>
-              <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
-                Approve once.
+              <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.022em] text-[#0f172a]">
+                One approval. Full DNS hardening.
               </h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
-                MX routing, SPF, DKIM, DMARC, and TLS are configured for you with zero downtime.
+              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#475569]">
+                <strong className="font-semibold text-[#0f172a]">MX, SPF, DKIM, DMARC, and TLS</strong>{' '}
+                configured automatically with <strong className="font-semibold text-[#0f172a]">zero downtime</strong>.
               </p>
             </div>
             <div className="mt-4 flex h-52 items-end justify-center px-6 pb-5">
@@ -148,23 +141,21 @@ export function DomainTransferSection({ onStartTransfer }: DomainTransferSection
             </div>
           </article>
 
-          <article className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#eef2f7]/80 pt-8 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_-18px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#eef2f7] sm:pt-9">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(59,130,246,0.18),transparent_60%),radial-gradient(circle_at_85%_85%,rgba(147,197,253,0.16),transparent_55%)]"
-            />
+          <article className="flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#f8fafc] pt-7 transition-colors duration-200 hover:bg-[#f1f5f9] sm:pt-8">
             <div className="px-7 sm:px-8">
               <div className="flex items-center justify-between">
                 <TeamPlusIcon className="h-10 w-10" aria-hidden="true" />
-                <span className="rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-[#6e6e73] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                <span className="text-[12px] font-semibold tracking-[0.06em] text-[#64748b]">
                   03
                 </span>
               </div>
-              <h3 className="mt-5 text-[24px] font-semibold tracking-[-0.022em] text-[#1d1d1f]">
-                Open your inbox.
+              <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.022em] text-[#0f172a]">
+                Open your inbox, protected day one.
               </h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[#6e6e73]">
-                Your business mailboxes go live immediately with Mail Guard and passkey sign-in.
+              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#475569]">
+                Every mailbox goes live with <strong className="font-semibold text-[#0f172a]">Mail Guard</strong>,{' '}
+                <strong className="font-semibold text-[#0f172a]">malware quarantine</strong>, and{' '}
+                <strong className="font-semibold text-[#0f172a]">Passkey sign-in</strong>.
               </p>
             </div>
             <div className="mt-8 pl-6">

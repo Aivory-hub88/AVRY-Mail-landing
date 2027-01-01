@@ -113,12 +113,12 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
             <MailboxesIcon className="h-6 w-6 shrink-0" />
             <span>Early Access until Feb 2027</span>
           </div>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          <h2 className="mt-2 text-[36px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[50px]">
             15 business mailboxes, $35 a year.
           </h2>
-          <p className="mt-4 text-[17px] font-normal leading-[1.45] tracking-[-0.012em] text-[#6e6e73] sm:text-[19px]">
-            Lock in <strong className="font-bold text-[#1d1d1f]">Early Access</strong> pricing before normal rates (<strong className="font-bold text-[#1d1d1f] line-through">$69/yr</strong> for 15 seats) begin in February 2027. Enable optional{' '}
-            <strong className="font-bold text-[#1d1d1f]">$5/mo team AI</strong> (<strong className="font-bold text-[#1d1d1f]">$8/mo</strong> from Feb 2027) or bring your own agent free.
+          <p className="mt-4 text-[16.5px] font-normal leading-[1.55] tracking-[-0.01em] text-[#475569] sm:text-[18.5px]">
+            Lock in <strong className="font-semibold text-[#0f172a]">Early Access</strong> rates before regular pricing begins in February 2027. Add optional{' '}
+            <strong className="font-semibold text-[#0f172a]">$5/mo shared team AI</strong> (<strong className="font-semibold text-[#0f172a]">$8/mo</strong> from Feb 2027) or connect your own agent free.
           </p>
         </div>
 
@@ -134,10 +134,10 @@ export function PricingBuilder({ onSelectBundle }: PricingBuilderProps) {
                   setSelectedTier(card.id);
                   saveSelectedTier(card.id);
                 }}
-                className={`group relative flex flex-col justify-between rounded-[26px] p-6 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`group relative flex flex-col justify-between rounded-[24px] p-6 text-left transition-colors duration-200 ${
                   active
-                    ? 'bg-[#111214] text-white shadow-[0_24px_48px_-18px_rgba(15,23,42,0.38),inset_0_1px_0_rgba(255,255,255,0.18)] scale-[1.01]'
-                    : 'bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#ededf0]'
+                    ? 'bg-[#111214] text-white'
+                    : 'bg-[#f8fafc] text-[#0f172a] hover:bg-[#f1f5f9]'
                 }`}
               >
                 <div>

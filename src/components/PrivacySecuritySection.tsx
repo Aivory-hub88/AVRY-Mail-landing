@@ -58,7 +58,7 @@ export function PrivacySecuritySection({ onOpenAuth }: PrivacySecuritySectionPro
             <MailGuardBadgeIcon className="h-6 w-6 shrink-0" />
             <span>Aivory Mail Guard</span>
           </div>
-          <h2 className="mt-2 text-[36px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] sm:text-[50px]">
+          <h2 className="mt-2 text-[36px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0f172a] sm:text-[50px]">
             Your inbox. Your data. Your control.
           </h2>
         </div>
